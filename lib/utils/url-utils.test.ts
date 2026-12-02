@@ -25,7 +25,10 @@ describe('toUrl', () => {
   });
 
   it('should handle object with toString method as input', () => {
-    const result = toUrl({ toString: () => 'https://www.example.com' });
+    // URL accepts any object with toString at runtime; @types/node types only string | URL.
+    const result = toUrl({
+      toString: () => 'https://www.example.com',
+    } as unknown as string);
     expect(result).toBeInstanceOf(URL);
     expect(result?.href).toBe('https://www.example.com/');
   });

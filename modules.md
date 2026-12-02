@@ -1,1746 +1,60 @@
-[only-utils](README.md) / Exports
+[**only-utils**](README.md)
+
+***
 
 # only-utils
 
-## Table of contents
+## Namespaces
 
-### References
-
-- [wait](modules.md#wait)
-
-### Namespaces
-
-- [default](modules/default.md)
-
-### Type Aliases
-
-- [AnyFunction](modules.md#anyfunction)
-- [ArrayElement](modules.md#arrayelement)
-- [ArrayLike](modules.md#arraylike)
-- [ArrayWithAtLeast1](modules.md#arraywithatleast1)
-- [ArrayWithAtLeast2](modules.md#arraywithatleast2)
-- [ArrayWithAtLeast3](modules.md#arraywithatleast3)
-- [ArrayWithAtLeast4](modules.md#arraywithatleast4)
-- [AsyncFunctionOrNot](modules.md#asyncfunctionornot)
-- [Awaited](modules.md#awaited)
-- [Braces](modules.md#braces)
-- [Collection](modules.md#collection)
-- [CollectionLike](modules.md#collectionlike)
-- [CssBasicValues](modules.md#cssbasicvalues)
-- [CssCalcOperator](modules.md#csscalcoperator)
-- [CssColor](modules.md#csscolor)
-- [CssColorHex](modules.md#csscolorhex)
-- [CssColorHslHwb](modules.md#csscolorhslhwb)
-- [CssColorLab](modules.md#csscolorlab)
-- [CssColorRgb](modules.md#csscolorrgb)
-- [CssFourLengths](modules.md#cssfourlengths)
-- [CssGenericCalcOperation](modules.md#cssgenericcalcoperation)
-- [CssLength](modules.md#csslength)
-- [CssLengthUnits](modules.md#csslengthunits)
-- [CssNamedColors](modules.md#cssnamedcolors)
-- [CssSimpleCalcOperation](modules.md#csssimplecalcoperation)
-- [CssSystemColors](modules.md#csssystemcolors)
-- [CssTwoLengths](modules.md#csstwolengths)
-- [CssVar](modules.md#cssvar)
-- [CssVarName](modules.md#cssvarname)
-- [CtorParam](modules.md#ctorparam)
-- [CtorParam1](modules.md#ctorparam1)
-- [CtorParam10](modules.md#ctorparam10)
-- [CtorParam2](modules.md#ctorparam2)
-- [CtorParam3](modules.md#ctorparam3)
-- [CtorParam4](modules.md#ctorparam4)
-- [CtorParam5](modules.md#ctorparam5)
-- [CtorParam6](modules.md#ctorparam6)
-- [CtorParam7](modules.md#ctorparam7)
-- [CtorParam8](modules.md#ctorparam8)
-- [CtorParam9](modules.md#ctorparam9)
-- [CtorParamArgs](modules.md#ctorparamargs)
-- [CtorParameters](modules.md#ctorparameters)
-- [DeepReadonly](modules.md#deepreadonly)
-- [EmptyFunction](modules.md#emptyfunction)
-- [HexCharacter](modules.md#hexcharacter)
-- [InstanceType](modules.md#instancetype)
-- [Mutable](modules.md#mutable)
-- [Nested](modules.md#nested)
-- [NonEmptyArray](modules.md#nonemptyarray)
-- [NotPromise](modules.md#notpromise)
-- [Nullish](modules.md#nullish)
-- [OptionalKeys](modules.md#optionalkeys)
-- [OptionalT](modules.md#optionalt)
-- [Param](modules.md#param)
-- [Param1](modules.md#param1)
-- [Param10](modules.md#param10)
-- [Param2](modules.md#param2)
-- [Param3](modules.md#param3)
-- [Param4](modules.md#param4)
-- [Param5](modules.md#param5)
-- [Param6](modules.md#param6)
-- [Param7](modules.md#param7)
-- [Param8](modules.md#param8)
-- [Param9](modules.md#param9)
-- [ParamArgs](modules.md#paramargs)
-- [Prettify](modules.md#prettify)
-- [Primitive](modules.md#primitive)
-- [PrimitiveNullish](modules.md#primitivenullish)
-- [PromiseOrAwaited](modules.md#promiseorawaited)
-- [Promisify](modules.md#promisify)
-- [Quotation](modules.md#quotation)
-- [RecordKey](modules.md#recordkey)
-- [RecordKeyValue](modules.md#recordkeyvalue)
-- [RecordValue](modules.md#recordvalue)
-- [RecursiveArray](modules.md#recursivearray)
-- [RequiredKeys](modules.md#requiredkeys)
-- [SetLike](modules.md#setlike)
-- [SimpleFunction](modules.md#simplefunction)
-- [SingleNumber](modules.md#singlenumber)
-- [SingleNumberString](modules.md#singlenumberstring)
-- [TOrNull](modules.md#tornull)
-- [TOrUndefined](modules.md#torundefined)
-
-### Variables
-
-- [EMPTY\_ARRAY](modules.md#empty_array)
-- [EMPTY\_OBJECT](modules.md#empty_object)
-
-### Functions
-
-- [EMPTY\_ARROW\_FUNCTION](modules.md#empty_arrow_function)
-- [EMPTY\_ASYNC\_ARROW\_FUNCTION](modules.md#empty_async_arrow_function)
-- [alwaysFalse](modules.md#alwaysfalse)
-- [alwaysTrue](modules.md#alwaystrue)
-- [areDefined](modules.md#aredefined)
-- [areEqual](modules.md#areequal)
-- [areNotDefined](modules.md#arenotdefined)
-- [asArray](modules.md#asarray)
-- [asType](modules.md#astype)
-- [asValueOrNull](modules.md#asvalueornull)
-- [asValueOrUndefined](modules.md#asvalueorundefined)
-- [asyncForEach](modules.md#asyncforeach)
-- [braceYourself](modules.md#braceyourself)
-- [delayedFunction](modules.md#delayedfunction)
-- [dirExtists](modules.md#dirextists)
-- [dirExtistsSync](modules.md#dirextistssync)
-- [emptyListToUndefined](modules.md#emptylisttoundefined)
-- [emptyStringToUndefined](modules.md#emptystringtoundefined)
-- [executeIfDefined](modules.md#executeifdefined)
-- [fileExtists](modules.md#fileextists)
-- [fileExtistsSync](modules.md#fileextistssync)
-- [filterAsync](modules.md#filterasync)
-- [filterNullishArray](modules.md#filternullisharray)
-- [filterNullishMap](modules.md#filternullishmap)
-- [filterNullishSet](modules.md#filternullishset)
-- [getComputedValue](modules.md#getcomputedvalue)
-- [getCssVarValue](modules.md#getcssvarvalue)
-- [getCssVariableName](modules.md#getcssvariablename)
-- [getFileSize](modules.md#getfilesize)
-- [getFileSizeSync](modules.md#getfilesizesync)
-- [hasApproximatly](modules.md#hasapproximatly)
-- [hasBetween](modules.md#hasbetween)
-- [hasExactly](modules.md#hasexactly)
-- [hasKey](modules.md#haskey)
-- [hasLessThan](modules.md#haslessthan)
-- [hasMoreThan](modules.md#hasmorethan)
-- [identity](modules.md#identity)
-- [isArray](modules.md#isarray)
-- [isAwaited](modules.md#isawaited)
-- [isBoolean](modules.md#isboolean)
-- [isDefined](modules.md#isdefined)
-- [isDirectory](modules.md#isdirectory)
-- [isDirectorySync](modules.md#isdirectorysync)
-- [isEmpty](modules.md#isempty)
-- [isEmptyObject](modules.md#isemptyobject)
-- [isFalse](modules.md#isfalse)
-- [isFalsey](modules.md#isfalsey)
-- [isFalseyValue](modules.md#isfalseyvalue)
-- [isFalsyArray](modules.md#isfalsyarray)
-- [isFile](modules.md#isfile)
-- [isFileSync](modules.md#isfilesync)
-- [isMap](modules.md#ismap)
-- [isNegative](modules.md#isnegative)
-- [isNotDefined](modules.md#isnotdefined)
-- [isPositive](modules.md#ispositive)
-- [isPrimitive](modules.md#isprimitive)
-- [isPrimitiveOrNull](modules.md#isprimitiveornull)
-- [isPromise](modules.md#ispromise)
-- [isSet](modules.md#isset)
-- [isTrue](modules.md#istrue)
-- [isTruthy](modules.md#istruthy)
-- [isTruthyArray](modules.md#istruthyarray)
-- [isTruthyValue](modules.md#istruthyvalue)
-- [isType](modules.md#istype)
-- [isUrlValid](modules.md#isurlvalid)
-- [mapAsync](modules.md#mapasync)
-- [mapRecursiveArray](modules.md#maprecursivearray)
-- [mkDirIfNotExists](modules.md#mkdirifnotexists)
-- [mkDirIfNotExistsSync](modules.md#mkdirifnotexistssync)
-- [negate](modules.md#negate)
-- [nonEmpty](modules.md#nonempty)
-- [parallel](modules.md#parallel)
-- [pathAccess](modules.md#pathaccess)
-- [pathAccessSync](modules.md#pathaccesssync)
-- [quote](modules.md#quote)
-- [retry](modules.md#retry)
-- [sleep](modules.md#sleep)
-- [toCssVar](modules.md#tocssvar)
-- [toDate](modules.md#todate)
-- [toUrl](modules.md#tourl)
-- [transformIfDefined](modules.md#transformifdefined)
-- [undefinedToEmptyString](modules.md#undefinedtoemptystring)
-
-## References
-
-### wait
-
-Renames and re-exports [sleep](modules.md#sleep)
+- [default](only-utils/namespaces/default.md)
 
 ## Type Aliases
 
-### AnyFunction
+### MobileDevice
 
-Ƭ **AnyFunction**\<`R`, `Args`\>: (...`args`: `Args`[]) => `R`
+> **MobileDevice** = `"Android"` \| `"BlackBerry"` \| `"iPhone"` \| `"iPad"` \| `"iPod"` \| `"Opera Mini"` \| `"IEMobile"` \| `"WPDesktop"`
 
-Represents any function that takes any number of arguments and returns a value of type R.
+Defined in: [browser/device-utils.ts:7](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L7)
 
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `R` | `void` | The return type of the function. |
-| `Args` | `any` | - |
-
-#### Type declaration
-
-▸ (`...args`): `R`
-
-##### Parameters
-
-| Name | Type |
-| :------ | :------ |
-| `...args` | `Args`[] |
-
-##### Returns
-
-`R`
-
-#### Defined in
-
-[lib/types/helpers/function-helpers.ts:23](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/function-helpers.ts#L23)
-
-___
-
-### ArrayElement
-
-Ƭ **ArrayElement**\<`A`\>: `A` extends infer Element[] ? `Element` : `never`
-
-Extracts the element type from an array type.
-
-#### Type parameters
-
-| Name | Description |
-| :------ | :------ |
-| `A` | The array type. |
-
-#### Defined in
-
-[lib/types/helpers/collection-helpers.ts:6](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/collection-helpers.ts#L6)
-
-___
-
-### ArrayLike
-
-Ƭ **ArrayLike**\<`Value`\>: `Value` \| `Value`[]
-
-Represents a type that can be either a single Value or an Array of Value.
-
-#### Type parameters
-
-| Name | Description |
-| :------ | :------ |
-| `Value` | The type of the value(s) in the array. |
-
-#### Defined in
-
-[lib/types/helpers/collection-helpers.ts:13](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/collection-helpers.ts#L13)
-
-___
-
-### ArrayWithAtLeast1
-
-Ƭ **ArrayWithAtLeast1**\<`T`\>: [`T`, ...T[]]
-
-Represents an array type with at least one element.
-
-#### Type parameters
-
-| Name | Description |
-| :------ | :------ |
-| `T` | The type of the array elements. |
-
-#### Defined in
-
-[lib/types/helpers/collection-helpers.ts:51](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/collection-helpers.ts#L51)
-
-___
-
-### ArrayWithAtLeast2
-
-Ƭ **ArrayWithAtLeast2**\<`T`\>: [`T`, ...ArrayWithAtLeast1\<T\>]
-
-Represents an array with at least two elements of type T.
-
-#### Type parameters
-
-| Name | Description |
-| :------ | :------ |
-| `T` | The type of elements in the array. |
-
-#### Defined in
-
-[lib/types/helpers/collection-helpers.ts:57](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/collection-helpers.ts#L57)
-
-___
-
-### ArrayWithAtLeast3
-
-Ƭ **ArrayWithAtLeast3**\<`T`\>: [`T`, ...ArrayWithAtLeast2\<T\>]
-
-Represents an array with at least three elements of type T.
-
-#### Type parameters
-
-| Name | Description |
-| :------ | :------ |
-| `T` | The type of elements in the array. |
-
-#### Defined in
-
-[lib/types/helpers/collection-helpers.ts:63](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/collection-helpers.ts#L63)
-
-___
-
-### ArrayWithAtLeast4
-
-Ƭ **ArrayWithAtLeast4**\<`T`\>: [`T`, ...ArrayWithAtLeast3\<T\>]
-
-Represents an array with at least four elements of type T.
-
-#### Type parameters
-
-| Name | Description |
-| :------ | :------ |
-| `T` | The type of elements in the array. |
-
-#### Defined in
-
-[lib/types/helpers/collection-helpers.ts:69](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/collection-helpers.ts#L69)
-
-___
-
-### AsyncFunctionOrNot
-
-Ƭ **AsyncFunctionOrNot**\<`F`\>: (...`args`: `Parameters`\<`F`\>) => `ReturnType`\<`F`\> \| `Awaited`\<`ReturnType`\<`F`\>\>
-
-Represents a function that can be either asynchronous or synchronous.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `F` | extends (...`args`: `any`[]) => [`PromiseOrAwaited`](modules.md#promiseorawaited)\<`any`\> | The type of the function. |
-
-#### Type declaration
-
-▸ (`...args`): `ReturnType`\<`F`\> \| `Awaited`\<`ReturnType`\<`F`\>\>
-
-##### Parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `...args` | `Parameters`\<`F`\> | The arguments of the function. |
-
-##### Returns
-
-`ReturnType`\<`F`\> \| `Awaited`\<`ReturnType`\<`F`\>\>
-
-#### Defined in
-
-[lib/types/helpers/function-helpers.ts:430](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/function-helpers.ts#L430)
-
-___
-
-### Awaited
-
-Ƭ **Awaited**\<`P`\>: `P` extends `Promise`\<infer T\> ? `T` : `never`
-
-Extracts the resolved type from a Promise.
-
-#### Type parameters
-
-| Name | Description |
-| :------ | :------ |
-| `P` | The type of the Promise. |
-
-#### Defined in
-
-[lib/types/helpers/type-helpers.ts:59](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/type-helpers.ts#L59)
-
-___
-
-### Braces
-
-Ƭ **Braces**: [``"{"``, ``"}"``] \| [``"["``, ``"]"``] \| [``"("``, ``")"``] \| [``"<"``, ``">"``] \| [`string`, `string`]
-
-Represents a set of braces.
-A brace is defined as an opening and closing character pair.
-It can be one of the following types:
-- `{` and `}`
-- `[` and `]`
-- `(` and `)`
-- `<` and `>`
-- A custom pair of opening and closing characters specified as a string.
-
-#### Defined in
-
-[lib/types/helpers/string-helpers.ts:11](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/string-helpers.ts#L11)
-
-___
-
-### Collection
-
-Ƭ **Collection**\<`Value`, `Key`\>: `Value`[] \| `Set`\<`Value`\> \| `Map`\<`Key`, `Value`\>
-
-Represents a collection of values.
-It can be an Array, a Set, or a Map.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `Value` | `Value` | The type of values in the collection. |
-| `Key` | `unknown` | The type of keys in the map (optional). |
-
-#### Defined in
-
-[lib/types/helpers/collection-helpers.ts:27](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/collection-helpers.ts#L27)
-
-___
-
-### CollectionLike
-
-Ƭ **CollectionLike**\<`Value`, `Key`\>: `Value` \| [`Collection`](modules.md#collection)\<`Value`, `Key`\>
-
-Represents a type that can either be a single Value or a [Collection](modules.md#collection) of Value.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `Value` | `Value` | The type of the value(s) in the collection. |
-| `Key` | `unknown` | The type of the key(s) used to access the value(s) in the collection. |
-
-#### Defined in
-
-[lib/types/helpers/collection-helpers.ts:37](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/collection-helpers.ts#L37)
-
-___
-
-### CssBasicValues
-
-Ƭ **CssBasicValues**: ``"initial"`` \| ``"inherit"`` \| ``"unset"``
-
-Represents the basic CSS values that can be used in stylesheets.
-These values include 'initial', 'inherit', and 'unset'.
-
-#### Defined in
-
-[lib/types/helpers/browser-helpers.ts:38](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/browser-helpers.ts#L38)
-
-___
-
-### CssCalcOperator
-
-Ƭ **CssCalcOperator**: ``"+"`` \| ``"-"`` \| ``"*"`` \| ``"/"``
-
-Represents the available operators for CSS calc() function.
-
-#### Defined in
-
-[lib/types/helpers/browser-helpers.ts:78](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/browser-helpers.ts#L78)
-
-___
-
-### CssColor
-
-Ƭ **CssColor**: `CssColorBase` \| \`color($\{CssColorBase \| string})\` \| \`color-mix($\{string})\` \| \`light-dark($\{string}, $\{string})\`
-
-Represents a CSS color value.
-It can be a base color, a color function, or a color mixing function.
-
-#### Defined in
-
-[lib/types/helpers/browser-helpers.ts:248](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/browser-helpers.ts#L248)
-
-___
-
-### CssColorHex
-
-Ƭ **CssColorHex**: \`#$\{HexCharacter}$\{HexCharacter}$\{HexCharacter}$\{HexCharacter[number]}\` \| \`#$\{CssVar}\`
-
-Represents a CSS color in hexadecimal format.
-It can be either a 6-digit hexadecimal color code or a CSS variable.
-
-#### Defined in
-
-[lib/types/helpers/browser-helpers.ts:109](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/browser-helpers.ts#L109)
-
-___
-
-### CssColorHslHwb
-
-Ƭ **CssColorHslHwb**: \`hsl($\{\`$\{NumberOrVar}, $\{PercentOrVar}, $\{PercentOrVar}\` \| \`$\{NumberOrVar} $\{PercentOrVar} $\{PercentOrVar}\` \| \`$\{CssVar}\`})\` \| \`hsl($\{\`$\{NumberOrVar}, $\{PercentOrVar}, $\{PercentOrVar}\` \| \`$\{NumberOrVar} $\{PercentOrVar} $\{PercentOrVar}\` \| \`$\{CssVar}\`} / $\{NumberOrVar})\`
-
-Represents a CSS color value in HSL or HWB format.
-
-**`Description`**
-
-The color value can be in the following formats:
-- `hsl(hue, saturation, lightness)` or `hsl(hue saturation lightness)` or `hsl(var(--css-variable))`
-- `hsl(hue, saturation, lightness / alpha)`
-
-#### Defined in
-
-[lib/types/helpers/browser-helpers.ts:155](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/browser-helpers.ts#L155)
-
-___
-
-### CssColorLab
-
-Ƭ **CssColorLab**: \`lab($\{\`$\{PercentOrVar}, $\{NumberOrVar}, $\{NumberOrVar}\` \| \`$\{PercentOrVar} $\{NumberOrVar} $\{NumberOrVar}\` \| \`$\{CssVar}\`})\` \| \`lab($\{\`$\{PercentOrVar}, $\{NumberOrVar}, $\{NumberOrVar}\` \| \`$\{PercentOrVar} $\{NumberOrVar} $\{NumberOrVar}\` \| \`$\{CssVar}\`} / $\{NumberOrVar})\`
-
-Represents a CSS color in the Lab color space.
-
-#### Defined in
-
-[lib/types/helpers/browser-helpers.ts:162](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/browser-helpers.ts#L162)
-
-___
-
-### CssColorRgb
-
-Ƭ **CssColorRgb**: \`rgb($\{\`$\{NumberOrVar}, $\{NumberOrVar}, $\{NumberOrVar}\` \| \`$\{NumberOrVar} $\{NumberOrVar} $\{NumberOrVar}\` \| \`$\{CssVar}\`})\` \| \`rgb($\{\`$\{NumberOrVar}, $\{NumberOrVar}, $\{NumberOrVar}\` \| \`$\{NumberOrVar} $\{NumberOrVar} $\{NumberOrVar}\` \| \`$\{CssVar}\`} / $\{NumberOrVar})\`
-
-Represents a CSS color in RGB format.
-
-**`Remarks`**
-
-The `CssColorRgb` type can have the following formats:
-- `rgb(NumberOrVar, NumberOrVar, NumberOrVar)`
-- `rgb(NumberOrVar NumberOrVar NumberOrVar)`
-- `rgb(CssVar)`
-- `rgb(NumberOrVar, NumberOrVar, NumberOrVar / NumberOrVar)`
-
-**`Example`**
-
-```ts
-// Valid `CssColorRgb` values
-const color1: CssColorRgb = 'rgb(255, 0, 0)';
-const color2: CssColorRgb = 'rgb(255 0 0)';
-const color3: CssColorRgb = 'rgb(var(--primary-color))';
-const color4: CssColorRgb = 'rgb(255, 0, 0 / 0.5)';
-```
-
-#### Defined in
-
-[lib/types/helpers/browser-helpers.ts:143](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/browser-helpers.ts#L143)
-
-___
-
-### CssFourLengths
-
-Ƭ **CssFourLengths**\<`T`\>: \`$\{CssLength\<T\>} $\{CssLength\<T\>} $\{CssLength\<T\>} $\{CssLength\<T\>}\`
-
-Represents a CSS property value consisting of four lengths of type T.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `T` | extends `CssLengthType` | The type of the CSS length. |
-
-#### Defined in
-
-[lib/types/helpers/browser-helpers.ts:72](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/browser-helpers.ts#L72)
-
-___
-
-### CssGenericCalcOperation
-
-Ƭ **CssGenericCalcOperation**: \`calc($\{string})\`
-
-Represents a CSS generic calc operation.
-The operation is defined as a string wrapped in the `calc()` function.
-
-#### Defined in
-
-[lib/types/helpers/browser-helpers.ts:103](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/browser-helpers.ts#L103)
-
-___
-
-### CssLength
-
-Ƭ **CssLength**\<`T`\>: ``"auto"`` \| [`CssBasicValues`](modules.md#cssbasicvalues) \| ``0`` \| `T` extends [`CssLengthUnits`](modules.md#csslengthunits) ? \`$\{number}$\{T}\` : `T` extends `string` ? [`CssVar`](modules.md#cssvar) : `T` extends `number` ? `number` : `never`
-
-Represents a CSS length value with type safety.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `T` | extends `CssLengthType` = `never` | The type of the CSS length unit. |
-
-#### Defined in
-
-[lib/types/helpers/browser-helpers.ts:50](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/browser-helpers.ts#L50)
-
-___
-
-### CssLengthUnits
-
-Ƭ **CssLengthUnits**: ``"px"`` \| ``"em"`` \| ``"rem"`` \| ``"vh"`` \| ``"vw"`` \| ``"%"`` \| ``"fr"`` \| ``"ch"`` \| ``"ex"`` \| ``"cm"`` \| ``"mm"`` \| ``"in"`` \| ``"pt"`` \| ``"pc"``
-
-Represents the available CSS length units.
-
-#### Defined in
-
-[lib/types/helpers/browser-helpers.ts:18](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/browser-helpers.ts#L18)
-
-___
-
-### CssNamedColors
-
-Ƭ **CssNamedColors**: ``"transparent"`` \| ``"currentColor"`` \| ``"black"`` \| ``"silver"`` \| ``"gray"`` \| ``"white"`` \| ``"maroon"`` \| ``"red"`` \| ``"purple"`` \| ``"fuchsia"`` \| ``"green"`` \| ``"lime"`` \| ``"olive"`` \| ``"yellow"`` \| ``"navy"`` \| ``"blue"`` \| ``"teal"`` \| ``"aqua"`` \| ``"orange"`` \| ``"aliceblue"`` \| ``"antiquewhite"`` \| ``"aquamarine"`` \| ``"azure"`` \| ``"beige"`` \| ``"bisque"`` \| ``"blanchedalmond"`` \| ``"blueviolet"`` \| ``"brown"`` \| ``"burlywood"`` \| ``"cadetblue"`` \| ``"chartreuse"`` \| ``"chocolate"`` \| ``"coral"`` \| ``"cornflowerblue"`` \| ``"cornsilk"`` \| ``"crimson"`` \| ``"cyan"`` \| `string`
-
-Represents a list of CSS named colors.
-
-#### Defined in
-
-[lib/types/helpers/browser-helpers.ts:181](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/browser-helpers.ts#L181)
-
-___
-
-### CssSimpleCalcOperation
-
-Ƭ **CssSimpleCalcOperation**: \`calc($\{CssCalcOperationValue} $\{CssCalcOperationBase})\` \| \`calc($\{CssCalcOperationValue} $\{CssCalcOperationBase} $\{CssCalcOperationBase})\`
-
-Represents a CSS simple calculation operation.
-It can be either a single operation or a combination of two operations.
-
-#### Defined in
-
-[lib/types/helpers/browser-helpers.ts:95](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/browser-helpers.ts#L95)
-
-___
-
-### CssSystemColors
-
-Ƭ **CssSystemColors**: ``"ActiveBorder"`` \| ``"ActiveCaption"`` \| ``"Background"`` \| ``"Canvas"`` \| ``"CanvasText"`` \| ``"LinkText"`` \| ``"VisitedText"``
-
-Represents the system colors available for CSS styling in a browser.
-
-#### Defined in
-
-[lib/types/helpers/browser-helpers.ts:169](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/browser-helpers.ts#L169)
-
-___
-
-### CssTwoLengths
-
-Ƭ **CssTwoLengths**\<`T`\>: \`$\{CssLength\<T\>} $\{CssLength\<T\>}\`
-
-Represents a pair of CSS lengths of the same type.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `T` | extends `CssLengthType` | The type of CSS length. |
-
-#### Defined in
-
-[lib/types/helpers/browser-helpers.ts:66](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/browser-helpers.ts#L66)
-
-___
-
-### CssVar
-
-Ƭ **CssVar**: \`var($\{CssVarName})\`
-
-Represents a CSS variable.
-
-#### Defined in
-
-[lib/types/helpers/browser-helpers.ts:13](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/browser-helpers.ts#L13)
-
-___
-
-### CssVarName
-
-Ƭ **CssVarName**: \`--$\{string}\`
-
-Represents the name of a CSS variable.
-
-#### Defined in
-
-[lib/types/helpers/browser-helpers.ts:7](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/browser-helpers.ts#L7)
-
-___
-
-### CtorParam
-
-Ƭ **CtorParam**\<`C`\>: [`CtorParam1`](modules.md#ctorparam1)\<`C`\>
-
-Extracts the first parameter type from a constructor function type.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `C` | extends (...`args`: `any`) => `any` | The constructor function type. |
-
-#### Defined in
-
-[lib/types/helpers/function-helpers.ts:231](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/function-helpers.ts#L231)
-
-___
-
-### CtorParam1
-
-Ƭ **CtorParam1**\<`C`\>: `C` extends (`param`: infer P, ...`args`: `any`) => `any` ? `P` : `never`
-
-Extracts the first parameter type from a constructor function type.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `C` | extends (...`args`: `any`) => `any` | The constructor function type. |
-
-#### Defined in
-
-[lib/types/helpers/function-helpers.ts:238](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/function-helpers.ts#L238)
-
-___
-
-### CtorParam10
-
-Ƭ **CtorParam10**\<`C`\>: `C` extends (`_0`: `any`, `_1`: `any`, `_2`: `any`, `_3`: `any`, `_4`: `any`, `_5`: `any`, `_6`: `any`, `_7`: `any`, `_8`: `any`, `_9`: `any`, `param`: infer P, ...`args`: `any`) => `any` ? `P` : `never`
-
-Extracts the tenth parameter type from a constructor function type.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `C` | extends (...`args`: `any`) => `any` | The constructor function type. |
-
-#### Defined in
-
-[lib/types/helpers/function-helpers.ts:397](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/function-helpers.ts#L397)
-
-___
-
-### CtorParam2
-
-Ƭ **CtorParam2**\<`C`\>: `C` extends (`_0`: `any`, `param`: infer P, ...`args`: `any`) => `any` ? `P` : `never`
-
-Extracts the type of the second constructor parameter from a given class.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `C` | extends (...`args`: `any`) => `any` | The class type. |
-
-#### Defined in
-
-[lib/types/helpers/function-helpers.ts:250](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/function-helpers.ts#L250)
-
-___
-
-### CtorParam3
-
-Ƭ **CtorParam3**\<`C`\>: `C` extends (`_0`: `any`, `_1`: `any`, `_2`: `any`, `param`: infer P, ...`args`: `any`) => `any` ? `P` : `never`
-
-Extracts the third parameter type from a constructor function type.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `C` | extends (...`args`: `any`) => `any` | The constructor function type. |
-
-#### Defined in
-
-[lib/types/helpers/function-helpers.ts:264](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/function-helpers.ts#L264)
-
-___
-
-### CtorParam4
-
-Ƭ **CtorParam4**\<`C`\>: `C` extends (`_0`: `any`, `_1`: `any`, `_2`: `any`, `_3`: `any`, `param`: infer P, ...`args`: `any`) => `any` ? `P` : `never`
-
-Extracts the fourth parameter type from a constructor function type.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `C` | extends (...`args`: `any`) => `any` | The constructor function type. |
-
-#### Defined in
-
-[lib/types/helpers/function-helpers.ts:280](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/function-helpers.ts#L280)
-
-___
-
-### CtorParam5
-
-Ƭ **CtorParam5**\<`C`\>: `C` extends (`_0`: `any`, `_1`: `any`, `_2`: `any`, `_3`: `any`, `_4`: `any`, `param`: infer P, ...`args`: `any`) => `any` ? `P` : `never`
-
-Extracts the fifth parameter type from a constructor function type.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `C` | extends (...`args`: `any`) => `any` | The constructor function type. |
-
-#### Defined in
-
-[lib/types/helpers/function-helpers.ts:297](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/function-helpers.ts#L297)
-
-___
-
-### CtorParam6
-
-Ƭ **CtorParam6**\<`C`\>: `C` extends (`_0`: `any`, `_1`: `any`, `_2`: `any`, `_3`: `any`, `_4`: `any`, `_5`: `any`, `param`: infer P, ...`args`: `any`) => `any` ? `P` : `never`
-
-Extracts the sixth parameter type from a constructor function type.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `C` | extends (...`args`: `any`) => `any` | The constructor function type. |
-
-#### Defined in
-
-[lib/types/helpers/function-helpers.ts:315](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/function-helpers.ts#L315)
-
-___
-
-### CtorParam7
-
-Ƭ **CtorParam7**\<`C`\>: `C` extends (`_0`: `any`, `_1`: `any`, `_2`: `any`, `_3`: `any`, `_4`: `any`, `_5`: `any`, `_6`: `any`, `param`: infer P, ...`args`: `any`) => `any` ? `P` : `never`
-
-Extracts the seventh parameter type from a constructor function type.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `C` | extends (...`args`: `any`) => `any` | The constructor function type. |
-
-#### Defined in
-
-[lib/types/helpers/function-helpers.ts:334](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/function-helpers.ts#L334)
-
-___
-
-### CtorParam8
-
-Ƭ **CtorParam8**\<`C`\>: `C` extends (`_0`: `any`, `_1`: `any`, `_2`: `any`, `_3`: `any`, `_4`: `any`, `_5`: `any`, `_6`: `any`, `_7`: `any`, `param`: infer P, ...`args`: `any`) => `any` ? `P` : `never`
-
-Extracts the eighth parameter type from a constructor function type.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `C` | extends (...`args`: `any`) => `any` | The constructor function type. |
-
-#### Defined in
-
-[lib/types/helpers/function-helpers.ts:354](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/function-helpers.ts#L354)
-
-___
-
-### CtorParam9
-
-Ƭ **CtorParam9**\<`C`\>: `C` extends (`_0`: `any`, `_1`: `any`, `_2`: `any`, `_3`: `any`, `_4`: `any`, `_5`: `any`, `_6`: `any`, `_7`: `any`, `_8`: `any`, `param`: infer P, ...`args`: `any`) => `any` ? `P` : `never`
-
-Extracts the ninth parameter type from a constructor function type.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `C` | extends (...`args`: `any`) => `any` | The constructor function type. |
-
-#### Defined in
-
-[lib/types/helpers/function-helpers.ts:375](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/function-helpers.ts#L375)
-
-___
-
-### CtorParamArgs
-
-Ƭ **CtorParamArgs**\<`C`\>: `C` extends (...`args`: infer P[]) => `any` ? `P` : `never`
-
-Extracts the parameter types from a constructor function type.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `C` | extends (...`args`: `any`) => `any` | The constructor function type. |
-
-#### Defined in
-
-[lib/types/helpers/function-helpers.ts:212](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/function-helpers.ts#L212)
-
-___
-
-### CtorParameters
-
-Ƭ **CtorParameters**\<`C`\>: `C` extends (...`args`: infer P) => `any` ? `P` : `never`
-
-Extracts the constructor parameters from a class constructor type.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `C` | extends (...`args`: `any`) => `any` | The class constructor type. |
-
-#### Defined in
-
-[lib/types/helpers/function-helpers.ts:223](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/function-helpers.ts#L223)
-
-___
-
-### DeepReadonly
-
-Ƭ **DeepReadonly**\<`T`\>: `Readonly`\<\{ [K in keyof T]: T[K] extends number \| string \| symbol ? Readonly\<T[K]\> : T[K] extends (infer A)[] ? Readonly\<DeepReadonly\<A\>[]\> : DeepReadonly\<T[K]\> }\>
-
-Represents a type that makes all properties of an object and its nested properties readonly.
-
-#### Type parameters
-
-| Name | Description |
-| :------ | :------ |
-| `T` | The type of the object to make readonly. |
-
-#### Defined in
-
-[lib/types/helpers/type-helpers.ts:74](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/type-helpers.ts#L74)
-
-___
-
-### EmptyFunction
-
-Ƭ **EmptyFunction**\<`R`\>: () => `R`
-
-Represents an empty function that takes no arguments and returns a value of type R.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `R` | `void` | The return type of the function. |
-
-#### Type declaration
-
-▸ (): `R`
-
-##### Returns
-
-`R`
-
-#### Defined in
-
-[lib/types/helpers/function-helpers.ts:17](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/function-helpers.ts#L17)
-
-___
-
-### HexCharacter
-
-Ƭ **HexCharacter**: [`SingleNumberString`](modules.md#singlenumberstring) \| `HexCharactersSmall` \| `HexCharactersBig`
-
-Represents a hex character.
-It can be either a single number string, a small hex character, or a big hex character.
-
-#### Defined in
-
-[lib/types/helpers/string-helpers.ts:60](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/string-helpers.ts#L60)
-
-___
-
-### InstanceType
-
-Ƭ **InstanceType**\<`T`\>: `T` extends (...`args`: `any`[]) => infer R ? `R` : `never`
-
-Extracts the instance type from a constructor function type.
-
-#### Type parameters
-
-| Name | Description |
-| :------ | :------ |
-| `T` | The constructor function type. |
-
-#### Defined in
-
-[lib/types/helpers/type-helpers.ts:66](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/type-helpers.ts#L66)
-
-___
-
-### Mutable
-
-Ƭ **Mutable**\<`T`\>: \{ -readonly [P in keyof T]: T[P] }
-
-Makes all properties of a type mutable by removing the readonly modifier.
-
-#### Type parameters
-
-| Name | Description |
-| :------ | :------ |
-| `T` | The type to make mutable. |
-
-#### Defined in
-
-[lib/types/helpers/type-helpers.ts:14](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/type-helpers.ts#L14)
-
-___
-
-### Nested
-
-Ƭ **Nested**\<`T`, `ChildKey`\>: `T` & \{ [key in ChildKey]?: Nested\<T, ChildKey\>[] \| Set\<Nested\<T, ChildKey\>\> }
-
-Represents a nested object with a specified child key.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `T` | `T` | The type of the object. |
-| `ChildKey` | extends `string` = ``"children"`` | The type of the child key. |
-
-#### Defined in
-
-[lib/types/helpers/type-helpers.ts:6](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/type-helpers.ts#L6)
-
-___
-
-### NonEmptyArray
-
-Ƭ **NonEmptyArray**\<`T`\>: [`ArrayWithAtLeast1`](modules.md#arraywithatleast1)\<`T`\>
-
-Represents a non-empty Array type.
-
-#### Type parameters
-
-| Name | Description |
-| :------ | :------ |
-| `T` | The type of elements in the array. |
-
-#### Defined in
-
-[lib/types/helpers/collection-helpers.ts:45](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/collection-helpers.ts#L45)
-
-___
-
-### NotPromise
-
-Ƭ **NotPromise**\<`T`\>: `T` extends `Promise`\<`T`\> ? `never` : `T`
-
-Exclude the promise type from the given type.
-If the type is a promise, it returns `never`, otherwise it returns the original type.
-
-#### Type parameters
-
-| Name | Description |
-| :------ | :------ |
-| `T` | The type to exclude the promise from. |
-
-#### Defined in
-
-[lib/types/helpers/type-helpers.ts:89](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/type-helpers.ts#L89)
-
-___
-
-### Nullish
-
-Ƭ **Nullish**: ``null`` \| `undefined`
-
-Represents a type that can be null or undefined.
-
-#### Defined in
-
-[lib/types/helpers/nullish-helpers.ts:18](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/nullish-helpers.ts#L18)
-
-___
-
-### OptionalKeys
-
-Ƭ **OptionalKeys**\<`T`\>: \{ [K in keyof T]-?: Object extends Pick\<T, K\> ? K : never } extends \{ [\_ in keyof T]: infer U } ? `U` : `never`
-
-Get the optional keys of a given type.
-
-#### Type parameters
-
-| Name | Description |
-| :------ | :------ |
-| `T` | The type to extract optional keys from. |
-
-#### Defined in
-
-[lib/types/helpers/nullish-helpers.ts:32](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/nullish-helpers.ts#L32)
-
-___
-
-### OptionalT
-
-Ƭ **OptionalT**\<`T`\>: `T` \| [`Nullish`](modules.md#nullish)
-
-Represents an optional value that can either be of type T or [Nullish](modules.md#nullish).
-
-#### Type parameters
-
-| Name | Description |
-| :------ | :------ |
-| `T` | The type. |
-
-#### Defined in
-
-[lib/types/helpers/nullish-helpers.ts:24](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/nullish-helpers.ts#L24)
-
-___
-
-### Param
-
-Ƭ **Param**\<`F`\>: `F` extends (`param`: infer P, ...`args`: `any`[]) => `any` ? `P` : `never`
-
-Extracts the first parameter type from a function type.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `F` | extends (...`args`: `any`) => `any` | The function type. |
-
-#### Defined in
-
-[lib/types/helpers/function-helpers.ts:30](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/function-helpers.ts#L30)
-
-___
-
-### Param1
-
-Ƭ **Param1**\<`F`\>: [`Param`](modules.md#param)\<`F`\>
-
-Extracts the first parameter type from a function type.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `F` | extends (...`args`: `any`) => `any` | The function type. |
-
-#### Defined in
-
-[lib/types/helpers/function-helpers.ts:42](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/function-helpers.ts#L42)
-
-___
-
-### Param10
-
-Ƭ **Param10**\<`F`\>: `F` extends (`_0`: `any`, `_1`: `any`, `_2`: `any`, `_3`: `any`, `_4`: `any`, `_5`: `any`, `_6`: `any`, `_7`: `any`, `_8`: `any`, `param`: infer P, ...`args`: `any`[]) => `any` ? `P` : `never`
-
-Extracts the tenth parameter type from a function type.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `F` | extends (...`args`: `any`) => `any` | The function type. |
-
-#### Defined in
-
-[lib/types/helpers/function-helpers.ts:180](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/function-helpers.ts#L180)
-
-___
-
-### Param2
-
-Ƭ **Param2**\<`F`\>: `F` extends (`_0`: `any`, `param`: infer P, ...`args`: `any`[]) => `any` ? `P` : `never`
-
-Extracts the second parameter type from a function type.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `F` | extends (...`args`: `any`) => `any` | The function type. |
-
-#### Defined in
-
-[lib/types/helpers/function-helpers.ts:49](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/function-helpers.ts#L49)
-
-___
-
-### Param3
-
-Ƭ **Param3**\<`F`\>: `F` extends (`_0`: `any`, `_1`: `any`, `param`: infer P, ...`args`: `any`[]) => `any` ? `P` : `never`
-
-Extracts the third parameter type from a function type.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `F` | extends (...`args`: `any`) => `any` | The function type. |
-
-#### Defined in
-
-[lib/types/helpers/function-helpers.ts:61](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/function-helpers.ts#L61)
-
-___
-
-### Param4
-
-Ƭ **Param4**\<`F`\>: `F` extends (`_0`: `any`, `_1`: `any`, `_2`: `any`, `param`: infer P, ...`args`: `any`[]) => `any` ? `P` : `never`
-
-Extracts the fourth parameter type from a function type.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `F` | extends (...`args`: `any`) => `any` | The function type. |
-
-#### Defined in
-
-[lib/types/helpers/function-helpers.ts:75](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/function-helpers.ts#L75)
-
-___
-
-### Param5
-
-Ƭ **Param5**\<`F`\>: `F` extends (`_0`: `any`, `_1`: `any`, `_2`: `any`, `_3`: `any`, `param`: infer P, ...`args`: `any`[]) => `any` ? `P` : `never`
-
-Extracts the fifth parameter type from a function type.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `F` | extends (...`args`: `any`) => `any` | The function type. |
-
-#### Defined in
-
-[lib/types/helpers/function-helpers.ts:90](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/function-helpers.ts#L90)
-
-___
-
-### Param6
-
-Ƭ **Param6**\<`F`\>: `F` extends (`_0`: `any`, `_1`: `any`, `_2`: `any`, `_3`: `any`, `_4`: `any`, `param`: infer P, ...`args`: `any`[]) => `any` ? `P` : `never`
-
-Extracts the sixth parameter type from a function type.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `F` | extends (...`args`: `any`) => `any` | The function type. |
-
-#### Defined in
-
-[lib/types/helpers/function-helpers.ts:106](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/function-helpers.ts#L106)
-
-___
-
-### Param7
-
-Ƭ **Param7**\<`F`\>: `F` extends (`_0`: `any`, `_1`: `any`, `_2`: `any`, `_3`: `any`, `_4`: `any`, `_5`: `any`, `param`: infer P, ...`args`: `any`[]) => `any` ? `P` : `never`
-
-Extracts the seventh parameter type from a function type.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `F` | extends (...`args`: `any`) => `any` | The function type. |
-
-#### Defined in
-
-[lib/types/helpers/function-helpers.ts:123](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/function-helpers.ts#L123)
-
-___
-
-### Param8
-
-Ƭ **Param8**\<`F`\>: `F` extends (`_0`: `any`, `_1`: `any`, `_2`: `any`, `_3`: `any`, `_4`: `any`, `_5`: `any`, `_6`: `any`, `param`: infer P, ...`args`: `any`[]) => `any` ? `P` : `never`
-
-Extracts the eighth parameter type from a function type.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `F` | extends (...`args`: `any`) => `any` | The function type. |
-
-#### Defined in
-
-[lib/types/helpers/function-helpers.ts:141](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/function-helpers.ts#L141)
-
-___
-
-### Param9
-
-Ƭ **Param9**\<`F`\>: `F` extends (`_0`: `any`, `_1`: `any`, `_2`: `any`, `_3`: `any`, `_4`: `any`, `_5`: `any`, `_6`: `any`, `_7`: `any`, `param`: infer P, ...`args`: `any`[]) => `any` ? `P` : `never`
-
-Extracts the ninth parameter type from a function type.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `F` | extends (...`args`: `any`) => `any` | The function type. |
-
-#### Defined in
-
-[lib/types/helpers/function-helpers.ts:160](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/function-helpers.ts#L160)
-
-___
-
-### ParamArgs
-
-Ƭ **ParamArgs**\<`F`\>: `F` extends (...`args`: infer P[]) => `any` ? `P` : `never`
-
-Extracts the parameter types from a function type.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `F` | extends (...`args`: `any`) => `any` | The function type. |
-
-#### Defined in
-
-[lib/types/helpers/function-helpers.ts:201](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/function-helpers.ts#L201)
-
-___
-
-### Prettify
-
-Ƭ **Prettify**\<`T`\>: \{ [P in keyof T]: T[P] }
-
-Type helper that prettifies the properties of a given type.
-
-#### Type parameters
-
-| Name | Description |
-| :------ | :------ |
-| `T` | The type to prettify. |
-
-#### Defined in
-
-[lib/types/helpers/type-helpers.ts:22](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/type-helpers.ts#L22)
-
-___
-
-### Primitive
-
-Ƭ **Primitive**: `number` \| `string` \| `boolean` \| `bigint` \| `symbol`
-
-Represents a primitive type in TypeScript.
-A primitive can be one of the following types: number, string, boolean, bigint, or symbol.
-
-#### Defined in
-
-[lib/types/helpers/primitive-helpers.ts:7](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/primitive-helpers.ts#L7)
-
-___
-
-### PrimitiveNullish
-
-Ƭ **PrimitiveNullish**: [`OptionalT`](modules.md#optionalt)\<`number` \| `string` \| `boolean` \| `bigint` \| `symbol`\>
-
-Represents a type that can be either a primitive value (number, string, boolean, bigint, symbol)
-or null or undefined.
-
-#### Defined in
-
-[lib/types/helpers/primitive-helpers.ts:13](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/primitive-helpers.ts#L13)
-
-___
-
-### PromiseOrAwaited
-
-Ƭ **PromiseOrAwaited**\<`T`\>: `Promise`\<`T`\> \| `T`
-
-Represents a type that can either be a Promise<T> or a value of type T.
-
-**`Typeparam`**
-
-T - The type of the value.
-
-#### Type parameters
-
-| Name |
-| :------ |
-| `T` |
-
-#### Defined in
-
-[lib/types/helpers/type-helpers.ts:52](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/type-helpers.ts#L52)
-
-___
-
-### Promisify
-
-Ƭ **Promisify**\<`F`\>: (...`args`: `Parameters`\<`F`\>) => `Promise`\<`ReturnType`\<`F`\>\>
-
-Promisifies a function type.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `F` | extends (...`args`: `any`[]) => `any` | The function type to be promisified. |
-
-#### Type declaration
-
-▸ (`...args`): `Promise`\<`ReturnType`\<`F`\>\>
-
-##### Parameters
-
-| Name | Type |
-| :------ | :------ |
-| `...args` | `Parameters`\<`F`\> |
-
-##### Returns
-
-`Promise`\<`ReturnType`\<`F`\>\>
-
-#### Defined in
-
-[lib/types/helpers/function-helpers.ts:420](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/function-helpers.ts#L420)
-
-___
-
-### Quotation
-
-Ƭ **Quotation**: ``"'"`` \| ``"\""`` \| ``"`"`` \| ``"´"``
-
-Represents a quotation mark.
-It can be one of the following characters: "'", '"', '`', '´'.
-
-#### Defined in
-
-[lib/types/helpers/string-helpers.ts:22](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/string-helpers.ts#L22)
-
-___
-
-### RecordKey
-
-Ƭ **RecordKey**\<`R`\>: `R` extends `Record`\<infer Key, `unknown`\> ? `Key` : `never`
-
-Extracts the key type from a record type.
-
-#### Type parameters
-
-| Name | Description |
-| :------ | :------ |
-| `R` | The record type. |
-
-#### Defined in
-
-[lib/types/helpers/type-helpers.ts:31](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/type-helpers.ts#L31)
-
-___
-
-### RecordKeyValue
-
-Ƭ **RecordKeyValue**\<`R`\>: [[`RecordKey`](modules.md#recordkey)\<`R`\>, [`RecordValue`](modules.md#recordvalue)\<`R`\>]
-
-Represents a key-value pair in a record.
-
-#### Type parameters
-
-| Name | Description |
-| :------ | :------ |
-| `R` | The type of the record. |
-
-#### Defined in
-
-[lib/types/helpers/type-helpers.ts:45](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/type-helpers.ts#L45)
-
-___
-
-### RecordValue
-
-Ƭ **RecordValue**\<`R`\>: `R` extends `Record`\<keyof `any`, infer Value\> ? `Value` : `never`
-
-Extracts the value type from a record type.
-
-#### Type parameters
-
-| Name | Description |
-| :------ | :------ |
-| `R` | The record type. |
-
-#### Defined in
-
-[lib/types/helpers/type-helpers.ts:38](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/type-helpers.ts#L38)
-
-___
-
-### RecursiveArray
-
-Ƭ **RecursiveArray**\<`T`\>: `T` \| `undefined` \| [`RecursiveArray`](modules.md#recursivearray)\<`T`\>[]
-
-Represents a recursive Array that can contain values of type T, undefined, or other recursive arrays.
-
-#### Type parameters
-
-| Name | Description |
-| :------ | :------ |
-| `T` | The type of values contained in the array. |
-
-#### Defined in
-
-[lib/types/helpers/collection-helpers.ts:75](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/collection-helpers.ts#L75)
-
-___
-
-### RequiredKeys
-
-Ƭ **RequiredKeys**\<`T`\>: \{ [K in keyof T]-?: Object extends Pick\<T, K\> ? never : K } extends \{ [\_ in keyof T]: infer U } ? `U` : `never`
-
-Get the required keys of a given type.
-
-**`Param`**
-
-The type to calculate the required keys for.
-
-#### Type parameters
-
-| Name | Description |
-| :------ | :------ |
-| `T` | The type to calculate the required keys for. |
-
-#### Defined in
-
-[lib/types/helpers/nullish-helpers.ts:45](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/nullish-helpers.ts#L45)
-
-___
-
-### SetLike
-
-Ƭ **SetLike**\<`Value`\>: `Value` \| `Set`\<`Value`\>
-
-Represents a type that can either be a single Value or a Set of Value.
-
-#### Type parameters
-
-| Name | Description |
-| :------ | :------ |
-| `Value` | The type of the values in the Set. |
-
-#### Defined in
-
-[lib/types/helpers/collection-helpers.ts:18](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/collection-helpers.ts#L18)
-
-___
-
-### SimpleFunction
-
-Ƭ **SimpleFunction**\<`P`, `R`\>: (`value`: `P`) => `R`
-
-Represents a simple function that takes a parameter of type P and returns a value of type R.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `P` | `P` | The type of the parameter. |
-| `R` | `void` | The type of the return value. |
-
-#### Type declaration
-
-▸ (`value`): `R`
-
-##### Parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | `P` | The value of type P to be passed to the function. |
-
-##### Returns
-
-`R`
-
-#### Defined in
-
-[lib/types/helpers/function-helpers.ts:10](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/function-helpers.ts#L10)
-
-___
-
-### SingleNumber
-
-Ƭ **SingleNumber**: ``0`` \| ``1`` \| ``2`` \| ``3`` \| ``4`` \| ``5`` \| ``6`` \| ``7`` \| ``8`` \| ``9``
-
-Represents a single number type.
-It can only be one of the following values: 0, 1, 2, 3, 4, 5, 6, 7, 8, or 9.
-
-#### Defined in
-
-[lib/types/helpers/string-helpers.ts:44](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/string-helpers.ts#L44)
-
-___
-
-### SingleNumberString
-
-Ƭ **SingleNumberString**: ``"0"`` \| ``"1"`` \| ``"2"`` \| ``"3"`` \| ``"4"`` \| ``"5"`` \| ``"6"`` \| ``"7"`` \| ``"8"`` \| ``"9"``
-
-Represents a single number string.
-It can only have values from '0' to '9'.
-
-#### Defined in
-
-[lib/types/helpers/string-helpers.ts:28](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/string-helpers.ts#L28)
-
-___
-
-### TOrNull
-
-Ƭ **TOrNull**\<`T`\>: `T` \| ``null``
-
-Represents a type that can either be of type T or null.
-
-#### Type parameters
-
-| Name | Description |
-| :------ | :------ |
-| `T` | The type that can be nullable. |
-
-#### Defined in
-
-[lib/types/helpers/nullish-helpers.ts:13](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/nullish-helpers.ts#L13)
-
-___
-
-### TOrUndefined
-
-Ƭ **TOrUndefined**\<`T`\>: `T` \| `undefined`
-
-Represents a type that can either be of type T or undefined.
-
-#### Type parameters
-
-| Name | Description |
-| :------ | :------ |
-| `T` | The type parameter. |
-
-#### Defined in
-
-[lib/types/helpers/nullish-helpers.ts:6](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/types/helpers/nullish-helpers.ts#L6)
+Represents a mobile device.
 
 ## Variables
 
 ### EMPTY\_ARRAY
 
-• `Const` **EMPTY\_ARRAY**: readonly []
+> `const` **EMPTY\_ARRAY**: readonly \[\]
+
+Defined in: [const-utils.ts:9](https://github.com/ok-98/only-utils/blob/main/lib/utils/const-utils.ts#L9)
 
 An empty array.
 
-#### Defined in
-
-[lib/utils/const-utils.ts:9](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/const-utils.ts#L9)
-
-___
+***
 
 ### EMPTY\_OBJECT
 
-• `Const` **EMPTY\_OBJECT**: `Object`
+> `const` **EMPTY\_OBJECT**: `object`
+
+Defined in: [const-utils.ts:4](https://github.com/ok-98/only-utils/blob/main/lib/utils/const-utils.ts#L4)
 
 Represents an empty object.
 
-#### Defined in
-
-[lib/utils/const-utils.ts:4](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/const-utils.ts#L4)
-
 ## Functions
 
-### EMPTY\_ARROW\_FUNCTION
+### alwaysFalse()
 
-▸ **EMPTY_ARROW_FUNCTION**(`..._`): `void`
+> **alwaysFalse**(...`_`): `boolean`
 
-An empty arrow function that takes any number of arguments and returns void.
-
-#### Parameters
-
-| Name | Type |
-| :------ | :------ |
-| `..._` | `unknown`[] |
-
-#### Returns
-
-`void`
-
-#### Defined in
-
-[lib/utils/function-utils.ts:6](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/function-utils.ts#L6)
-
-___
-
-### EMPTY\_ASYNC\_ARROW\_FUNCTION
-
-▸ **EMPTY_ASYNC_ARROW_FUNCTION**(`..._`): `Promise`\<`void`\>
-
-An empty async arrow function.
-
-#### Parameters
-
-| Name | Type |
-| :------ | :------ |
-| `..._` | `unknown`[] |
-
-#### Returns
-
-`Promise`\<`void`\>
-
-A Promise that resolves to void.
-
-#### Defined in
-
-[lib/utils/function-utils.ts:14](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/function-utils.ts#L14)
-
-___
-
-### alwaysFalse
-
-▸ **alwaysFalse**(`..._`): `boolean`
+Defined in: [bool-utils.ts:13](https://github.com/ok-98/only-utils/blob/main/lib/utils/bool-utils.ts#L13)
 
 A utility function that always returns false.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `..._` | `undefined`[] | any parameter (ignored) |
+##### \_
+
+...`undefined`[]
+
+any parameter (ignored)
 
 #### Returns
 
@@ -1748,23 +62,23 @@ A utility function that always returns false.
 
 Always false.
 
-#### Defined in
+***
 
-[lib/utils/bool-utils.ts:13](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/bool-utils.ts#L13)
+### alwaysTrue()
 
-___
+> **alwaysTrue**(...`_`): `boolean`
 
-### alwaysTrue
-
-▸ **alwaysTrue**(`..._`): `boolean`
+Defined in: [bool-utils.ts:6](https://github.com/ok-98/only-utils/blob/main/lib/utils/bool-utils.ts#L6)
 
 Returns true always.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `..._` | `undefined`[] | any parameter (ignored) |
+##### \_
+
+...`undefined`[]
+
+any parameter (ignored)
 
 #### Returns
 
@@ -1772,59 +86,61 @@ Returns true always.
 
 Always true
 
-#### Defined in
+***
 
-[lib/utils/bool-utils.ts:6](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/bool-utils.ts#L6)
+### areDefined()
 
-___
+> **areDefined**\<`T`\>(`values`): `values is T[]`
 
-### areDefined
-
-▸ **areDefined**\<`T`\>(`values`): values is T[]
+Defined in: [nullish-utils.ts:24](https://github.com/ok-98/only-utils/blob/main/lib/utils/nullish-utils.ts#L24)
 
 Checks if all values in an array are defined.
 
-#### Type parameters
+#### Type Parameters
 
-| Name |
-| :------ |
-| `T` |
+##### T
+
+`T`
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `values` | [`OptionalT`](modules.md#optionalt)\<`T`\>[] | The array of values to check. |
+##### values
+
+`Optional`\<`T`\>[]
+
+The array of values to check.
 
 #### Returns
 
-values is T[]
+`values is T[]`
 
 `true` if all values are defined, `false` otherwise.
 
-#### Defined in
+***
 
-[lib/utils/nullish-utils.ts:24](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/nullish-utils.ts#L24)
+### areEqual()
 
-___
+> **areEqual**\<`T`\>(...`values`): `boolean`
 
-### areEqual
-
-▸ **areEqual**\<`T`\>(`...values`): `boolean`
+Defined in: [object-utils.ts:42](https://github.com/ok-98/only-utils/blob/main/lib/utils/object-utils.ts#L42)
 
 Checks if multiple values are equal.
 
-#### Type parameters
+#### Type Parameters
 
-| Name | Description |
-| :------ | :------ |
-| `T` | The type of the values. |
+##### T
+
+`T`
+
+The type of the values.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `...values` | [`T`, `T`, ...T[]] | The values to compare. |
+##### values
+
+...\[`T`, `T`, `...T[]`\]
+
+The values to compare.
 
 #### Returns
 
@@ -1832,60 +148,67 @@ Checks if multiple values are equal.
 
 - True if all values are equal, false otherwise.
 
-#### Defined in
+***
 
-[lib/utils/object-utils.ts:36](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/object-utils.ts#L36)
+### areNotDefined()
 
-___
+> **areNotDefined**\<`T`\>(`values`): `values is Nullish[]`
 
-### areNotDefined
-
-▸ **areNotDefined**\<`T`\>(`values`): values is Nullish[]
+Defined in: [nullish-utils.ts:43](https://github.com/ok-98/only-utils/blob/main/lib/utils/nullish-utils.ts#L43)
 
 Checks if all values in an array are not defined.
 
-#### Type parameters
+#### Type Parameters
 
-| Name |
-| :------ |
-| `T` |
+##### T
+
+`T`
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `values` | [`OptionalT`](modules.md#optionalt)\<`T`\>[] | The array of values to check. |
+##### values
+
+`Optional`\<`T`\>[]
+
+The array of values to check.
 
 #### Returns
 
-values is Nullish[]
+`values is Nullish[]`
 
 True if all values are not defined, false otherwise.
 
-#### Defined in
+***
 
-[lib/utils/nullish-utils.ts:43](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/nullish-utils.ts#L43)
+### asArray()
 
-___
+> **asArray**\<`Value`, `Key`\>(`value`): `Value`[]
 
-### asArray
-
-▸ **asArray**\<`Value`, `Key`\>(`value`): `Value`[]
+Defined in: [collection-utils/list-utils.ts:80](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L80)
 
 Converts a collection-like value into an array.
 
-#### Type parameters
+#### Type Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `Value` | `Value` | The type of values in the collection. |
-| `Key` | `unknown` | The type of keys in the collection. |
+##### Value
+
+`Value`
+
+The type of values in the collection.
+
+##### Key
+
+`Key` = `unknown`
+
+The type of keys in the collection.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | [`OptionalT`](modules.md#optionalt)\<[`CollectionLike`](modules.md#collectionlike)\<`Value`, `Key`\>\> | The collection-like value to convert. |
+##### value
+
+`Optional`\<`CollectionLike`\<`Value`, `Key`\>\>
+
+The collection-like value to convert.
 
 #### Returns
 
@@ -1893,29 +216,31 @@ Converts a collection-like value into an array.
 
 - The converted array.
 
-#### Defined in
+***
 
-[lib/utils/collection-utils/list-utils.ts:81](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/collection-utils/list-utils.ts#L81)
+### asType()
 
-___
+> **asType**\<`T`\>(`value`): `T`
 
-### asType
-
-▸ **asType**\<`T`\>(`value`): `T`
+Defined in: [object-utils.ts:97](https://github.com/ok-98/only-utils/blob/main/lib/utils/object-utils.ts#L97)
 
 Casts a value to the specified type.
 
-#### Type parameters
+#### Type Parameters
 
-| Name | Description |
-| :------ | :------ |
-| `T` | The type to cast the value to. |
+##### T
+
+`T`
+
+The type to cast the value to.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | `unknown` | The value to be casted. |
+##### value
+
+`unknown`
+
+The value to be casted.
 
 #### Returns
 
@@ -1923,111 +248,131 @@ Casts a value to the specified type.
 
 The casted value.
 
-#### Defined in
+***
 
-[lib/utils/object-utils.ts:91](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/object-utils.ts#L91)
+### asValueOrNull()
 
-___
+> **asValueOrNull**\<`T`\>(`value`): `TOrNull`\<`T`\>
 
-### asValueOrNull
-
-▸ **asValueOrNull**\<`T`\>(`value`): [`TOrNull`](modules.md#tornull)\<`T`\>
+Defined in: [nullish-utils.ts:63](https://github.com/ok-98/only-utils/blob/main/lib/utils/nullish-utils.ts#L63)
 
 Returns the value if it is defined, otherwise returns null.
 
-#### Type parameters
+#### Type Parameters
 
-| Name |
-| :------ |
-| `T` |
+##### T
+
+`T`
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | [`OptionalT`](modules.md#optionalt)\<`T`\> | The value to check. |
+##### value
+
+`Optional`\<`T`\>
+
+The value to check.
 
 #### Returns
 
-[`TOrNull`](modules.md#tornull)\<`T`\>
+`TOrNull`\<`T`\>
 
 The value if it is defined, otherwise null.
 
-#### Defined in
+***
 
-[lib/utils/nullish-utils.ts:72](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/nullish-utils.ts#L72)
+### asValueOrUndefined()
 
-___
+> **asValueOrUndefined**\<`T`\>(`value`): `TOrUndefined`\<`T`\>
 
-### asValueOrUndefined
-
-▸ **asValueOrUndefined**\<`T`\>(`value`): [`TOrUndefined`](modules.md#torundefined)\<`T`\>
+Defined in: [nullish-utils.ts:55](https://github.com/ok-98/only-utils/blob/main/lib/utils/nullish-utils.ts#L55)
 
 Converts an optional value to its corresponding value or undefined.
 
-#### Type parameters
+#### Type Parameters
 
-| Name |
-| :------ |
-| `T` |
+##### T
+
+`T`
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | [`OptionalT`](modules.md#optionalt)\<`T`\> | The optional value to convert. |
+##### value
+
+`Optional`\<`T`\>
+
+The optional value to convert.
 
 #### Returns
 
-[`TOrUndefined`](modules.md#torundefined)\<`T`\>
+`TOrUndefined`\<`T`\>
 
 The corresponding value if it is defined, otherwise undefined.
 
-#### Defined in
+***
 
-[lib/utils/nullish-utils.ts:64](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/nullish-utils.ts#L64)
+### asyncForEach()
 
-___
+> **asyncForEach**\<`T`\>(`array`, `callback`, `resolveType?`): `Promise`\<`void`[]\>
 
-### asyncForEach
+Defined in: [collection-utils/list-utils.ts:315](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L315)
 
-▸ **asyncForEach**\<`T`\>(`array`, `callback`): `Promise`\<`void`\>
+Asynchronously iterates over an array and executes a callback function for each item.
 
-#### Type parameters
+#### Type Parameters
 
-| Name |
-| :------ |
-| `T` |
+##### T
+
+`T`
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `array` | `T`[] |
-| `callback` | [`Promisify`](modules.md#promisify)\<(`item`: `T`, `index`: `number`, `array`: `T`[]) => `void`\> |
+##### array
+
+`T`[]
+
+The array to iterate over.
+
+##### callback
+
+`Promisify`\<(`item`, `index`, `array`) => `void`\>
+
+The callback function to execute for each item.
+
+##### resolveType?
+
+`"all"` \| `"allSettled"` = `'all'`
+
+The type of promise resolution. Defaults to 'all'.
 
 #### Returns
 
-`Promise`\<`void`\>
+`Promise`\<`void`[]\>
 
-#### Defined in
+A promise that resolves to an array of void results.
 
-[lib/utils/collection-utils/list-utils.ts:298](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/collection-utils/list-utils.ts#L298)
+***
 
-___
+### braceYourself()
 
-### braceYourself
+> **braceYourself**(`value`, `start?`): `string`
 
-▸ **braceYourself**(`value`, `«destructured»?`): `string`
+Defined in: [string-utils.ts:12](https://github.com/ok-98/only-utils/blob/main/lib/utils/string-utils.ts#L12)
 
 Wraps the given value with braces.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | `string` | The value to be wrapped. |
-| `«destructured»` | [`Braces`](modules.md#braces) | - |
+##### value
+
+`string`
+
+The value to be wrapped.
+
+##### start?
+
+`Braces` = `...`
+
+The starting brace character. Default is '{'.
 
 #### Returns
 
@@ -2035,31 +380,41 @@ Wraps the given value with braces.
 
 The wrapped value.
 
-#### Defined in
+***
 
-[lib/utils/string-utils.ts:13](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/string-utils.ts#L13)
+### delayedFunction()
 
-___
+> **delayedFunction**\<`R`\>(`ms`, `fn`, ...`funcProps`): `Promise`\<`R`\>
 
-### delayedFunction
-
-▸ **delayedFunction**\<`R`\>(`ms`, `fn`, `...funcProps`): `Promise`\<`R`\>
+Defined in: [async-utils.ts:40](https://github.com/ok-98/only-utils/blob/main/lib/utils/async-utils.ts#L40)
 
 Executes a function after a specified delay.
 
-#### Type parameters
+#### Type Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `R` | `void` |
+##### R
+
+`R` = `void`
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `ms` | `number` | The delay in milliseconds. |
-| `fn` | [`AsyncFunctionOrNot`](modules.md#asyncfunctionornot)\<[`AnyFunction`](modules.md#anyfunction)\<`R`\>\> | The function to be executed. |
-| `...funcProps` | `any`[] | The parameters to be passed to the function. |
+##### ms
+
+`number`
+
+The delay in milliseconds.
+
+##### fn
+
+`AsyncFunctionOrNot`\<`AnyFunction`\<`R`\>\>
+
+The function to be executed.
+
+##### funcProps
+
+...`any`[]
+
+The parameters to be passed to the function.
 
 #### Returns
 
@@ -2067,193 +422,167 @@ Executes a function after a specified delay.
 
 A promise that resolves with the result of the function execution.
 
-#### Defined in
+***
 
-[lib/utils/async-utils.ts:44](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/async-utils.ts#L44)
+### EMPTY\_ARROW\_FUNCTION()
 
-___
+> **EMPTY\_ARROW\_FUNCTION**(...`_`): `void`
 
-### dirExtists
+Defined in: [function-utils.ts:6](https://github.com/ok-98/only-utils/blob/main/lib/utils/function-utils.ts#L6)
 
-▸ **dirExtists**(`path`): `Promise`\<`boolean`\>
-
-#### Parameters
-
-| Name | Type |
-| :------ | :------ |
-| `path` | `PathLike` |
-
-#### Returns
-
-`Promise`\<`boolean`\>
-
-#### Defined in
-
-[lib/utils/file-utils.ts:14](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/file-utils.ts#L14)
-
-___
-
-### dirExtistsSync
-
-▸ **dirExtistsSync**(`path`): `boolean`
+An empty arrow function that takes any number of arguments and returns void.
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `path` | `PathLike` |
+##### \_
 
-#### Returns
-
-`boolean`
-
-#### Defined in
-
-[lib/utils/file-utils.ts:17](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/file-utils.ts#L17)
-
-___
-
-### emptyListToUndefined
-
-▸ **emptyListToUndefined**\<`Value`\>(`value`): `undefined` \| [`CollectionLike`](modules.md#collectionlike)\<`Value`\>
-
-Converts an empty list to undefined.
-
-#### Type parameters
-
-| Name |
-| :------ |
-| `Value` |
-
-#### Parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | [`CollectionLike`](modules.md#collectionlike)\<`Value`\> | The list to convert. |
-
-#### Returns
-
-`undefined` \| [`CollectionLike`](modules.md#collectionlike)\<`Value`\>
-
-The converted list, or undefined if the list is empty.
-
-#### Defined in
-
-[lib/utils/collection-utils/list-utils.ts:186](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/collection-utils/list-utils.ts#L186)
-
-___
-
-### emptyStringToUndefined
-
-▸ **emptyStringToUndefined**(`value`): [`TOrUndefined`](modules.md#torundefined)\<`string`\>
-
-Converts an empty string to undefined.
-
-#### Parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | [`OptionalT`](modules.md#optionalt)\<`string`\> | The string value to convert. |
-
-#### Returns
-
-[`TOrUndefined`](modules.md#torundefined)\<`string`\>
-
-The converted string value or undefined if the input is an empty string.
-
-#### Defined in
-
-[lib/utils/string-utils.ts:33](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/string-utils.ts#L33)
-
-___
-
-### executeIfDefined
-
-▸ **executeIfDefined**\<`T`\>(`value`, `callback`): `void`
-
-Executes the provided callback function if the value is defined.
-
-#### Type parameters
-
-| Name | Description |
-| :------ | :------ |
-| `T` | The type of the value. |
-
-#### Parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | [`OptionalT`](modules.md#optionalt)\<`T`\> | The value to check for definedness. |
-| `callback` | [`SimpleFunction`](modules.md#simplefunction)\<`T`\> | The callback function to execute if the value is defined. |
+...`unknown`[]
 
 #### Returns
 
 `void`
 
-#### Defined in
+***
 
-[lib/utils/nullish-utils.ts:95](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/nullish-utils.ts#L95)
+### EMPTY\_ASYNC\_ARROW\_FUNCTION()
 
-___
+> **EMPTY\_ASYNC\_ARROW\_FUNCTION**(...`_`): `Promise`\<`void`\>
 
-### fileExtists
+Defined in: [function-utils.ts:14](https://github.com/ok-98/only-utils/blob/main/lib/utils/function-utils.ts#L14)
 
-▸ **fileExtists**(`path`): `Promise`\<`boolean`\>
-
-#### Parameters
-
-| Name | Type |
-| :------ | :------ |
-| `path` | `PathLike` |
-
-#### Returns
-
-`Promise`\<`boolean`\>
-
-#### Defined in
-
-[lib/utils/file-utils.ts:8](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/file-utils.ts#L8)
-
-___
-
-### fileExtistsSync
-
-▸ **fileExtistsSync**(`path`): `boolean`
+An empty async arrow function.
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `path` | `PathLike` |
+##### \_
+
+...`unknown`[]
 
 #### Returns
 
-`boolean`
+`Promise`\<`void`\>
 
-#### Defined in
+A Promise that resolves to void.
 
-[lib/utils/file-utils.ts:11](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/file-utils.ts#L11)
+***
 
-___
+### emptyListToUndefined()
 
-### filterAsync
+> **emptyListToUndefined**\<`Value`\>(`value`): `TOrUndefined`\<`CollectionLike`\<`Value`\>\>
 
-▸ **filterAsync**\<`T`\>(`array`, `predicate`): `Promise`\<`T`[]\>
+Defined in: [collection-utils/list-utils.ts:188](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L188)
+
+Converts an empty list to undefined.
+
+#### Type Parameters
+
+##### Value
+
+`Value`
+
+#### Parameters
+
+##### value
+
+`CollectionLike`\<`Value`\>
+
+The list to convert.
+
+#### Returns
+
+`TOrUndefined`\<`CollectionLike`\<`Value`\>\>
+
+The converted list, or undefined if the list is empty.
+
+***
+
+### emptyStringToUndefined()
+
+> **emptyStringToUndefined**(`value`): `TOrUndefined`\<`string`\>
+
+Defined in: [string-utils.ts:32](https://github.com/ok-98/only-utils/blob/main/lib/utils/string-utils.ts#L32)
+
+Converts an empty string to undefined.
+
+#### Parameters
+
+##### value
+
+`Optional`\<`string`\>
+
+The string value to convert.
+
+#### Returns
+
+`TOrUndefined`\<`string`\>
+
+The converted string value or undefined if the input is an empty string.
+
+***
+
+### executeIfDefined()
+
+> **executeIfDefined**\<`T`\>(`value`, `callback`): `void`
+
+Defined in: [nullish-utils.ts:86](https://github.com/ok-98/only-utils/blob/main/lib/utils/nullish-utils.ts#L86)
+
+Executes the provided callback function if the value is defined.
+
+#### Type Parameters
+
+##### T
+
+`T`
+
+The type of the value.
+
+#### Parameters
+
+##### value
+
+`Optional`\<`T`\>
+
+The value to check for definedness.
+
+##### callback
+
+`SimpleFunction`\<`T`\>
+
+The callback function to execute if the value is defined.
+
+#### Returns
+
+`void`
+
+***
+
+### filterAsync()
+
+> **filterAsync**\<`T`\>(`array`, `predicate`): `Promise`\<`T`[]\>
+
+Defined in: [async-utils.ts:102](https://github.com/ok-98/only-utils/blob/main/lib/utils/async-utils.ts#L102)
 
 Filters an array asynchronously based on a predicate function.
 
-#### Type parameters
+#### Type Parameters
 
-| Name |
-| :------ |
-| `T` |
+##### T
+
+`T`
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `array` | `T`[] | The array to filter. |
-| `predicate` | (`value`: `T`) => [`PromiseOrAwaited`](modules.md#promiseorawaited)\<`boolean`\> | The predicate function that determines whether an item should be included in the filtered array. |
+##### array
+
+`T`[]
+
+The array to filter.
+
+##### predicate
+
+(`value`) => `PromiseOrAwaited`\<`boolean`\>
+
+The predicate function that determines whether an item should be included in the filtered array.
 
 #### Returns
 
@@ -2261,117 +590,138 @@ Filters an array asynchronously based on a predicate function.
 
 A promise that resolves to the filtered array.
 
-#### Defined in
+***
 
-[lib/utils/async-utils.ts:106](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/async-utils.ts#L106)
+### filterNullishArray()
 
-___
+> **filterNullishArray**\<`Value`\>(`value`): `ArrayLike`\<`Optional`\<`Value`\>\>
 
-### filterNullishArray
-
-▸ **filterNullishArray**\<`Value`\>(`value`): `Value`[]
+Defined in: [collection-utils/list-utils.ts:91](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L91)
 
 Filters out nullish values from an array-like object.
 
-#### Type parameters
+#### Type Parameters
 
-| Name | Description |
-| :------ | :------ |
-| `Value` | The type of values in the array. |
+##### Value
+
+`Value`
+
+The type of values in the array.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | [`ArrayLike`](modules.md#arraylike)\<[`OptionalT`](modules.md#optionalt)\<`Value`\>\> | The array-like object to filter. |
+##### value
+
+`ArrayLike`\<`Optional`\<`Value`\>\>
+
+The array-like object to filter.
 
 #### Returns
 
-`Value`[]
+`ArrayLike`\<`Optional`\<`Value`\>\>
 
 A new array containing only the non-nullish values.
 
-#### Defined in
+***
 
-[lib/utils/collection-utils/list-utils.ts:92](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/collection-utils/list-utils.ts#L92)
+### filterNullishMap()
 
-___
+> **filterNullishMap**\<`Key`, `Value`\>(`value`): `Map`\<`Key`, `Optional`\<`Value`\>\>
 
-### filterNullishMap
-
-▸ **filterNullishMap**\<`Key`, `Value`\>(`value`): `Map`\<`Key`, `Value`\>
+Defined in: [collection-utils/list-utils.ts:130](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L130)
 
 Filters out nullish values from a map and returns a new map with the non-nullish values.
 
-#### Type parameters
+#### Type Parameters
 
-| Name | Description |
-| :------ | :------ |
-| `Key` | The type of the keys in the map. |
-| `Value` | The type of the values in the map. |
+##### Key
+
+`Key`
+
+The type of the keys in the map.
+
+##### Value
+
+`Value`
+
+The type of the values in the map.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | `Map`\<`Key`, [`OptionalT`](modules.md#optionalt)\<`Value`\>\> | The map to filter. |
+##### value
+
+`Map`\<`Key`, `Optional`\<`Value`\>\>
+
+The map to filter.
 
 #### Returns
 
-`Map`\<`Key`, `Value`\>
+`Map`\<`Key`, `Optional`\<`Value`\>\>
 
 A new map with the non-nullish values.
 
-#### Defined in
+***
 
-[lib/utils/collection-utils/list-utils.ts:128](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/collection-utils/list-utils.ts#L128)
+### filterNullishSet()
 
-___
+> **filterNullishSet**\<`Value`\>(`value`): `SetLike`\<`Optional`\<`Value`\>\>
 
-### filterNullishSet
-
-▸ **filterNullishSet**\<`Value`\>(`value`): `Set`\<`Value`\>
+Defined in: [collection-utils/list-utils.ts:102](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L102)
 
 Filters out nullish values from a Set-like collection.
 
-#### Type parameters
+#### Type Parameters
 
-| Name | Description |
-| :------ | :------ |
-| `Value` | The type of values in the collection. |
+##### Value
+
+`Value`
+
+The type of values in the collection.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | [`SetLike`](modules.md#setlike)\<[`OptionalT`](modules.md#optionalt)\<`Value`\>\> | The Set-like collection to filter. |
+##### value
+
+`SetLike`\<`Optional`\<`Value`\>\>
+
+The Set-like collection to filter.
 
 #### Returns
 
-`Set`\<`Value`\>
+`SetLike`\<`Optional`\<`Value`\>\>
 
 A new Set containing only the non-nullish values from the input collection.
 
-#### Defined in
+***
 
-[lib/utils/collection-utils/list-utils.ts:102](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/collection-utils/list-utils.ts#L102)
+### getComputedValue()
 
-___
+> **getComputedValue**(`value`, `element`, `pseudoElt?`): `string`
 
-### getComputedValue
-
-▸ **getComputedValue**(`value`, `element`, `pseudoElt?`): `string`
+Defined in: [browser/css-utils.ts:69](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/css-utils.ts#L69)
 
 Retrieves the computed value of a CSS property for a given element.
 This function can only be executed in a browser context.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | `string` | The CSS property to retrieve the computed value for. |
-| `element` | `Element` | The element to retrieve the computed value from. |
-| `pseudoElt?` | `string` | Optional. The pseudo-element to retrieve the computed value for. |
+##### value
+
+`string`
+
+The CSS property to retrieve the computed value for.
+
+##### element
+
+`Element`
+
+The element to retrieve the computed value from.
+
+##### pseudoElt?
+
+`string`
+
+Optional. The pseudo-element to retrieve the computed value for.
 
 #### Returns
 
@@ -2379,133 +729,151 @@ This function can only be executed in a browser context.
 
 The computed value of the CSS property.
 
-**`Throws`**
+#### Throws
 
 if the function is executed outside of a browser context.
 
-#### Defined in
+***
 
-[lib/utils/browser/css-utils.ts:69](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/browser/css-utils.ts#L69)
+### getCssVariableName()
 
-___
+> **getCssVariableName**(`value`): `` `--${string}` `` \| `undefined`
 
-### getCssVarValue
-
-▸ **getCssVarValue**(`value`, `element?`, `pseudoElt?`): `undefined` \| `string`
-
-Retrieves the value of a CSS variable.
-
-#### Parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | \`--$\{string}\` \| \`var(--$\{string})\` | The CSS variable or variable name. |
-| `element?` | `Element` | The element to get the computed value from. Defaults to `document.body`. |
-| `pseudoElt?` | `string` | The pseudo-element to get the computed value from. |
-
-#### Returns
-
-`undefined` \| `string`
-
-The computed value of the CSS variable.
-
-**`Throws`**
-
-If the function is executed outside of a browser context.
-
-#### Defined in
-
-[lib/utils/browser/css-utils.ts:41](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/browser/css-utils.ts#L41)
-
-___
-
-### getCssVariableName
-
-▸ **getCssVariableName**(`value`): `undefined` \| \`--$\{string}\`
+Defined in: [browser/css-utils.ts:15](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/css-utils.ts#L15)
 
 Retrieves the name of a CSS variable from a given value.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | \`var(--$\{string})\` | The CSS variable value. |
+##### value
+
+`` `var(--${string})` ``
+
+The CSS variable value.
 
 #### Returns
 
-`undefined` \| \`--$\{string}\`
+`` `--${string}` `` \| `undefined`
 
 The name of the CSS variable, or undefined if the value is not a valid CSS variable.
 
-#### Defined in
+***
 
-[lib/utils/browser/css-utils.ts:15](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/browser/css-utils.ts#L15)
+### getCssVarValue()
 
-___
+> **getCssVarValue**(`value`, `element?`, `pseudoElt?`): `TOrUndefined`\<`string`\>
 
-### getFileSize
+Defined in: [browser/css-utils.ts:41](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/css-utils.ts#L41)
 
-▸ **getFileSize**(`filePath`): `Promise`\<`any`\>
-
-Returns the size of a file in bytes.
+Retrieves the value of a CSS variable.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `filePath` | `PathLike` | The path of the file to check. |
+##### value
+
+`` `--${string}` `` \| `` `var(--${string})` ``
+
+The CSS variable or variable name.
+
+##### element?
+
+`Element`
+
+The element to get the computed value from. Defaults to `document.body`.
+
+##### pseudoElt?
+
+`string`
+
+The pseudo-element to get the computed value from.
 
 #### Returns
 
-`Promise`\<`any`\>
+`TOrUndefined`\<`string`\>
 
-#### Defined in
+The computed value of the CSS variable.
 
-[lib/utils/file-utils.ts:106](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/file-utils.ts#L106)
+#### Throws
 
-___
+If the function is executed outside of a browser context.
 
-### getFileSizeSync
+***
 
-▸ **getFileSizeSync**(`filePath`): `any`
+### getDeviceInfo()
 
-Returns the size of a file in bytes.
+> **getDeviceInfo**(): `object` & `Partial`\<`RemoveFunctions`\<`Navigator`\>\> & `Partial`\<`RemoveFunctions`\<`Screen`\>\> & `Partial`\<`RemoveFunctions`\<`History`\>\> & `Partial`\<`RemoveFunctions`\<`Location`\>\>
+
+Defined in: [browser/device-utils.ts:114](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L114)
+
+Retrieves device information.
+
+#### Returns
+
+`object` & `Partial`\<`RemoveFunctions`\<`Navigator`\>\> & `Partial`\<`RemoveFunctions`\<`Screen`\>\> & `Partial`\<`RemoveFunctions`\<`History`\>\> & `Partial`\<`RemoveFunctions`\<`Location`\>\>
+
+An object containing device information.
+
+***
+
+### getMobileDeviceType()
+
+> **getMobileDeviceType**(`userAgent?`): [`MobileDevice`](#mobiledevice) \| `undefined`
+
+Defined in: [browser/device-utils.ts:103](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L103)
+
+Gets the type of the mobile device based on the user agent.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `filePath` | `PathLike` | The path of the file to check. |
+##### userAgent?
+
+`string`
+
+The user agent string.
 
 #### Returns
 
-`any`
+[`MobileDevice`](#mobiledevice) \| `undefined`
 
-#### Defined in
+The type of the mobile device or undefined if it is not a mobile device.
 
-[lib/utils/file-utils.ts:116](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/file-utils.ts#L116)
+***
 
-___
+### hasApproximatly()
 
-### hasApproximatly
+> **hasApproximatly**\<`T`\>(`value`, `x`, `approxRange`): `boolean`
 
-▸ **hasApproximatly**\<`T`\>(`value`, `x`, `approxRange`): `boolean`
+Defined in: [collection-utils/list-utils.ts:295](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L295)
 
 Checks if a value exists in a collection within a specified approximate range.
 
-#### Type parameters
+#### Type Parameters
 
-| Name | Description |
-| :------ | :------ |
-| `T` | The type of elements in the collection. |
+##### T
+
+`T`
+
+The type of elements in the collection.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | [`CollectionLike`](modules.md#collectionlike)\<`T`\> | The collection to search in. |
-| `x` | `number` | The value to search for. |
-| `approxRange` | `number` | The approximate range within which to search for the value. |
+##### value
+
+`CollectionLike`\<`T`\>
+
+The collection to search in.
+
+##### x
+
+`number`
+
+The value to search for.
+
+##### approxRange
+
+`number`
+
+The approximate range within which to search for the value.
 
 #### Returns
 
@@ -2513,31 +881,41 @@ Checks if a value exists in a collection within a specified approximate range.
 
 A boolean indicating whether the value exists within the approximate range.
 
-#### Defined in
+***
 
-[lib/utils/collection-utils/list-utils.ts:292](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/collection-utils/list-utils.ts#L292)
+### hasBetween()
 
-___
+> **hasBetween**\<`T`\>(`value`, `range`, `matchType?`): `boolean`
 
-### hasBetween
-
-▸ **hasBetween**\<`T`\>(`value`, `range`, `matchType?`): `boolean`
+Defined in: [collection-utils/list-utils.ts:266](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L266)
 
 Checks if the length of a collection-like value falls within a specified range.
 
-#### Type parameters
+#### Type Parameters
 
-| Name |
-| :------ |
-| `T` |
+##### T
+
+`T`
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | [`CollectionLike`](modules.md#collectionlike)\<`T`\> | The collection-like value to check. |
-| `range` | [`number`, `number`] | The range of acceptable lengths, specified as a tuple of two numbers [start, end]. |
-| `matchType?` | ``"including"`` \| ``"excluding"`` | The type of matching to perform: 'including' or 'excluding'. Defaults to 'including'. |
+##### value
+
+`CollectionLike`\<`T`\>
+
+The collection-like value to check.
+
+##### range
+
+\[`number`, `number`\]
+
+The range of acceptable lengths, specified as a tuple of two numbers [start, end].
+
+##### matchType?
+
+`"including"` \| `"excluding"`
+
+The type of matching to perform: 'including' or 'excluding'. Defaults to 'including'.
 
 #### Returns
 
@@ -2545,30 +923,37 @@ Checks if the length of a collection-like value falls within a specified range.
 
 `true` if the length of the collection-like value falls within the specified range, `false` otherwise.
 
-#### Defined in
+***
 
-[lib/utils/collection-utils/list-utils.ts:263](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/collection-utils/list-utils.ts#L263)
+### hasExactly()
 
-___
+> **hasExactly**\<`T`\>(`value`, `x`): `boolean`
 
-### hasExactly
-
-▸ **hasExactly**\<`T`\>(`value`, `x`): `boolean`
+Defined in: [collection-utils/list-utils.ts:256](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L256)
 
 Checks if a collection has exactly a specified number of elements.
 
-#### Type parameters
+#### Type Parameters
 
-| Name | Description |
-| :------ | :------ |
-| `T` | The type of elements in the collection. |
+##### T
+
+`T`
+
+The type of elements in the collection.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | [`CollectionLike`](modules.md#collectionlike)\<`T`\> | The collection to check. |
-| `x` | `number` | The number of elements to check for. |
+##### value
+
+`CollectionLike`\<`T`\>
+
+The collection to check.
+
+##### x
+
+`number`
+
+The number of elements to check for.
 
 #### Returns
 
@@ -2576,62 +961,81 @@ Checks if a collection has exactly a specified number of elements.
 
 `true` if the collection has exactly `x` elements, `false` otherwise.
 
-#### Defined in
+***
 
-[lib/utils/collection-utils/list-utils.ts:253](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/collection-utils/list-utils.ts#L253)
+### hasKey()
 
-___
+> **hasKey**\<`T`\>(`obj`, `key`): `key is keyof T`
 
-### hasKey
-
-▸ **hasKey**\<`T`\>(`obj`, `key`): key is keyof T
+Defined in: [object-utils.ts:23](https://github.com/ok-98/only-utils/blob/main/lib/utils/object-utils.ts#L23)
 
 Checks if an object has a specific key.
 
-#### Type parameters
+#### Type Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `T` | extends `object` | The type of the object. |
+##### T
+
+`T` *extends* `object`
+
+The type of the object.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `obj` | `T` | The object to check. |
-| `key` | `any` | The key to check for. |
+##### obj
+
+`T`
+
+The object to check.
+
+##### key
+
+`any`
+
+The key to check for.
 
 #### Returns
 
-key is keyof T
+`key is keyof T`
 
 A boolean indicating whether the object has the specified key.
 
-#### Defined in
+***
 
-[lib/utils/object-utils.ts:17](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/object-utils.ts#L17)
+### hasLessThan()
 
-___
+> **hasLessThan**\<`T`\>(`value`, `x`, `equals?`): `boolean`
 
-### hasLessThan
-
-▸ **hasLessThan**\<`T`\>(`value`, `x`, `equals?`): `boolean`
+Defined in: [collection-utils/list-utils.ts:241](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L241)
 
 Checks if the given collection has less than a specified number of elements.
 
-#### Type parameters
+#### Type Parameters
 
-| Name | Description |
-| :------ | :------ |
-| `T` | The type of elements in the collection. |
+##### T
+
+`T`
+
+The type of elements in the collection.
 
 #### Parameters
 
-| Name | Type | Default value | Description |
-| :------ | :------ | :------ | :------ |
-| `value` | [`CollectionLike`](modules.md#collectionlike)\<`T`\> | `undefined` | The collection to check. |
-| `x` | `number` | `undefined` | The maximum number of elements allowed. |
-| `equals` | `boolean` | `false` | Optional. If true, includes collections with exactly x elements. |
+##### value
+
+`CollectionLike`\<`T`\>
+
+The collection to check.
+
+##### x
+
+`number`
+
+The maximum number of elements allowed.
+
+##### equals?
+
+`boolean` = `false`
+
+Optional. If true, includes collections with exactly x elements.
 
 #### Returns
 
@@ -2639,31 +1043,43 @@ Checks if the given collection has less than a specified number of elements.
 
 True if the collection has less than x elements (or x elements if equals is true), false otherwise.
 
-#### Defined in
+***
 
-[lib/utils/collection-utils/list-utils.ts:238](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/collection-utils/list-utils.ts#L238)
+### hasMoreThan()
 
-___
+> **hasMoreThan**\<`T`\>(`value`, `x`, `equals?`): `boolean`
 
-### hasMoreThan
-
-▸ **hasMoreThan**\<`T`\>(`value`, `x`, `equals?`): `boolean`
+Defined in: [collection-utils/list-utils.ts:225](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L225)
 
 Checks if a collection has more than a specified number of elements.
 
-#### Type parameters
+#### Type Parameters
 
-| Name | Description |
-| :------ | :------ |
-| `T` | The type of elements in the collection. |
+##### T
+
+`T`
+
+The type of elements in the collection.
 
 #### Parameters
 
-| Name | Type | Default value | Description |
-| :------ | :------ | :------ | :------ |
-| `value` | [`CollectionLike`](modules.md#collectionlike)\<`T`\> | `undefined` | The collection to check. |
-| `x` | `number` | `undefined` | The number of elements to compare against. |
-| `equals` | `boolean` | `false` | Optional. If true, includes the case where the collection has exactly x elements. |
+##### value
+
+`CollectionLike`\<`T`\>
+
+The collection to check.
+
+##### x
+
+`number`
+
+The number of elements to compare against.
+
+##### equals?
+
+`boolean` = `false`
+
+Optional. If true, includes the case where the collection has exactly x elements.
 
 #### Returns
 
@@ -2671,29 +1087,29 @@ Checks if a collection has more than a specified number of elements.
 
 True if the collection has more than x elements (or exactly x elements if equals is true), false otherwise.
 
-#### Defined in
+***
 
-[lib/utils/collection-utils/list-utils.ts:222](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/collection-utils/list-utils.ts#L222)
+### identity()
 
-___
+> **identity**\<`T`\>(`value`): `T`
 
-### identity
-
-▸ **identity**\<`T`\>(`value`): `T`
+Defined in: [function-utils.ts:34](https://github.com/ok-98/only-utils/blob/main/lib/utils/function-utils.ts#L34)
 
 Returns the input value as is.
 
-#### Type parameters
+#### Type Parameters
 
-| Name |
-| :------ |
-| `T` |
+##### T
+
+`T`
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | `T` | The value to be returned. |
+##### value
+
+`T`
+
+The value to be returned.
 
 #### Returns
 
@@ -2701,192 +1117,249 @@ Returns the input value as is.
 
 The input value.
 
-#### Defined in
+***
 
-[lib/utils/function-utils.ts:34](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/function-utils.ts#L34)
+### identityFunc()
 
-___
+> **identityFunc**\<`T`, `R`\>(`func`): `T`
 
-### isArray
+Defined in: [function-utils.ts:44](https://github.com/ok-98/only-utils/blob/main/lib/utils/function-utils.ts#L44)
 
-▸ **isArray**\<`T`\>(`value`): value is T[]
+A utility function that returns the input function itself.
+
+#### Type Parameters
+
+##### T
+
+`T` *extends* (...`args`) => `R`
+
+The type of the input function.
+
+##### R
+
+`R`
+
+The return type of the input function.
+
+#### Parameters
+
+##### func
+
+`T`
+
+The input function.
+
+#### Returns
+
+`T`
+
+- The input function itself.
+
+***
+
+### isAndroid()
+
+> **isAndroid**(`userAgent?`): `boolean`
+
+Defined in: [browser/device-utils.ts:58](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L58)
+
+#### Parameters
+
+##### userAgent?
+
+`string`
+
+#### Returns
+
+`boolean`
+
+***
+
+### isArray()
+
+> **isArray**\<`T`\>(`value`): `value is T[]`
+
+Defined in: [collection-utils/list-utils.ts:29](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L29)
 
 Checks if a value is an array.
 
-#### Type parameters
+#### Type Parameters
 
-| Name |
-| :------ |
-| `T` |
+##### T
+
+`T`
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | [`OptionalT`](modules.md#optionalt)\<[`CollectionLike`](modules.md#collectionlike)\<`T`\>\> | The value to check. |
+##### value
+
+`Optional`\<`CollectionLike`\<`T`\>\>
+
+The value to check.
 
 #### Returns
 
-value is T[]
+`value is T[]`
 
 `true` if the value is an array, `false` otherwise.
 
-#### Defined in
+***
 
-[lib/utils/collection-utils/list-utils.ts:30](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/collection-utils/list-utils.ts#L30)
+### isAwaited()
 
-___
+> **isAwaited**\<`T`\>(`value`): `value is T`
 
-### isAwaited
-
-▸ **isAwaited**\<`T`\>(`value`): value is T
+Defined in: [async-utils.ts:19](https://github.com/ok-98/only-utils/blob/main/lib/utils/async-utils.ts#L19)
 
 Checks if a value is already resolved from a Promise.
 
-#### Type parameters
+#### Type Parameters
 
-| Name |
-| :------ |
-| `T` |
+##### T
+
+`T`
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | [`PromiseOrAwaited`](modules.md#promiseorawaited)\<`T`\> | The value to check. |
+##### value
+
+`PromiseOrAwaited`\<`T`\>
+
+The value to check.
 
 #### Returns
 
-value is T
+`value is T`
 
 `true` if the value is not a Promise, `false` otherwise.
 
-#### Defined in
+***
 
-[lib/utils/async-utils.ts:23](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/async-utils.ts#L23)
+### isBlackBerry()
 
-___
+> **isBlackBerry**(`userAgent?`): `boolean`
 
-### isBoolean
+Defined in: [browser/device-utils.ts:61](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L61)
 
-▸ **isBoolean**(`value`): value is boolean
+#### Parameters
+
+##### userAgent?
+
+`string`
+
+#### Returns
+
+`boolean`
+
+***
+
+### isBoolean()
+
+> **isBoolean**(`value`): `value is boolean`
+
+Defined in: [bool-utils.ts:37](https://github.com/ok-98/only-utils/blob/main/lib/utils/bool-utils.ts#L37)
 
 Checks if a value is a boolean.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | `unknown` | The value to check. |
+##### value
+
+`unknown`
+
+The value to check.
 
 #### Returns
 
-value is boolean
+`value is boolean`
 
 `true` if the value is a boolean, `false` otherwise.
 
-#### Defined in
+***
 
-[lib/utils/bool-utils.ts:37](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/bool-utils.ts#L37)
+### isDefined()
 
-___
+> **isDefined**\<`T`\>(`value`): `value is T`
 
-### isDefined
-
-▸ **isDefined**\<`T`\>(`value`): value is T
+Defined in: [nullish-utils.ts:16](https://github.com/ok-98/only-utils/blob/main/lib/utils/nullish-utils.ts#L16)
 
 Checks if a value is defined (not null or undefined).
 
-#### Type parameters
+#### Type Parameters
 
-| Name |
-| :------ |
-| `T` |
+##### T
+
+`T`
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | [`OptionalT`](modules.md#optionalt)\<`T`\> | The value to check. |
+##### value
+
+`Optional`\<`T`\>
+
+The value to check.
 
 #### Returns
 
-value is T
+`value is T`
 
 `true` if the value is defined, `false` otherwise.
 
-#### Defined in
+***
 
-[lib/utils/nullish-utils.ts:16](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/nullish-utils.ts#L16)
+### isDesktop()
 
-___
+> **isDesktop**(`userAgent?`): `boolean`
 
-### isDirectory
+Defined in: [browser/device-utils.ts:90](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L90)
 
-▸ **isDirectory**(`path`): `Promise`\<`any`\>
-
-Checks if a path is a directory.
+Checks if the device is a desktop based on the user agent.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `path` | `PathLike` | The path to check. |
+##### userAgent?
+
+`string`
+
+The user agent string of the device.
 
 #### Returns
 
-`Promise`\<`any`\>
+`boolean`
 
-`true` if the path is a directory, `false` otherwise.
+A boolean value indicating whether the device is a desktop.
 
-#### Defined in
+***
 
-[lib/utils/file-utils.ts:127](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/file-utils.ts#L127)
+### isEmpty()
 
-___
+> **isEmpty**\<`Value`, `Key`\>(`value`): `boolean`
 
-### isDirectorySync
-
-▸ **isDirectorySync**(`path`): `any`
-
-Checks if the given path is a directory synchronously.
-
-#### Parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `path` | `PathLike` | The path to check. |
-
-#### Returns
-
-`any`
-
-Returns `true` if the path is a directory, `false` otherwise.
-
-#### Defined in
-
-[lib/utils/file-utils.ts:139](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/file-utils.ts#L139)
-
-___
-
-### isEmpty
-
-▸ **isEmpty**\<`Value`, `Key`\>(`value`): `boolean`
+Defined in: [collection-utils/list-utils.ts:154](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L154)
 
 Checks if a collection-like value is empty.
 
-#### Type parameters
+#### Type Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `Value` | `Value` | The type of values in the collection. |
-| `Key` | `unknown` | The type of keys in the collection. |
+##### Value
+
+`Value`
+
+The type of values in the collection.
+
+##### Key
+
+`Key` = `unknown`
+
+The type of keys in the collection.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | [`CollectionLike`](modules.md#collectionlike)\<`Value`, `Key`\> | The collection-like value to check. |
+##### value
+
+`CollectionLike`\<`Value`, `Key`\>
+
+The collection-like value to check.
 
 #### Returns
 
@@ -2894,29 +1367,29 @@ Checks if a collection-like value is empty.
 
 A boolean indicating whether the collection-like value is empty.
 
-#### Defined in
+***
 
-[lib/utils/collection-utils/list-utils.ts:152](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/collection-utils/list-utils.ts#L152)
+### isEmptyObject()
 
-___
+> **isEmptyObject**\<`T`\>(`value`): `boolean`
 
-### isEmptyObject
-
-▸ **isEmptyObject**\<`T`\>(`value`): `boolean`
+Defined in: [object-utils.ts:31](https://github.com/ok-98/only-utils/blob/main/lib/utils/object-utils.ts#L31)
 
 Checks if an object is empty.
 
-#### Type parameters
+#### Type Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `T` | extends `object` |
+##### T
+
+`T` *extends* `object`
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | `T` | The object to check. |
+##### value
+
+`T`
+
+The object to check.
 
 #### Returns
 
@@ -2924,23 +1397,65 @@ Checks if an object is empty.
 
 True if the object is empty, false otherwise.
 
-#### Defined in
+***
 
-[lib/utils/object-utils.ts:25](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/object-utils.ts#L25)
+### isError()
 
-___
+> **isError**(`value`): `value is Error`
 
-### isFalse
+Defined in: [error.ts:35](https://github.com/ok-98/only-utils/blob/main/lib/utils/error.ts#L35)
 
-▸ **isFalse**(`value`): `boolean`
+#### Parameters
+
+##### value
+
+`unknown`
+
+#### Returns
+
+`value is Error`
+
+***
+
+### isEven()
+
+> **isEven**(`value`): `boolean`
+
+Defined in: [number-utils.ts:51](https://github.com/ok-98/only-utils/blob/main/lib/utils/number-utils.ts#L51)
+
+Checks if a number is even.
+
+#### Parameters
+
+##### value
+
+`number`
+
+The number to check.
+
+#### Returns
+
+`boolean`
+
+`true` if the number is even, `false` otherwise.
+
+***
+
+### isFalse()
+
+> **isFalse**(`value`): `boolean`
+
+Defined in: [bool-utils.ts:21](https://github.com/ok-98/only-utils/blob/main/lib/utils/bool-utils.ts#L21)
 
 Checks if a value is false.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | `unknown` | The value to check. |
+##### value
+
+`unknown`
+
+The value to check.
 
 #### Returns
 
@@ -2948,23 +1463,23 @@ Checks if a value is false.
 
 Returns true if the value is false, otherwise returns false.
 
-#### Defined in
+***
 
-[lib/utils/bool-utils.ts:21](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/bool-utils.ts#L21)
+### isFalsey()
 
-___
+> **isFalsey**(`value`): `boolean`
 
-### isFalsey
-
-▸ **isFalsey**(`value`): `boolean`
+Defined in: [bool-utils.ts:94](https://github.com/ok-98/only-utils/blob/main/lib/utils/bool-utils.ts#L94)
 
 Checks if a value is falsey.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | `unknown` | The value to check. |
+##### value
+
+`unknown`
+
+The value to check.
 
 #### Returns
 
@@ -2972,23 +1487,23 @@ Checks if a value is falsey.
 
 A boolean indicating whether the value is falsey.
 
-#### Defined in
+***
 
-[lib/utils/bool-utils.ts:94](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/bool-utils.ts#L94)
+### isFalseyValue()
 
-___
+> **isFalseyValue**(`value`): `boolean`
 
-### isFalseyValue
-
-▸ **isFalseyValue**(`value`): `boolean`
+Defined in: [bool-utils.ts:54](https://github.com/ok-98/only-utils/blob/main/lib/utils/bool-utils.ts#L54)
 
 Checks if a value is falsey.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | `unknown` | The value to check. |
+##### value
+
+`unknown`
+
+The value to check.
 
 #### Returns
 
@@ -2996,23 +1511,23 @@ Checks if a value is falsey.
 
 `true` if the value is falsey, `false` otherwise.
 
-#### Defined in
+***
 
-[lib/utils/bool-utils.ts:54](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/bool-utils.ts#L54)
+### isFalsyArray()
 
-___
+> **isFalsyArray**(`value`): `boolean`
 
-### isFalsyArray
-
-▸ **isFalsyArray**(`value`): `boolean`
+Defined in: [bool-utils.ts:76](https://github.com/ok-98/only-utils/blob/main/lib/utils/bool-utils.ts#L76)
 
 Checks if the given value is a falsy array.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | `unknown`[] | The value to check. |
+##### value
+
+`unknown`[]
+
+The value to check.
 
 #### Returns
 
@@ -3020,102 +1535,223 @@ Checks if the given value is a falsy array.
 
 `true` if the value is a falsy array, `false` otherwise.
 
-#### Defined in
+***
 
-[lib/utils/bool-utils.ts:76](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/bool-utils.ts#L76)
+### isFiniteNumber()
 
-___
+> **isFiniteNumber**(`value`): `value is number`
 
-### isFile
+Defined in: [number-utils.ts:74](https://github.com/ok-98/only-utils/blob/main/lib/utils/number-utils.ts#L74)
 
-▸ **isFile**(`path`): `Promise`\<`any`\>
-
-Checks if a path is a file.
+Checks if a value is a finite number.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `path` | `PathLike` | The path to check. |
+##### value
+
+`unknown`
+
+The value to check.
 
 #### Returns
 
-`Promise`\<`any`\>
+`value is number`
 
-`true` if the path is a file, `false` otherwise.
+`true` if the value is a finite number, `false` otherwise.
 
-#### Defined in
+***
 
-[lib/utils/file-utils.ts:150](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/file-utils.ts#L150)
+### isFunction()
 
-___
+> **isFunction**(`value`): `value is Function`
 
-### isFileSync
+Defined in: [function-utils.ts:54](https://github.com/ok-98/only-utils/blob/main/lib/utils/function-utils.ts#L54)
 
-▸ **isFileSync**(`path`): `any`
-
-Checks if a file exists at the given path.
+Checks if the given value is a function.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `path` | `PathLike` | The path to the file. |
+##### value
+
+`unknown`
+
+The value to check.
 
 #### Returns
 
-`any`
+`value is Function`
 
-True if the file exists, false otherwise.
+True if the value is a function, otherwise false.
 
-#### Defined in
+***
 
-[lib/utils/file-utils.ts:162](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/file-utils.ts#L162)
+### isIEMobile()
 
-___
+> **isIEMobile**(`userAgent?`): `boolean`
 
-### isMap
+Defined in: [browser/device-utils.ts:79](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L79)
 
-▸ **isMap**\<`T`, `R`\>(`value`): value is Map\<T, R\>
+#### Parameters
+
+##### userAgent?
+
+`string`
+
+#### Returns
+
+`boolean`
+
+***
+
+### isIOS()
+
+> **isIOS**(`userAgent?`): `boolean`
+
+Defined in: [browser/device-utils.ts:64](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L64)
+
+#### Parameters
+
+##### userAgent?
+
+`string`
+
+#### Returns
+
+`boolean`
+
+***
+
+### isIPad()
+
+> **isIPad**(`userAgent?`): `boolean`
+
+Defined in: [browser/device-utils.ts:70](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L70)
+
+#### Parameters
+
+##### userAgent?
+
+`string`
+
+#### Returns
+
+`boolean`
+
+***
+
+### isIPhone()
+
+> **isIPhone**(`userAgent?`): `boolean`
+
+Defined in: [browser/device-utils.ts:67](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L67)
+
+#### Parameters
+
+##### userAgent?
+
+`string`
+
+#### Returns
+
+`boolean`
+
+***
+
+### isIPod()
+
+> **isIPod**(`userAgent?`): `boolean`
+
+Defined in: [browser/device-utils.ts:73](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L73)
+
+#### Parameters
+
+##### userAgent?
+
+`string`
+
+#### Returns
+
+`boolean`
+
+***
+
+### isMap()
+
+> **isMap**\<`T`, `R`\>(`value`): `value is Map<T, R>`
+
+Defined in: [collection-utils/list-utils.ts:49](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L49)
 
 Checks if the given value is an instance of Map.
 
-#### Type parameters
+#### Type Parameters
 
-| Name | Description |
-| :------ | :------ |
-| `T` | The type of the map keys. |
-| `R` | The type of the map values. |
+##### T
+
+`T`
+
+The type of the map keys.
+
+##### R
+
+`R`
+
+The type of the map values.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | [`OptionalT`](modules.md#optionalt)\<[`CollectionLike`](modules.md#collectionlike)\<`R`, `T`\>\> | The value to check. |
+##### value
+
+`Optional`\<`CollectionLike`\<`R`, `T`\>\>
+
+The value to check.
 
 #### Returns
 
-value is Map\<T, R\>
+`value is Map<T, R>`
 
 True if the value is an instance of Map, false otherwise.
 
-#### Defined in
+***
 
-[lib/utils/collection-utils/list-utils.ts:50](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/collection-utils/list-utils.ts#L50)
+### isMobile()
 
-___
+> **isMobile**(`userAgent?`): `boolean`
 
-### isNegative
+Defined in: [browser/device-utils.ts:56](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L56)
 
-▸ **isNegative**(`value`): `boolean`
+Checks if the user agent corresponds to a mobile device.
+
+#### Parameters
+
+##### userAgent?
+
+`string`
+
+The user agent string.
+
+#### Returns
+
+`boolean`
+
+A boolean indicating whether the user agent corresponds to a mobile device.
+
+***
+
+### isNegative()
+
+> **isNegative**(`value`): `boolean`
+
+Defined in: [number-utils.ts:36](https://github.com/ok-98/only-utils/blob/main/lib/utils/number-utils.ts#L36)
 
 Checks if a number is negative.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | `number` | The number to check. |
+##### value
+
+`number`
+
+The number to check.
 
 #### Returns
 
@@ -3123,54 +1759,125 @@ Checks if a number is negative.
 
 `true` if the number is negative, `false` otherwise.
 
-#### Defined in
+***
 
-[lib/utils/number-utils.ts:16](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/number-utils.ts#L16)
+### isNotDefined()
 
-___
+> **isNotDefined**\<`T`\>(`value`): `value is Nullish`
 
-### isNotDefined
-
-▸ **isNotDefined**\<`T`\>(`value`): value is Nullish
+Defined in: [nullish-utils.ts:35](https://github.com/ok-98/only-utils/blob/main/lib/utils/nullish-utils.ts#L35)
 
 Checks if a value is not defined.
 
-#### Type parameters
+#### Type Parameters
 
-| Name |
-| :------ |
-| `T` |
+##### T
+
+`T`
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | [`OptionalT`](modules.md#optionalt)\<`T`\> | The value to check. |
+##### value
+
+`Optional`\<`T`\>
+
+The value to check.
 
 #### Returns
 
-value is Nullish
+`value is Nullish`
 
 A boolean indicating whether the value is not defined.
 
-#### Defined in
+***
 
-[lib/utils/nullish-utils.ts:35](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/nullish-utils.ts#L35)
+### isNumber()
 
-___
+> **isNumber**(`value`): `value is number`
 
-### isPositive
+Defined in: [number-utils.ts:66](https://github.com/ok-98/only-utils/blob/main/lib/utils/number-utils.ts#L66)
 
-▸ **isPositive**(`value`, `includingZero?`): `boolean`
+Checks if a value is a number.
+
+#### Parameters
+
+##### value
+
+`unknown`
+
+The value to check.
+
+#### Returns
+
+`value is number`
+
+`true` if the value is a number, `false` otherwise.
+
+***
+
+### isOdd()
+
+> **isOdd**(`value`): `boolean`
+
+Defined in: [number-utils.ts:58](https://github.com/ok-98/only-utils/blob/main/lib/utils/number-utils.ts#L58)
+
+Checks if a number is odd.
+
+#### Parameters
+
+##### value
+
+`number`
+
+The number to check.
+
+#### Returns
+
+`boolean`
+
+`true` if the number is odd, `false` otherwise.
+
+***
+
+### isOperaMini()
+
+> **isOperaMini**(`userAgent?`): `boolean`
+
+Defined in: [browser/device-utils.ts:76](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L76)
+
+#### Parameters
+
+##### userAgent?
+
+`string`
+
+#### Returns
+
+`boolean`
+
+***
+
+### isPositive()
+
+> **isPositive**(`value`, `includingZero?`): `boolean`
+
+Defined in: [number-utils.ts:7](https://github.com/ok-98/only-utils/blob/main/lib/utils/number-utils.ts#L7)
 
 Checks if a number is positive.
 
 #### Parameters
 
-| Name | Type | Default value | Description |
-| :------ | :------ | :------ | :------ |
-| `value` | `number` | `undefined` | The number to check. |
-| `includingZero` | `boolean` | `true` | Optional. Specifies whether zero should be considered as a positive number. Default is true. |
+##### value
+
+`number`
+
+The number to check.
+
+##### includingZero?
+
+`boolean` = `true`
+
+Optional. Specifies whether zero should be considered as a positive number. Default is true.
 
 #### Returns
 
@@ -3178,131 +1885,179 @@ Checks if a number is positive.
 
 True if the number is positive, false otherwise.
 
-#### Defined in
+***
 
-[lib/utils/number-utils.ts:7](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/number-utils.ts#L7)
+### isPositiveExcludingZero()
 
-___
+> **isPositiveExcludingZero**(`value`): `boolean`
 
-### isPrimitive
+Defined in: [number-utils.ts:21](https://github.com/ok-98/only-utils/blob/main/lib/utils/number-utils.ts#L21)
 
-▸ **isPrimitive**(`value`): value is Primitive
-
-Checks if a value is a [Primitive](modules.md#primitive) type.
+Checks if a number is positive excluding zero.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | `unknown` | The value to check. |
+##### value
+
+`number`
+
+The number to check.
 
 #### Returns
 
-value is Primitive
+`boolean`
+
+`true` if the number is positive excluding zero, `false` otherwise.
+
+***
+
+### isPositiveIncludingZero()
+
+> **isPositiveIncludingZero**(`value`): `boolean`
+
+Defined in: [number-utils.ts:28](https://github.com/ok-98/only-utils/blob/main/lib/utils/number-utils.ts#L28)
+
+Checks if a number is positive, including zero.
+
+#### Parameters
+
+##### value
+
+`number`
+
+The number to check.
+
+#### Returns
+
+`boolean`
+
+`true` if the number is positive or zero, `false` otherwise.
+
+***
+
+### isPrimitive()
+
+> **isPrimitive**(`value`): `value is Primitive`
+
+Defined in: [object-utils.ts:63](https://github.com/ok-98/only-utils/blob/main/lib/utils/object-utils.ts#L63)
+
+Checks if a value is a Primitive type.
+
+#### Parameters
+
+##### value
+
+`unknown`
+
+The value to check.
+
+#### Returns
+
+`value is Primitive`
 
 Returns true if the value is a primitive type, false otherwise.
 
-#### Defined in
+***
 
-[lib/utils/object-utils.ts:57](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/object-utils.ts#L57)
+### isPrimitiveOrNull()
 
-___
+> **isPrimitiveOrNull**(`value`): `value is PrimitiveNullish`
 
-### isPrimitiveOrNull
+Defined in: [object-utils.ts:80](https://github.com/ok-98/only-utils/blob/main/lib/utils/object-utils.ts#L80)
 
-▸ **isPrimitiveOrNull**(`value`): value is PrimitiveNullish
-
-Checks if a value is a [Primitive](modules.md#primitive) or null.
+Checks if a value is a Primitive or null.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | `unknown` | The value to check. |
+##### value
+
+`unknown`
+
+The value to check.
 
 #### Returns
 
-value is PrimitiveNullish
+`value is PrimitiveNullish`
 
 `true` if the value is a primitive or null, `false` otherwise.
 
-#### Defined in
+***
 
-[lib/utils/object-utils.ts:74](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/object-utils.ts#L74)
+### isPromise()
 
-___
+> **isPromise**\<`T`\>(`value`): `value is Promise<T>`
 
-### isPromise
-
-▸ **isPromise**\<`T`\>(`value`): value is Promise\<T\>
+Defined in: [async-utils.ts:8](https://github.com/ok-98/only-utils/blob/main/lib/utils/async-utils.ts#L8)
 
 Checks if a value is a Promise.
 
-#### Type parameters
+#### Type Parameters
 
-| Name |
-| :------ |
-| `T` |
+##### T
+
+`T`
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | [`PromiseOrAwaited`](modules.md#promiseorawaited)\<`T`\> | The value to check. |
+##### value
+
+`PromiseOrAwaited`\<`T`\>
+
+The value to check.
 
 #### Returns
 
-value is Promise\<T\>
+`value is Promise<T>`
 
 True if the value is a Promise, false otherwise.
 
-#### Defined in
+***
 
-[lib/utils/async-utils.ts:12](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/async-utils.ts#L12)
+### isSet()
 
-___
+> **isSet**\<`T`\>(`value`): `value is Set<T>`
 
-### isSet
-
-▸ **isSet**\<`T`\>(`value`): value is Set\<T\>
+Defined in: [collection-utils/list-utils.ts:38](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L38)
 
 Checks if the given value is a Set.
 
-#### Type parameters
+#### Type Parameters
 
-| Name |
-| :------ |
-| `T` |
+##### T
+
+`T`
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | [`OptionalT`](modules.md#optionalt)\<[`CollectionLike`](modules.md#collectionlike)\<`T`\>\> | The value to check. |
+##### value
+
+`Optional`\<`CollectionLike`\<`T`\>\>
+
+The value to check.
 
 #### Returns
 
-value is Set\<T\>
+`value is Set<T>`
 
 `true` if the value is a Set, `false` otherwise.
 
-#### Defined in
+***
 
-[lib/utils/collection-utils/list-utils.ts:39](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/collection-utils/list-utils.ts#L39)
+### isTrue()
 
-___
+> **isTrue**(`value`): `boolean`
 
-### isTrue
-
-▸ **isTrue**(`value`): `boolean`
+Defined in: [bool-utils.ts:29](https://github.com/ok-98/only-utils/blob/main/lib/utils/bool-utils.ts#L29)
 
 Checks if the given value is true.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | `unknown` | The value to check. |
+##### value
+
+`unknown`
+
+The value to check.
 
 #### Returns
 
@@ -3310,15 +2065,13 @@ Checks if the given value is true.
 
 Returns true if the value is true, otherwise returns false.
 
-#### Defined in
+***
 
-[lib/utils/bool-utils.ts:29](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/bool-utils.ts#L29)
+### isTruthy()
 
-___
+> **isTruthy**(`value`): `boolean`
 
-### isTruthy
-
-▸ **isTruthy**(`value`): `boolean`
+Defined in: [bool-utils.ts:86](https://github.com/ok-98/only-utils/blob/main/lib/utils/bool-utils.ts#L86)
 
 Checks if a value is truthy.
 If the value is an array, it checks if all elements in the array are truthy.
@@ -3326,9 +2079,11 @@ If the value is not an array, it checks if the value itself is truthy.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | `unknown` | The value to check. |
+##### value
+
+`unknown`
+
+The value to check.
 
 #### Returns
 
@@ -3336,23 +2091,23 @@ If the value is not an array, it checks if the value itself is truthy.
 
 A boolean indicating whether the value is truthy.
 
-#### Defined in
+***
 
-[lib/utils/bool-utils.ts:86](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/bool-utils.ts#L86)
+### isTruthyArray()
 
-___
+> **isTruthyArray**(`value`): `boolean`
 
-### isTruthyArray
-
-▸ **isTruthyArray**(`value`): `boolean`
+Defined in: [bool-utils.ts:67](https://github.com/ok-98/only-utils/blob/main/lib/utils/bool-utils.ts#L67)
 
 Checks if a value is a truthy array.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | `unknown`[] | The value to check. |
+##### value
+
+`unknown`[]
+
+The value to check.
 
 #### Returns
 
@@ -3360,23 +2115,23 @@ Checks if a value is a truthy array.
 
 `true` if the value is a truthy array, `false` otherwise.
 
-#### Defined in
+***
 
-[lib/utils/bool-utils.ts:67](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/bool-utils.ts#L67)
+### isTruthyValue()
 
-___
+> **isTruthyValue**(`value`): `boolean`
 
-### isTruthyValue
-
-▸ **isTruthyValue**(`value`): `boolean`
+Defined in: [bool-utils.ts:60](https://github.com/ok-98/only-utils/blob/main/lib/utils/bool-utils.ts#L60)
 
 Checks if a value is truthy.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | `unknown` | The value to check. |
+##### value
+
+`unknown`
+
+The value to check.
 
 #### Returns
 
@@ -3384,54 +2139,61 @@ Checks if a value is truthy.
 
 `true` if the value is truthy, `false` otherwise.
 
-#### Defined in
+***
 
-[lib/utils/bool-utils.ts:60](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/bool-utils.ts#L60)
+### isType()
 
-___
+> **isType**\<`T`\>(`value`, `typeChecker`): `value is T`
 
-### isType
-
-▸ **isType**\<`T`\>(`value`, `typeChecker`): value is T
+Defined in: [object-utils.ts:107](https://github.com/ok-98/only-utils/blob/main/lib/utils/object-utils.ts#L107)
 
 Checks if a value matches a specific type.
 
-#### Type parameters
+#### Type Parameters
 
-| Name | Description |
-| :------ | :------ |
-| `T` | The type to check against. |
+##### T
+
+`T`
+
+The type to check against.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | `unknown` | The value to check. |
-| `typeChecker` | [`AnyFunction`](modules.md#anyfunction)\<`boolean`\> | A function that checks if the value matches the specified type. |
+##### value
+
+`unknown`
+
+The value to check.
+
+##### typeChecker
+
+`SimpleFunction`\<`unknown`, `boolean`\>
+
+A function that checks if the value matches the specified type.
 
 #### Returns
 
-value is T
+`value is T`
 
 True if the value matches the specified type, false otherwise.
 
-#### Defined in
+***
 
-[lib/utils/object-utils.ts:101](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/object-utils.ts#L101)
+### isUrlValid()
 
-___
+> **isUrlValid**(`value`): `boolean`
 
-### isUrlValid
-
-▸ **isUrlValid**(`value`): `boolean`
+Defined in: [url-utils.ts:32](https://github.com/ok-98/only-utils/blob/main/lib/utils/url-utils.ts#L32)
 
 Checks if a URL is valid.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | `string` \| {} | The URL to validate. |
+##### value
+
+`string` \| `URL`
+
+The URL to validate.
 
 #### Returns
 
@@ -3439,31 +2201,85 @@ Checks if a URL is valid.
 
 A boolean indicating whether the URL is valid or not.
 
-#### Defined in
+***
 
-[lib/utils/url-utils.ts:37](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/url-utils.ts#L37)
+### isWPDesktop()
 
-___
+> **isWPDesktop**(`userAgent?`): `boolean`
 
-### mapAsync
-
-▸ **mapAsync**\<`T`, `R`\>(`array`, `fn`): `Promise`\<`R`[]\>
-
-Asynchronously applies a function to each element in an array and returns an array of the results.
-
-#### Type parameters
-
-| Name | Description |
-| :------ | :------ |
-| `T` | The type of the elements in the input array. |
-| `R` | The type of the elements in the resulting array. |
+Defined in: [browser/device-utils.ts:82](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L82)
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `array` | `T`[] | The input array. |
-| `fn` | (`value`: `T`) => [`PromiseOrAwaited`](modules.md#promiseorawaited)\<`R`\> | The function to apply to each element in the array. |
+##### userAgent?
+
+`string`
+
+#### Returns
+
+`boolean`
+
+***
+
+### isZero()
+
+> **isZero**(`value`): `value is 0`
+
+Defined in: [number-utils.ts:44](https://github.com/ok-98/only-utils/blob/main/lib/utils/number-utils.ts#L44)
+
+Checks if a given number is zero.
+
+#### Parameters
+
+##### value
+
+`number`
+
+The number to check.
+
+#### Returns
+
+`value is 0`
+
+`true` if the number is zero, `false` otherwise.
+
+***
+
+### mapAsync()
+
+> **mapAsync**\<`T`, `R`\>(`array`, `fn`): `Promise`\<`R`[]\>
+
+Defined in: [async-utils.ts:84](https://github.com/ok-98/only-utils/blob/main/lib/utils/async-utils.ts#L84)
+
+Asynchronously applies a function to each element in an array and returns an array of the results.
+
+#### Type Parameters
+
+##### T
+
+`T`
+
+The type of the elements in the input array.
+
+##### R
+
+`R`
+
+The type of the elements in the resulting array.
+
+#### Parameters
+
+##### array
+
+`T`[]
+
+The input array.
+
+##### fn
+
+(`value`) => `PromiseOrAwaited`\<`R`\>
+
+The function to apply to each element in the array.
 
 #### Returns
 
@@ -3471,99 +2287,67 @@ Asynchronously applies a function to each element in an array and returns an arr
 
 A promise that resolves to an array of the results.
 
-#### Defined in
+***
 
-[lib/utils/async-utils.ts:88](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/async-utils.ts#L88)
+### mapRecursiveArray()
 
-___
+> **mapRecursiveArray**\<`T`, `R`\>(`value`, `mapper`): `RecursiveArray`\<`R`\>
 
-### mapRecursiveArray
-
-▸ **mapRecursiveArray**\<`T`, `R`\>(`value`, `mapper`): [`RecursiveArray`](modules.md#recursivearray)\<`R`\>
+Defined in: [collection-utils/list-utils.ts:201](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L201)
 
 Recursively maps the elements of an array or a nested array using a mapper function.
 
-#### Type parameters
+#### Type Parameters
 
-| Name | Description |
-| :------ | :------ |
-| `T` | The type of the elements in the input array. |
-| `R` | The type of the elements in the output array. |
+##### T
+
+`T`
+
+The type of the elements in the input array.
+
+##### R
+
+`R`
+
+The type of the elements in the output array.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | [`RecursiveArray`](modules.md#recursivearray)\<`T`\> | The input array or nested array to be mapped. |
-| `mapper` | (`v`: `T`) => `R` | The function used to map each element of the array. |
+##### value
+
+`RecursiveArray`\<`T`\>
+
+The input array or nested array to be mapped.
+
+##### mapper
+
+(`v`) => `R`
+
+The function used to map each element of the array.
 
 #### Returns
 
-[`RecursiveArray`](modules.md#recursivearray)\<`R`\>
+`RecursiveArray`\<`R`\>
 
 - The resulting array with mapped elements.
 
-#### Defined in
+***
 
-[lib/utils/collection-utils/list-utils.ts:198](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/collection-utils/list-utils.ts#L198)
+### negate()
 
-___
+> **negate**(`value`): `boolean`
 
-### mkDirIfNotExists
-
-▸ **mkDirIfNotExists**(`path`): `Promise`\<`void`\>
-
-Creates a directory if it does not already exist.
-
-#### Parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `path` | `string` | The path of the directory to create. |
-
-#### Returns
-
-`Promise`\<`void`\>
-
-#### Defined in
-
-[lib/utils/file-utils.ts:84](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/file-utils.ts#L84)
-
-___
-
-### mkDirIfNotExistsSync
-
-▸ **mkDirIfNotExistsSync**(`path`): `void`
-
-Creates a directory if it does not already exist.
-
-#### Parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `path` | `PathLike` | The path of the directory to create. |
-
-#### Returns
-
-`void`
-
-#### Defined in
-
-[lib/utils/file-utils.ts:95](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/file-utils.ts#L95)
-
-___
-
-### negate
-
-▸ **negate**(`value`): `boolean`
+Defined in: [bool-utils.ts:46](https://github.com/ok-98/only-utils/blob/main/lib/utils/bool-utils.ts#L46)
 
 Negates a boolean value.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | `boolean` | The boolean value to negate. |
+##### value
+
+`boolean`
+
+The boolean value to negate.
 
 #### Returns
 
@@ -3571,30 +2355,33 @@ Negates a boolean value.
 
 The negated boolean value.
 
-#### Defined in
+***
 
-[lib/utils/bool-utils.ts:46](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/bool-utils.ts#L46)
+### nonEmpty()
 
-___
+> **nonEmpty**\<`Value`, `Key`\>(`value`): `boolean`
 
-### nonEmpty
-
-▸ **nonEmpty**\<`Value`, `Key`\>(`value`): `boolean`
+Defined in: [collection-utils/list-utils.ts:178](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L178)
 
 Checks if a collection is non-empty.
 
-#### Type parameters
+#### Type Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `Value` | `Value` |
-| `Key` | `unknown` |
+##### Value
+
+`Value`
+
+##### Key
+
+`Key` = `unknown`
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | [`CollectionLike`](modules.md#collectionlike)\<`Value`, `Key`\> | The collection to check. |
+##### value
+
+`CollectionLike`\<`Value`, `Key`\>
+
+The collection to check.
 
 #### Returns
 
@@ -3602,29 +2389,29 @@ Checks if a collection is non-empty.
 
 `true` if the collection is non-empty, `false` otherwise.
 
-#### Defined in
+***
 
-[lib/utils/collection-utils/list-utils.ts:176](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/collection-utils/list-utils.ts#L176)
+### parallel()
 
-___
+> **parallel**\<`T`\>(...`fns`): `Promise`\<`T`[]\>
 
-### parallel
-
-▸ **parallel**\<`T`\>(`...fns`): `Promise`\<`T`[]\>
+Defined in: [async-utils.ts:122](https://github.com/ok-98/only-utils/blob/main/lib/utils/async-utils.ts#L122)
 
 Executes multiple asynchronous functions in parallel and returns an array of their results.
 
-#### Type parameters
+#### Type Parameters
 
-| Name |
-| :------ |
-| `T` |
+##### T
+
+`T`
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `...fns` | () => [`PromiseOrAwaited`](modules.md#promiseorawaited)\<`T`\>[] | The asynchronous functions to execute. |
+##### fns
+
+...(() => `PromiseOrAwaited`\<`T`\>)[]
+
+The asynchronous functions to execute.
 
 #### Returns
 
@@ -3632,74 +2419,29 @@ Executes multiple asynchronous functions in parallel and returns an array of the
 
 A promise that resolves to an array of the results of the executed functions.
 
-#### Defined in
+***
 
-[lib/utils/async-utils.ts:126](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/async-utils.ts#L126)
+### quote()
 
-___
+> **quote**(`value`, `quotation?`): `string`
 
-### pathAccess
-
-▸ **pathAccess**(`path`, `mode?`): `Promise`\<`boolean`\>
-
-Checks if a file or directory exists at the specified path.
-
-#### Parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `path` | `PathLike` | The path to check. |
-| `mode?` | `AccessMode` | The access mode to use (optional). |
-
-#### Returns
-
-`Promise`\<`boolean`\>
-
-A promise that resolves to `true` if the path exists and is accessible, or `false` otherwise.
-
-#### Defined in
-
-[lib/utils/file-utils.ts:53](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/file-utils.ts#L53)
-
-___
-
-### pathAccessSync
-
-▸ **pathAccessSync**(`path`, `mode?`): `boolean`
-
-Checks if a file or directory exists at the specified path.
-
-#### Parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `path` | `PathLike` | The path to check. |
-| `mode?` | `AccessMode` | The access mode to use for checking. Defaults to `fs.constants.F_OK`. |
-
-#### Returns
-
-`boolean`
-
-`true` if the file or directory exists, `false` otherwise.
-
-#### Defined in
-
-[lib/utils/file-utils.ts:70](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/file-utils.ts#L70)
-
-___
-
-### quote
-
-▸ **quote**(`value`, `quotation?`): `string`
+Defined in: [string-utils.ts:24](https://github.com/ok-98/only-utils/blob/main/lib/utils/string-utils.ts#L24)
 
 Adds quotation marks around a string value.
 
 #### Parameters
 
-| Name | Type | Default value | Description |
-| :------ | :------ | :------ | :------ |
-| `value` | `string` | `undefined` | The string value to be quoted. |
-| `quotation` | [`Quotation`](modules.md#quotation) | `'"'` | The quotation mark to be used (default: "). |
+##### value
+
+`string`
+
+The string value to be quoted.
+
+##### quotation?
+
+`Quotation` = `'"'`
+
+The quotation mark to be used (default: ").
 
 #### Returns
 
@@ -3707,31 +2449,73 @@ Adds quotation marks around a string value.
 
 The quoted string.
 
-#### Defined in
+***
 
-[lib/utils/string-utils.ts:25](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/string-utils.ts#L25)
+### replaceTabs()
 
-___
+> **replaceTabs**(`value`, `numberOfSpaces?`): `string`
 
-### retry
+Defined in: [string-utils.ts:56](https://github.com/ok-98/only-utils/blob/main/lib/utils/string-utils.ts#L56)
 
-▸ **retry**\<`R`\>(`maxRetries`, `fn`, `...funcProps`): `Promise`\<`R`\>
-
-Retries the provided function a maximum number of times until it succeeds or the maximum number of retries is reached.
-
-#### Type parameters
-
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `R` | `void` | The return type of the function being retried. |
+Replaces all occurrences of tabs in a string with a specified number of spaces.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `maxRetries` | `number` | The maximum number of retries. |
-| `fn` | [`AsyncFunctionOrNot`](modules.md#asyncfunctionornot)\<[`AnyFunction`](modules.md#anyfunction)\<`R`\>\> | The function to be retried. |
-| `...funcProps` | `any`[] | The parameters to be passed to the function. |
+##### value
+
+`string`
+
+The string to be processed.
+
+##### numberOfSpaces?
+
+`number` = `1`
+
+The number of spaces to replace each tab with. Defaults to 1.
+
+#### Returns
+
+`string`
+
+The modified string with tabs replaced by spaces.
+
+***
+
+### retry()
+
+> **retry**\<`R`\>(`maxRetries`, `fn`, ...`funcProps`): `Promise`\<`R`\>
+
+Defined in: [async-utils.ts:59](https://github.com/ok-98/only-utils/blob/main/lib/utils/async-utils.ts#L59)
+
+Retries the provided function a maximum number of times until it succeeds or the maximum number of retries is reached.
+
+#### Type Parameters
+
+##### R
+
+`R` = `void`
+
+The return type of the function being retried.
+
+#### Parameters
+
+##### maxRetries
+
+`number`
+
+The maximum number of retries.
+
+##### fn
+
+`AsyncFunctionOrNot`\<`AnyFunction`\<`R`\>\>
+
+The function to be retried.
+
+##### funcProps
+
+...`any`[]
+
+The parameters to be passed to the function.
 
 #### Returns
 
@@ -3739,27 +2523,27 @@ Retries the provided function a maximum number of times until it succeeds or the
 
 - A promise that resolves with the result of the function.
 
-**`Throws`**
+#### Throws
 
 - If the maximum number of retries is reached without the function succeeding.
 
-#### Defined in
+***
 
-[lib/utils/async-utils.ts:63](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/async-utils.ts#L63)
+### sleep()
 
-___
+> **sleep**(`ms`): `Promise`\<`void`\>
 
-### sleep
-
-▸ **sleep**(`ms`): `Promise`\<`void`\>
+Defined in: [async-utils.ts:28](https://github.com/ok-98/only-utils/blob/main/lib/utils/async-utils.ts#L28)
 
 Pauses the execution for a specified amount of time.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `ms` | `number` | The number of milliseconds to sleep. |
+##### ms
+
+`number`
+
+The number of milliseconds to sleep.
 
 #### Returns
 
@@ -3767,125 +2551,192 @@ Pauses the execution for a specified amount of time.
 
 A Promise that resolves after the specified time has elapsed.
 
-#### Defined in
+***
 
-[lib/utils/async-utils.ts:32](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/async-utils.ts#L32)
+### toCssVar()
 
-___
+> **toCssVar**(`value`): `` `var(--${string})` ``
 
-### toCssVar
-
-▸ **toCssVar**(`value`): \`var(--$\{string})\`
+Defined in: [browser/css-utils.ts:31](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/css-utils.ts#L31)
 
 Converts a CSS variable name to a CSS variable.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | \`--$\{string}\` | The CSS variable name. |
+##### value
+
+`` `--${string}` ``
+
+The CSS variable name.
 
 #### Returns
 
-\`var(--$\{string})\`
+`` `var(--${string})` ``
 
 The CSS variable.
 
-#### Defined in
+***
 
-[lib/utils/browser/css-utils.ts:31](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/browser/css-utils.ts#L31)
+### toDate()
 
-___
+> **toDate**(`input`): `Date` \| `undefined`
 
-### toDate
-
-▸ **toDate**(`input`): `undefined` \| `Date`
+Defined in: [date-utils.ts:1](https://github.com/ok-98/only-utils/blob/main/lib/utils/date-utils.ts#L1)
 
 #### Parameters
 
-| Name | Type |
-| :------ | :------ |
-| `input` | `string` \| `number` \| `Date` |
+##### input
+
+`string` \| `number` \| `Date`
 
 #### Returns
 
-`undefined` \| `Date`
+`Date` \| `undefined`
 
-#### Defined in
+***
 
-[lib/utils/date-utils.ts:1](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/date-utils.ts#L1)
+### toUrl()
 
-___
+> **toUrl**(`value`, `base?`): `TOrUndefined`\<`URL`\>
 
-### toUrl
-
-▸ **toUrl**(`value`, `base?`): [`TOrUndefined`](modules.md#torundefined)\<`URL`\>
+Defined in: [url-utils.ts:20](https://github.com/ok-98/only-utils/blob/main/lib/utils/url-utils.ts#L20)
 
 Converts a value to a URL object.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | `string` \| {} | The value to convert to a URL. |
-| `base?` | `string` \| `URL` | The base URL to resolve against (optional). |
+##### value
+
+`string` \| `URL`
+
+The value to convert to a URL.
+
+##### base?
+
+`string` \| `URL`
+
+The base URL to resolve against (optional).
 
 #### Returns
 
-[`TOrUndefined`](modules.md#torundefined)\<`URL`\>
+`TOrUndefined`\<`URL`\>
 
 The URL object if the conversion is successful, otherwise undefined.
 
-#### Defined in
+***
 
-[lib/utils/url-utils.ts:20](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/url-utils.ts#L20)
+### transformIfDefined()
 
-___
+> **transformIfDefined**\<`T`, `R`\>(`value`, `mapper`): `TOrUndefined`\<`R`\>
 
-### transformIfDefined
-
-▸ **transformIfDefined**\<`T`, `R`\>(`value`, `mapper`): [`TOrUndefined`](modules.md#torundefined)\<`R`\>
+Defined in: [nullish-utils.ts:74](https://github.com/ok-98/only-utils/blob/main/lib/utils/nullish-utils.ts#L74)
 
 Transforms the value if it is defined using the provided mapper function.
 If the value is undefined or null, the result will also be undefined.
 
-#### Type parameters
+#### Type Parameters
 
-| Name |
-| :------ |
-| `T` |
-| `R` |
+##### T
+
+`T`
+
+##### R
+
+`R`
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | [`OptionalT`](modules.md#optionalt)\<`T`\> | The value to transform. |
-| `mapper` | [`SimpleFunction`](modules.md#simplefunction)\<`T`, `R`\> | The function used to transform the value. |
+##### value
+
+`Optional`\<`T`\>
+
+The value to transform.
+
+##### mapper
+
+`SimpleFunction`\<`T`, `R`\>
+
+The function used to transform the value.
 
 #### Returns
 
-[`TOrUndefined`](modules.md#torundefined)\<`R`\>
+`TOrUndefined`\<`R`\>
 
 The transformed value if the original value is defined, otherwise undefined.
 
-#### Defined in
+***
 
-[lib/utils/nullish-utils.ts:83](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/nullish-utils.ts#L83)
+### tryCatchOrUndefined()
 
-___
+> **tryCatchOrUndefined**\<`Func`\>(`fn`, `catchFn?`): (...`params`) => `ReturnType`\<`Func`\> \| `undefined`
 
-### undefinedToEmptyString
+Defined in: [error.ts:4](https://github.com/ok-98/only-utils/blob/main/lib/utils/error.ts#L4)
 
-▸ **undefinedToEmptyString**(`value`): `string`
+#### Type Parameters
+
+##### Func
+
+`Func` *extends* (...`args`) => `any`
+
+#### Parameters
+
+##### fn
+
+`Func`
+
+##### catchFn?
+
+(`e`) => `void`
+
+#### Returns
+
+(...`params`) => `ReturnType`\<`Func`\> \| `undefined`
+
+***
+
+### tryCatchOrUndefinedAsync()
+
+> **tryCatchOrUndefinedAsync**\<`Func`\>(`fn`, `catchFn?`): `Promise`\<(...`params`) => `Promise`\<`ReturnType`\<`Func`\> \| `undefined`\>\>
+
+Defined in: [error.ts:19](https://github.com/ok-98/only-utils/blob/main/lib/utils/error.ts#L19)
+
+#### Type Parameters
+
+##### Func
+
+`Func` *extends* `Promisify`\<(...`args`) => `any`\>
+
+#### Parameters
+
+##### fn
+
+`Func`
+
+##### catchFn?
+
+(`e`) => `void`
+
+#### Returns
+
+`Promise`\<(...`params`) => `Promise`\<`ReturnType`\<`Func`\> \| `undefined`\>\>
+
+***
+
+### undefinedToEmptyString()
+
+> **undefinedToEmptyString**(`value`): `string`
+
+Defined in: [string-utils.ts:47](https://github.com/ok-98/only-utils/blob/main/lib/utils/string-utils.ts#L47)
 
 Converts an optional string value to an empty string if it is undefined.
 
 #### Parameters
 
-| Name | Type | Description |
-| :------ | :------ | :------ |
-| `value` | [`OptionalT`](modules.md#optionalt)\<`string`\> | The optional string value to convert. |
+##### value
+
+`Optional`\<`string`\>
+
+The optional string value to convert.
 
 #### Returns
 
@@ -3893,6 +2744,8 @@ Converts an optional string value to an empty string if it is undefined.
 
 The converted string value, or an empty string if the value is undefined.
 
-#### Defined in
+## References
 
-[lib/utils/string-utils.ts:48](https://github.com/kacper-olszanski/only-utils/blob/147651e6aa513cb6e3b752add6f0ab20502a6f06/lib/utils/string-utils.ts#L48)
+### wait
+
+Renames and re-exports [sleep](#sleep)

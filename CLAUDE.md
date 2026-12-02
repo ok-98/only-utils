@@ -11,7 +11,7 @@ pnpm test                                  # vitest (watch mode)
 pnpm vitest run                            # single run
 pnpm vitest run lib/utils/nullish-utils    # single file
 pnpm vitest run -t "isDefined"             # single test by name
-pnpm lint / pnpm lint:fix                  # eslint (xo + @typescript-eslint + prettier)
+pnpm lint / pnpm lint:fix                  # oxlint
 pnpm build                                 # tsc typecheck (tsconfig.build.json) + vite lib build -> dist/
 pnpm treecheck                             # build + agadoo: verifies dist is tree-shakeable
 pnpm gen:docs                              # typedoc -> regenerates README.md + modules.md
@@ -21,6 +21,8 @@ pnpm cs                                    # add a changeset (pnpm cs:version bu
 ## Architecture
 
 TypeScript utility library, published to npm as `only-utils`: Vite library build from `lib/only-utils.ts` to ES + UMD in `dist/`, types bundled by `vite-plugin-dts`.
+
+TypeScript 7 (`tsc` is native, no JS compiler API). Tools that need the JS API get TypeScript 6: `vite-plugin-dts` finds the `@typescript/typescript6` devDependency itself; typedoc gets it via the `readPackage` hook in `.pnpmfile.cjs`. Don't remove either. `tsconfig.json` sets `types: ["node"]` (TS 6+ no longer loads `@types/*` by default).
 
 Release flow: `.github/workflows/release.yml` keeps a "Version Packages" PR from pending changesets; merging it makes the workflow push a `v<version>` tag; publish a GitHub release from that tag → workflow publishes to npm (trusted publishing, OIDC, no token). Prereleases go to npm dist-tag `next`. Don't rename the workflow file: the npm trusted publisher is bound to `release.yml`. `pnpm release` is the manual fallback.
 
@@ -37,7 +39,7 @@ Conventions:
 - Relative imports carry an extension (`.ts` or `.js`; `allowImportingTsExtensions` + NodeNext resolution).
 - `sideEffects: false` — modules must stay side-effect-free so `treecheck` passes.
 - Each exported function has a JSDoc block; it feeds the generated docs.
-- Prettier: single quotes. Unused vars allowed only with `_` prefix.
+- Prettier: single quotes, `endOfLine: 'auto'` (Windows checkouts are CRLF).
 
 ## Generated files
 

@@ -23,7 +23,7 @@ export default defineConfig({
   build: {
     lib: {
       name,
-      entry: [resolve(__dirname, 'lib/only-utils.ts')],
+      entry: [resolve(import.meta.dirname, 'lib/only-utils.ts')],
       fileName: (format) =>
         format === 'es' ? `${name}.js` : `${name}.${format}.js`,
     },

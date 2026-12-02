@@ -32,8 +32,8 @@ bun install only-utils
 
 <!-- DOCS -->
 
-## [Types](modules.md#type-aliases-1)
+## [Types](modules.md#type-aliases)
 
-## [Utils](modules.md#functions-1)
+## [Utils](modules.md#functions)
 
-## [Constants](modules.md#variables-1)
+## [Constants](modules.md#variables)
