@@ -1,5 +1,19 @@
 # only-utils
 
+## 2.0.0
+
+### Major Changes
+
+- aa22e78: Require `only-types` >= 2.0.0 (peer dependency). `removeFunctions` / `removeObjects` now return types with the removed keys dropped instead of typed `never`, following `only-types` 2.0.
+
+### Patch Changes
+
+- 5884d65: Fix the published package:
+
+  - `require('only-utils')` returned an empty object: the CommonJS build is now `dist/only-utils.umd.cjs` (the package is `"type": "module"`, so the `.js` file loaded as ESM).
+  - `toUrl` / `isUrlValid` always failed in the ESM build (`require('url')`); they use the global `URL` now.
+  - `asyncForEach` threw `TypeError` on every call (unbound `Promise.all`).
+
 ## 1.0.0
 
 ### Major Changes
