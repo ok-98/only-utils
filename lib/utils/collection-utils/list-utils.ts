@@ -300,10 +300,17 @@ export const hasApproximately = <T>(
   hasBetween(value, [x - approxRange, x + approxRange], 'including');
 
 type ResolveType = 'all' | 'allSettled';
-const promiseResolver: Record<ResolveType, typeof Promise.all> = {
-  all: Promise.all,
-  allSettled: Promise.allSettled,
-};
+
+// Calls Promise.all/allSettled as methods: unbound they throw, and a module-level
+// .bind() would break tree-shaking.
+// ponytail: allSettled results are typed as R[] (pre-existing signature), they are PromiseSettledResult<R>[].
+const resolvePromises = <R>(
+  promises: Promise<R>[],
+  resolveType: ResolveType,
+): Promise<R[]> =>
+  resolveType === 'all'
+    ? Promise.all(promises)
+    : (Promise.allSettled(promises) as unknown as Promise<R[]>);
 
 /**
  * Asynchronously iterates over an array and executes a callback function for each item.
@@ -317,8 +324,9 @@ export const asyncForEach = async <T>(
   callback: Promisify<(item: T, index: number, array: T[]) => void>,
   resolveType: 'all' | 'allSettled' = 'all',
 ): Promise<void[]> =>
-  promiseResolver[resolveType]!(
+  resolvePromises(
     array.map((item, index) => callback(item, index, array)),
+    resolveType,
   );
 
 /**
@@ -336,8 +344,9 @@ export const asyncMap = async <T, R>(
   callback: Promisify<(item: T, index: number, array: T[]) => R>,
   resolveType: 'all' | 'allSettled' = 'all',
 ): Promise<R[]> =>
-  promiseResolver[resolveType](
+  resolvePromises(
     array.map((item, index) => callback(item, index, array)),
+    resolveType,
   );
 
 /**

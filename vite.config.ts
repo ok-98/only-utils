@@ -25,10 +25,11 @@ export default defineConfig({
       name,
       entry: [resolve(import.meta.dirname, 'lib/only-utils.ts')],
       fileName: (format) =>
-        format === 'es' ? `${name}.js` : `${name}.${format}.js`,
+        // .cjs: package is "type": "module", so a .js UMD file would load as ESM.
+        format === 'es' ? `${name}.js` : `${name}.${format}.cjs`,
     },
     rollupOptions: {
-      external: ['url', 'fs', 'fs/promises'],
+      external: ['fs', 'fs/promises'],
       output: {
         exports: 'named',
         name: 'onlyUtils',

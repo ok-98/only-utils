@@ -314,7 +314,7 @@ The corresponding value if it is defined, otherwise undefined.
 
 > **asyncForEach**\<`T`\>(`array`, `callback`, `resolveType?`): `Promise`\<`void`[]\>
 
-Defined in: [collection-utils/list-utils.ts:315](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L315)
+Defined in: [collection-utils/list-utils.ts:322](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L322)
 
 Asynchronously iterates over an array and executes a callback function for each item.
 
@@ -2183,7 +2183,7 @@ True if the value matches the specified type, false otherwise.
 
 > **isUrlValid**(`value`): `boolean`
 
-Defined in: [url-utils.ts:32](https://github.com/ok-98/only-utils/blob/main/lib/utils/url-utils.ts#L32)
+Defined in: [url-utils.ts:29](https://github.com/ok-98/only-utils/blob/main/lib/utils/url-utils.ts#L29)
 
 Checks if a URL is valid.
 
@@ -2599,7 +2599,7 @@ Defined in: [date-utils.ts:1](https://github.com/ok-98/only-utils/blob/main/lib/
 
 > **toUrl**(`value`, `base?`): `TOrUndefined`\<`URL`\>
 
-Defined in: [url-utils.ts:20](https://github.com/ok-98/only-utils/blob/main/lib/utils/url-utils.ts#L20)
+Defined in: [url-utils.ts:17](https://github.com/ok-98/only-utils/blob/main/lib/utils/url-utils.ts#L17)
 
 Converts a value to a URL object.
 

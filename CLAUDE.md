@@ -12,7 +12,7 @@ pnpm vitest run                            # single run
 pnpm vitest run lib/utils/nullish-utils    # single file
 pnpm vitest run -t "isDefined"             # single test by name
 pnpm lint / pnpm lint:fix                  # oxlint
-pnpm build                                 # tsc typecheck (tsconfig.build.json) + vite lib build -> dist/
+pnpm build                                 # tsc typecheck + vite lib build -> dist/ + tooling/smoke-dist.mjs
 pnpm treecheck                             # build + agadoo: verifies dist is tree-shakeable
 pnpm gen:docs                              # typedoc -> regenerates README.md + modules.md
 pnpm cs                                    # add a changeset (pnpm cs:version bumps version + CHANGELOG)
@@ -20,7 +20,7 @@ pnpm cs                                    # add a changeset (pnpm cs:version bu
 
 ## Architecture
 
-TypeScript utility library, published to npm as `only-utils`: Vite library build from `lib/only-utils.ts` to ES + UMD in `dist/`, types bundled by `vite-plugin-dts`.
+TypeScript utility library, published to npm as `only-utils`: Vite library build from `lib/only-utils.ts` to ES (`.js`) + UMD (`.umd.cjs` — must stay `.cjs`, the package is `"type": "module"`) in `dist/`, types bundled by `vite-plugin-dts`. `tooling/smoke-dist.mjs` imports and requires the built files after every build; vitest only tests the TS source, so dist-only breakage shows up there.
 
 TypeScript 7 (`tsc` is native, no JS compiler API). Tools that need the JS API get TypeScript 6: `vite-plugin-dts` finds the `@typescript/typescript6` devDependency itself; typedoc gets it via the `readPackage` hook in `.pnpmfile.cjs`. Don't remove either. `tsconfig.json` sets `types: ["node"]` (TS 6+ no longer loads `@types/*` by default).
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  asyncForEach,
   emptyListToUndefined,
   hasApproximately,
   hasBetween,
@@ -114,5 +115,29 @@ describe('hasApproximately', () => {
 
   it('should return false if a collection length is not approximately X (outside a range)', () => {
     expect(hasApproximately([1, 2, 3, 4, 5], 2, 1)).toBe(false);
+  });
+});
+
+describe('asyncForEach', () => {
+  it('runs the callback for each item with index and array', async () => {
+    const seen: Array<[number, number]> = [];
+    await asyncForEach([10, 20], async (item, index) => {
+      seen.push([item, index]);
+    });
+    expect(seen).toEqual([
+      [10, 0],
+      [20, 1],
+    ]);
+  });
+
+  it('settles all callbacks with allSettled', async () => {
+    const results = await asyncForEach(
+      [1, 2],
+      async (item) => {
+        if (item === 2) throw new Error('boom');
+      },
+      'allSettled',
+    );
+    expect(results).toHaveLength(2);
   });
 });

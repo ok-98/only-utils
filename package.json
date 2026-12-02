@@ -9,13 +9,13 @@
     "url": "https://github.com/ok-98/only-utils.git"
   },
   "type": "module",
-  "main": "dist/only-utils.umd.js",
+  "main": "dist/only-utils.umd.cjs",
   "module": "dist/only-utils.js",
   "types": "dist/only-utils.d.ts",
   "exports": {
     "types": "./dist/only-utils.d.ts",
     "import": "./dist/only-utils.js",
-    "require": "./dist/only-utils.umd.js"
+    "require": "./dist/only-utils.umd.cjs"
   },
   "author": {
     "name": "Kacper Olszanski",
@@ -40,7 +40,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "tsc --p ./tsconfig.build.json && vite build",
+    "build": "tsc --p ./tsconfig.build.json && vite build && node ./tooling/smoke-dist.mjs",
     "dev": "vite",
     "preview": "vite preview",
     "upi": "pnpm update --interactive",

@@ -1,15 +1,12 @@
 import { CtorParam1, CtorParam2, TOrUndefined } from 'only-types';
-import type { URL } from 'url';
 import { tryCatchOrUndefined } from './error.ts';
 import { isDefined } from './nullish-utils.ts';
 
-const requireURL = (
+// Global URL (browsers, Node >= 10): `require('url')` does not exist in ES modules.
+const createUrl = (
   value: CtorParam1<typeof URL>,
   base?: CtorParam2<typeof URL>,
-) => {
-  const { URL: urlCtor }: { URL: typeof URL } = require('url');
-  return new urlCtor(value, base);
-};
+) => new URL(value, base);
 
 /**
  * Converts a value to a {@link URL} object.
@@ -21,7 +18,7 @@ export const toUrl = (
   value: CtorParam1<typeof URL>,
   base?: CtorParam2<typeof URL>,
 ): TOrUndefined<URL> => {
-  return tryCatchOrUndefined(requireURL)(value, base);
+  return tryCatchOrUndefined(createUrl)(value, base);
 };
 
 /**
