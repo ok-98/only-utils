@@ -55,7 +55,7 @@
     "prepare": "husky"
   },
   "devDependencies": {
-    "@changesets/cli": "^2.27.9",
+    "@changesets/cli": "^3.1.0",
     "@types/node": "^22.13.1",
     "@typescript-eslint/eslint-plugin": "^7.18.0",
     "@typescript-eslint/parser": "^7.18.0",
@@ -81,8 +81,8 @@
   "peerDependencies": {
     "better-optional": ">=1.2.1",
     "boolchain": ">=0.5.1",
-    "only-types": ">=1.0.1",
-    "only-sort": ">=1.0.0"
+    "only-sort": ">=1.0.0",
+    "only-types": ">=1.0.1"
   },
   "dependencies": {
     "better-optional": "^1.2.1",
