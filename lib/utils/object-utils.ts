@@ -110,21 +110,21 @@ export const isType = <T>(
 ): value is T => typeChecker(value);
 
 export const removeFunctions = <T>(obj: T): RemoveFunctions<T> => {
-  const result = {} as RemoveFunctions<T>;
+  const result: Partial<T> = {};
   for (const key in obj) {
     if (typeof obj[key] !== 'function') {
-      result[key] = obj[key] as RemoveFunctions<T>[Extract<keyof T, string>];
+      result[key] = obj[key];
     }
   }
-  return result;
+  return result as unknown as RemoveFunctions<T>;
 };
 
 export const removeObjects = <T>(obj: T): RemoveValues<T> => {
-  const result = {} as RemoveValues<T>;
+  const result: Partial<T> = {};
   for (const key in obj) {
     if (typeof obj[key] === 'function') {
-      result[key] = obj[key] as RemoveValues<T>[Extract<keyof T, string>];
+      result[key] = obj[key];
     }
   }
-  return result;
+  return result as unknown as RemoveValues<T>;
 };

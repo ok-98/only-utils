@@ -10,13 +10,13 @@ importers:
     dependencies:
       better-optional:
         specifier: ^1.2.1
-        version: 1.2.1(only-types@1.0.1(http-code-util@0.2.3))
+        version: 1.2.1(only-types@2.0.0(http-code-util@0.2.3))
       boolchain:
         specifier: ^0.5.1
-        version: 0.5.1(better-optional@1.2.1(only-types@1.0.1(http-code-util@0.2.3)))(only-types@1.0.1(http-code-util@0.2.3))(only-utils@0.6.1(only-types@1.0.1(http-code-util@0.2.3)))
+        version: 0.5.1(better-optional@1.2.1(only-types@2.0.0(http-code-util@0.2.3)))(only-types@2.0.0(http-code-util@0.2.3))(only-utils@0.6.1(only-types@2.0.0(http-code-util@0.2.3)))
       only-sort:
         specifier: ^1.0.0
-        version: 1.0.0(only-types@1.0.1(http-code-util@0.2.3))
+        version: 1.0.0(only-types@2.0.0(http-code-util@0.2.3))
     devDependencies:
       '@changesets/cli':
         specifier: ^3.1.0
@@ -55,8 +55,8 @@ importers:
         specifier: ^9.1.5
         version: 9.1.7
       only-types:
-        specifier: '>=1.0.1'
-        version: 1.0.1(http-code-util@0.2.3)
+        specifier: '>=2.0.0'
+        version: 2.0.0(http-code-util@0.2.3)
       prettier:
         specifier: ^3.3.3
         version: 3.4.2
@@ -1542,9 +1542,9 @@ packages:
     peerDependencies:
       only-types: '>=1.0.1'
 
-  only-types@1.0.1:
-    resolution: {integrity: sha512-DS7uQ+jt+H8V5wlqmbd5ndgfZuQhXQTI9+7x1yleHh4cZBD5QG11wZx4U1atGarjqV+YysabbnzrmnNiQB1SAQ==}
-    engines: {node: '>=20'}
+  only-types@2.0.0:
+    resolution: {integrity: sha512-5Ep3ZsUOhdso/C/3FdlXqe7DtC0fPEy9ikYCx/hY6QBG9DSNQeaIMCHzPXfQuv61RiMVDyartioDt2Cwp2AtIw==}
+    engines: {node: '>=22'}
     peerDependencies:
       http-code-util: '>=0.2.3'
 
@@ -2915,20 +2915,20 @@ snapshots:
 
   balanced-match@1.0.2: {}
 
-  better-optional@1.2.1(only-types@1.0.1(http-code-util@0.2.3)):
+  better-optional@1.2.1(only-types@2.0.0(http-code-util@0.2.3)):
     dependencies:
-      only-types: 1.0.1(http-code-util@0.2.3)
+      only-types: 2.0.0(http-code-util@0.2.3)
 
-  boolchain@0.3.3(better-optional@1.2.1(only-types@1.0.1(http-code-util@0.2.3)))(only-utils@0.6.1(only-types@1.0.1(http-code-util@0.2.3))):
+  boolchain@0.3.3(better-optional@1.2.1(only-types@2.0.0(http-code-util@0.2.3)))(only-utils@0.6.1(only-types@2.0.0(http-code-util@0.2.3))):
     dependencies:
-      better-optional: 1.2.1(only-types@1.0.1(http-code-util@0.2.3))
-      only-utils: 0.6.1(only-types@1.0.1(http-code-util@0.2.3))
+      better-optional: 1.2.1(only-types@2.0.0(http-code-util@0.2.3))
+      only-utils: 0.6.1(only-types@2.0.0(http-code-util@0.2.3))
 
-  boolchain@0.5.1(better-optional@1.2.1(only-types@1.0.1(http-code-util@0.2.3)))(only-types@1.0.1(http-code-util@0.2.3))(only-utils@0.6.1(only-types@1.0.1(http-code-util@0.2.3))):
+  boolchain@0.5.1(better-optional@1.2.1(only-types@2.0.0(http-code-util@0.2.3)))(only-types@2.0.0(http-code-util@0.2.3))(only-utils@0.6.1(only-types@2.0.0(http-code-util@0.2.3))):
     dependencies:
-      better-optional: 1.2.1(only-types@1.0.1(http-code-util@0.2.3))
-      only-types: 1.0.1(http-code-util@0.2.3)
-      only-utils: 0.6.1(only-types@1.0.1(http-code-util@0.2.3))
+      better-optional: 1.2.1(only-types@2.0.0(http-code-util@0.2.3))
+      only-types: 2.0.0(http-code-util@0.2.3)
+      only-utils: 0.6.1(only-types@2.0.0(http-code-util@0.2.3))
 
   brace-expansion@1.1.11:
     dependencies:
@@ -3604,18 +3604,18 @@ snapshots:
       regex: 5.1.1
       regex-recursion: 5.1.1
 
-  only-sort@1.0.0(only-types@1.0.1(http-code-util@0.2.3)):
+  only-sort@1.0.0(only-types@2.0.0(http-code-util@0.2.3)):
     dependencies:
-      only-types: 1.0.1(http-code-util@0.2.3)
+      only-types: 2.0.0(http-code-util@0.2.3)
 
-  only-types@1.0.1(http-code-util@0.2.3):
+  only-types@2.0.0(http-code-util@0.2.3):
     dependencies:
       http-code-util: 0.2.3
 
-  only-utils@0.6.1(only-types@1.0.1(http-code-util@0.2.3)):
+  only-utils@0.6.1(only-types@2.0.0(http-code-util@0.2.3)):
     dependencies:
-      better-optional: 1.2.1(only-types@1.0.1(http-code-util@0.2.3))
-      boolchain: 0.3.3(better-optional@1.2.1(only-types@1.0.1(http-code-util@0.2.3)))(only-utils@0.6.1(only-types@1.0.1(http-code-util@0.2.3)))
+      better-optional: 1.2.1(only-types@2.0.0(http-code-util@0.2.3))
+      boolchain: 0.3.3(better-optional@1.2.1(only-types@2.0.0(http-code-util@0.2.3)))(only-utils@0.6.1(only-types@2.0.0(http-code-util@0.2.3)))
     transitivePeerDependencies:
       - only-types
 
