@@ -6,7 +6,7 @@
   "description": "Only Nice Lean Yare - UTILS",
   "repository": {
     "type": "git",
-    "url": "https://github.com/kacper-olszanski/only-utils.git"
+    "url": "https://github.com/ok-98/only-utils.git"
   },
   "type": "module",
   "main": "dist/only-utils.umd.js",

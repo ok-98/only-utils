@@ -1,5 +1,0 @@
-{
-  "name": "@only/utils",
-  "version": "1.0.0",
-  "exports": "./lib/only-utils.ts"
-}
