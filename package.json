@@ -60,6 +60,8 @@
     "@typescript/typescript6": "6.0.2",
     "@vitest/coverage-v8": "^5.1.2",
     "agadoo": "^3.0.0",
+    "better-optional": "^1.2.1",
+    "boolchain": "^0.5.1",
     "husky": "^9.1.5",
     "only-types": ">=2.0.0",
     "oxlint": "^1.96.0",
@@ -75,30 +77,6 @@
   "peerDependencies": {
     "better-optional": ">=1.2.1",
     "boolchain": ">=0.5.1",
-    "only-sort": ">=1.0.0",
     "only-types": ">=2.0.0"
-  },
-  "dependencies": {
-    "better-optional": "^1.2.1",
-    "boolchain": "^0.5.1",
-    "only-sort": "^1.0.0"
-  },
-  "overrides": {
-    "better-optional": {
-      "only-utils": "*",
-      "only-types": "*",
-      "boolchain": "*"
-    },
-    "boolchain": {
-      "only-utils": "*",
-      "only-types": "*",
-      "better-optional": "*"
-    },
-    "only-types": {
-      "http-status-codes": "*"
-    },
-    "only-sort": {
-      "only-utils": "*"
-    }
   }
 }
