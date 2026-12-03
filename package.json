@@ -60,8 +60,8 @@
     "@typescript/typescript6": "6.0.2",
     "@vitest/coverage-v8": "^5.1.2",
     "agadoo": "^3.0.0",
-    "better-optional": "^1.2.1",
-    "boolchain": "^0.5.1",
+    "better-optional": "^1.2.2",
+    "boolchain": "^1.0.0",
     "husky": "^9.1.5",
     "only-types": ">=2.0.0",
     "oxlint": "^1.96.0",
@@ -75,8 +75,8 @@
     "vitest": "^5.1.2"
   },
   "peerDependencies": {
-    "better-optional": ">=1.2.1",
-    "boolchain": ">=0.5.1",
+    "better-optional": ">=1.2.2",
+    "boolchain": ">=1.0.0",
     "only-types": ">=2.0.0"
   }
 }

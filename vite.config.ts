@@ -9,7 +9,7 @@ export default defineConfig({
   plugins: [
     dts({
       include: ['lib'],
-      exclude: ['**/*.test.ts', 'generic-utils/**/*.ts'],
+      exclude: ['**/*.test.ts', 'lib/generic-utils/**'],
       rollupConfig: {
         bundledPackages: [
           'boolchain',
@@ -29,7 +29,6 @@ export default defineConfig({
         format === 'es' ? `${name}.js` : `${name}.${format}.cjs`,
     },
     rollupOptions: {
-      external: ['fs', 'fs/promises'],
       output: {
         exports: 'named',
         name: 'onlyUtils',

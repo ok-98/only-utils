@@ -106,6 +106,11 @@ describe('hasBetween', () => {
     expect(hasBetween([1, 2, 3, 4], [1, 3], 'excluding')).toBe(false);
     expect(hasBetween([1, 2, 3, 4], [1, 3], 'including')).toBe(false);
   });
+
+  it('includes both ends by default', () => {
+    expect(hasBetween([1, 2, 3], [1, 3])).toBe(true);
+    expect(hasBetween([1, 2, 3], [1, 3], 'excluding')).toBe(false);
+  });
 });
 
 describe('hasApproximately', () => {
@@ -138,6 +143,6 @@ describe('asyncForEach', () => {
       },
       'allSettled',
     );
-    expect(results).toHaveLength(2);
+    expect(results.map((r) => r.status)).toEqual(['fulfilled', 'rejected']);
   });
 });

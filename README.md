@@ -31,7 +31,7 @@ yarn add only-utils
 pnpm add only-utils
 
 # bun
-bun install only-utils
+bun add only-utils
 ```
 
 <!-- DOCS -->

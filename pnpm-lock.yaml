@@ -26,11 +26,11 @@ importers:
         specifier: ^3.0.0
         version: 3.0.0
       better-optional:
-        specifier: ^1.2.1
-        version: 1.2.1(only-types@2.0.0(http-code-util@0.2.3))
+        specifier: ^1.2.2
+        version: 1.2.2
       boolchain:
-        specifier: ^0.5.1
-        version: 0.5.1(better-optional@1.2.1(only-types@2.0.0(http-code-util@0.2.3)))(only-types@2.0.0(http-code-util@0.2.3))(only-utils@0.6.1(only-types@2.0.0(http-code-util@0.2.3)))
+        specifier: ^1.0.0
+        version: 1.0.0(better-optional@1.2.2)(only-types@2.0.0(http-code-util@0.2.3))
       husky:
         specifier: ^9.1.5
         version: 9.1.7
@@ -758,26 +758,16 @@ packages:
     resolution: {integrity: sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==}
     engines: {node: 18 || 20 || >=22}
 
-  better-optional@1.2.1:
-    resolution: {integrity: sha512-+TCdq1cv0J8Mr3hCKJSEVWnxyRs/gN7HToo4IRsBKKMN8v4KbQ03abhyIWiEoIx6TvKjG4rObiDdyCUYQX/d/w==}
+  better-optional@1.2.2:
+    resolution: {integrity: sha512-KG+exx2TMsEpCBgYcLqzKyWnG/jfZeqktSkOtLLY8wW+CkWApfrXSaP0DzCNdWee5dEcn6X0fmlZTunF+blddw==}
+    engines: {node: '>=20'}
+
+  boolchain@1.0.0:
+    resolution: {integrity: sha512-zWg4dy09YnvKHKtYdRspHWVBDiUWq2/aDjtbZvv80em6nj45NaflMbaxkYPl6YDvhxj6iPKoN0TeVfbexL3lRg==}
     engines: {node: '>=20'}
     peerDependencies:
-      only-types: '>=1.0.1'
-
-  boolchain@0.3.3:
-    resolution: {integrity: sha512-wma1j82neiceifn57IvvAWjut1HwWqQ4yGvKFUmrd3cnRIrH46kBypymdid1948Yt38YvcXoNs6EDdGOPkOZuA==}
-    engines: {node: '>=18'}
-    peerDependencies:
-      better-optional: '>=1.0.6'
-      only-utils: '>=0.4.11'
-
-  boolchain@0.5.1:
-    resolution: {integrity: sha512-nTnp+K8sNl3jLyuj8CnEM7dZCYMaTjHwr++XI2mQ/Pz1InuyEJEfyYuvHa3P1S2Bsipt5y2tqt2e9yIawjqOoQ==}
-    engines: {node: '>=20'}
-    peerDependencies:
-      better-optional: '>=1.2.1'
-      only-types: '>=1.0.1'
-      only-utils: '>=0.6.1'
+      better-optional: '>=1.2.2'
+      only-types: '>=2.0.0'
 
   brace-expansion@1.1.11:
     resolution: {integrity: sha512-iCuPHDFgrHX7H2vEI/5xpz07zSHB00TpugqhmYtVmMO6518mCuRMoOYFldEBl0g187ufozdaHgWKcYFb61qGiA==}
@@ -1079,10 +1069,6 @@ packages:
     engines: {node: '>=22'}
     peerDependencies:
       http-code-util: '>=0.2.3'
-
-  only-utils@0.6.1:
-    resolution: {integrity: sha512-y1IJbqz49Q5N69pRpDimfNaLt13TRV1VdZ7sbHaMWmag15zTJqm5PfbdOjPpNXgcTetTZbN/uQi5jd+nEzcTgA==}
-    engines: {node: '>=18'}
 
   oxlint@1.96.0:
     resolution: {integrity: sha512-jyiSvUjzM6GPHNbNQSk9ov63KDusn7FJaIX4LqxJYN/VnRrEgwMplyZaoAfmVclfzxCmVhaIXLixnRJ2IAa0Hw==}
@@ -2057,20 +2043,12 @@ snapshots:
 
   balanced-match@4.0.4: {}
 
-  better-optional@1.2.1(only-types@2.0.0(http-code-util@0.2.3)):
-    dependencies:
-      only-types: 2.0.0(http-code-util@0.2.3)
+  better-optional@1.2.2: {}
 
-  boolchain@0.3.3(better-optional@1.2.1(only-types@2.0.0(http-code-util@0.2.3)))(only-utils@0.6.1(only-types@2.0.0(http-code-util@0.2.3))):
+  boolchain@1.0.0(better-optional@1.2.2)(only-types@2.0.0(http-code-util@0.2.3)):
     dependencies:
-      better-optional: 1.2.1(only-types@2.0.0(http-code-util@0.2.3))
-      only-utils: 0.6.1(only-types@2.0.0(http-code-util@0.2.3))
-
-  boolchain@0.5.1(better-optional@1.2.1(only-types@2.0.0(http-code-util@0.2.3)))(only-types@2.0.0(http-code-util@0.2.3))(only-utils@0.6.1(only-types@2.0.0(http-code-util@0.2.3))):
-    dependencies:
-      better-optional: 1.2.1(only-types@2.0.0(http-code-util@0.2.3))
+      better-optional: 1.2.2
       only-types: 2.0.0(http-code-util@0.2.3)
-      only-utils: 0.6.1(only-types@2.0.0(http-code-util@0.2.3))
 
   brace-expansion@1.1.11:
     dependencies:
@@ -2323,13 +2301,6 @@ snapshots:
   only-types@2.0.0(http-code-util@0.2.3):
     dependencies:
       http-code-util: 0.2.3
-
-  only-utils@0.6.1(only-types@2.0.0(http-code-util@0.2.3)):
-    dependencies:
-      better-optional: 1.2.1(only-types@2.0.0(http-code-util@0.2.3))
-      boolchain: 0.3.3(better-optional@1.2.1(only-types@2.0.0(http-code-util@0.2.3)))(only-utils@0.6.1(only-types@2.0.0(http-code-util@0.2.3)))
-    transitivePeerDependencies:
-      - only-types
 
   oxlint@1.96.0:
     optionalDependencies:

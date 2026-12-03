@@ -44,18 +44,18 @@ export const isNegative = (value: number) => value < 0;
 export const isZero = (value: number) => value === 0;
 
 /**
- * Checks if a number is even.
+ * Checks if a number is an even integer.
  * @param value - The number to check.
- * @returns `true` if the number is even, `false` otherwise.
+ * @returns `true` if the number is an even integer, `false` otherwise (including fractions, `NaN` and infinities).
  */
-export const isEven = (value: number) => (value & 1) === 0;
+export const isEven = (value: number) => value % 2 === 0;
 
 /**
- * Checks if a number is odd.
+ * Checks if a number is an odd integer.
  * @param value - The number to check.
- * @returns `true` if the number is odd, `false` otherwise.
+ * @returns `true` if the number is an odd integer, `false` otherwise (including fractions, `NaN` and infinities).
  */
-export const isOdd = (value: number) => (value & 1) === 1;
+export const isOdd = (value: number) => Math.abs(value % 2) === 1;
 
 /**
  * Checks if a value is a number.

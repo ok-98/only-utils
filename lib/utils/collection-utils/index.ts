@@ -5,6 +5,8 @@ export {
   filterNullishArray,
   filterNullishMap,
   filterNullishSet,
+  hasApproximately,
+  /** @deprecated Misspelled; use {@link hasApproximately}. */
   hasApproximately as hasApproximatly,
   hasBetween,
   hasExactly,

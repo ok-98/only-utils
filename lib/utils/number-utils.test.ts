@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isNegative, isPositive } from './number-utils.ts';
+import { isEven, isNegative, isOdd, isPositive } from './number-utils.ts';
 
 describe('isPositive', () => {
   it('should return true for a positive number', () => {
@@ -38,5 +38,22 @@ describe('isNegative', () => {
 
   it('should return true for a negative decimal number', () => {
     expect(isNegative(-3.14)).toBe(true);
+  });
+});
+
+describe('isEven / isOdd', () => {
+  it('handles negatives and non-integers', () => {
+    expect([isEven(4), isEven(-4), isOdd(3), isOdd(-3)]).toEqual([
+      true,
+      true,
+      true,
+      true,
+    ]);
+    expect([isEven(1.5), isOdd(1.5), isEven(NaN), isOdd(Infinity)]).toEqual([
+      false,
+      false,
+      false,
+      false,
+    ]);
   });
 });

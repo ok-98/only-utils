@@ -1,20 +1,20 @@
 import { AnyFunction, AsyncFunctionOrNot, PromiseOrAwaited } from 'only-types';
 
 /**
- * Checks if a value is a Promise.
+ * Checks if a value is a Promise or another thenable (an object with a `then` method).
  * @param value The value to check.
- * @returns True if the value is a Promise, false otherwise.
+ * @returns True if the value is a Promise or thenable, false otherwise.
  */
-export const isPromise = <T>(
-  value: PromiseOrAwaited<T>,
-): value is Promise<T> => {
-  return value instanceof Promise;
-};
+export const isPromise = <T>(value: PromiseOrAwaited<T>): value is Promise<T> =>
+  value instanceof Promise ||
+  (((typeof value === 'object' && value !== null) ||
+    typeof value === 'function') &&
+    typeof (value as { then?: unknown }).then === 'function');
 
 /**
  * Checks if a value is already resolved from a Promise.
  * @param value - The value to check.
- * @returns `true` if the value is not a Promise, `false` otherwise.
+ * @returns `true` if the value is not a Promise or thenable, `false` otherwise.
  */
 export const isAwaited = <T>(value: PromiseOrAwaited<T>): value is T => {
   return !isPromise(value);
@@ -47,29 +47,32 @@ export const delayedFunction = async <R = void>(
 };
 
 /**
- * Retries the provided function a maximum number of times until it succeeds or the maximum number of retries is reached.
+ * Calls the provided function until it succeeds, making at most `maxAttempts` attempts (always at least one).
  *
  * @template R - The return type of the function being retried.
- * @param {number} maxRetries - The maximum number of retries.
+ * @param {number} maxAttempts - The maximum number of attempts.
  * @param {AsyncFunctionOrNot<AnyFunction<R>>} fn - The function to be retried.
  * @param {...Parameters<AnyFunction<R>>} funcProps - The parameters to be passed to the function.
  * @returns {Promise<R>} - A promise that resolves with the result of the function.
- * @throws {Error} - If the maximum number of retries is reached without the function succeeding.
+ * @throws {Error} - "Maximum number of retries reached", with the last error as its `cause`.
  */
 export const retry = async <R = void>(
-  maxRetries: number,
+  maxAttempts: number,
   fn: AsyncFunctionOrNot<AnyFunction<R>>,
   ...funcProps: Parameters<AnyFunction<R>>
 ): Promise<R> => {
-  let retries = 0;
-  while (retries < maxRetries) {
+  let lastError: unknown;
+  for (let attempt = 0; attempt < Math.max(1, maxAttempts); attempt++) {
     try {
       return await fn(...funcProps);
     } catch (error) {
-      retries++;
+      lastError = error;
     }
   }
-  throw new Error('Maximum number of retries reached');
+  // Object.assign: the `cause` constructor option needs lib ES2022.
+  throw Object.assign(new Error('Maximum number of retries reached'), {
+    cause: lastError,
+  });
 };
 
 /**

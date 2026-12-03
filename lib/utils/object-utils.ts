@@ -3,7 +3,6 @@ import {
   Primitive,
   PrimitiveNullish,
   RemoveFunctions,
-  RemoveValues,
   SimpleFunction,
 } from 'only-types';
 import { isEqual } from '../generic-utils/generic-utils.js';
@@ -11,7 +10,6 @@ import { filterNullishArray } from './collection-utils/list-utils.ts';
 import { EMPTY_OBJECT } from './const-utils.ts';
 import { isNotDefined } from './nullish-utils.js';
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 /**
  * Checks if an object has a specific key.
  *
@@ -24,7 +22,8 @@ export const hasKey = <T extends object>(obj: T, key: any): key is keyof T =>
   key in obj;
 
 /**
- * Checks if an object is empty.
+ * Checks if an object is empty: it has no own enumerable values other than `null` or `undefined`.
+ * So `{ a: undefined }` counts as empty.
  * @param value - The object to check.
  * @returns True if the object is empty, false otherwise.
  */
@@ -109,6 +108,8 @@ export const isType = <T>(
   typeChecker: SimpleFunction<unknown, boolean>,
 ): value is T => typeChecker(value);
 
+// for...in on purpose: it also copies inherited enumerable properties
+// (DOM objects such as navigator keep theirs on the prototype).
 export const removeFunctions = <T>(obj: T): RemoveFunctions<T> => {
   const result: Partial<T> = {};
   for (const key in obj) {
@@ -117,14 +118,4 @@ export const removeFunctions = <T>(obj: T): RemoveFunctions<T> => {
     }
   }
   return result as unknown as RemoveFunctions<T>;
-};
-
-export const removeObjects = <T>(obj: T): RemoveValues<T> => {
-  const result: Partial<T> = {};
-  for (const key in obj) {
-    if (typeof obj[key] === 'function') {
-      result[key] = obj[key];
-    }
-  }
-  return result as unknown as RemoveValues<T>;
 };

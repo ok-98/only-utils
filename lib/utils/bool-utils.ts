@@ -3,14 +3,14 @@
  * @param _ - any parameter (ignored)
  * @returns Always true
  */
-export const alwaysTrue = (..._: undefined[]) => true;
+export const alwaysTrue = (..._: unknown[]) => true;
 /**
  * A utility function that always returns false.
  *
  * @param _ - any parameter (ignored)
  * @returns Always false.
  */
-export const alwaysFalse = (..._: undefined[]) => false;
+export const alwaysFalse = (..._: unknown[]) => false;
 
 /**
  * Checks if a value is false.

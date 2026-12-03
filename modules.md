@@ -52,7 +52,7 @@ A utility function that always returns false.
 
 ##### \_
 
-...`undefined`[]
+...`unknown`[]
 
 any parameter (ignored)
 
@@ -76,7 +76,7 @@ Returns true always.
 
 ##### \_
 
-...`undefined`[]
+...`unknown`[]
 
 any parameter (ignored)
 
@@ -122,7 +122,7 @@ The array of values to check.
 
 > **areEqual**\<`T`\>(...`values`): `boolean`
 
-Defined in: [object-utils.ts:42](https://github.com/ok-98/only-utils/blob/main/lib/utils/object-utils.ts#L42)
+Defined in: [object-utils.ts:41](https://github.com/ok-98/only-utils/blob/main/lib/utils/object-utils.ts#L41)
 
 Checks if multiple values are equal.
 
@@ -184,7 +184,7 @@ True if all values are not defined, false otherwise.
 
 > **asArray**\<`Value`, `Key`\>(`value`): `Value`[]
 
-Defined in: [collection-utils/list-utils.ts:80](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L80)
+Defined in: [collection-utils/list-utils.ts:79](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L79)
 
 Converts a collection-like value into an array.
 
@@ -222,7 +222,7 @@ The collection-like value to convert.
 
 > **asType**\<`T`\>(`value`): `T`
 
-Defined in: [object-utils.ts:97](https://github.com/ok-98/only-utils/blob/main/lib/utils/object-utils.ts#L97)
+Defined in: [object-utils.ts:96](https://github.com/ok-98/only-utils/blob/main/lib/utils/object-utils.ts#L96)
 
 Casts a value to the specified type.
 
@@ -312,43 +312,125 @@ The corresponding value if it is defined, otherwise undefined.
 
 ### asyncForEach()
 
+#### Call Signature
+
 > **asyncForEach**\<`T`\>(`array`, `callback`, `resolveType?`): `Promise`\<`void`[]\>
 
-Defined in: [collection-utils/list-utils.ts:322](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L322)
+Defined in: [collection-utils/list-utils.ts:304](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L304)
 
-Asynchronously iterates over an array and executes a callback function for each item.
+Asynchronously iterates over an array, running the callback for every item in parallel.
 
-#### Type Parameters
+##### Type Parameters
 
-##### T
+###### T
 
 `T`
 
-#### Parameters
+##### Parameters
 
-##### array
+###### array
 
 `T`[]
 
 The array to iterate over.
 
-##### callback
+###### callback
 
 `Promisify`\<(`item`, `index`, `array`) => `void`\>
 
 The callback function to execute for each item.
 
-##### resolveType?
+###### resolveType?
 
-`"all"` \| `"allSettled"` = `'all'`
+`"all"`
 
-The type of promise resolution. Defaults to 'all'.
+`'all'` (default) rejects on the first failure; `'allSettled'` waits for every callback and resolves to their settled results.
 
-#### Returns
+##### Returns
 
 `Promise`\<`void`[]\>
 
-A promise that resolves to an array of void results.
+A promise that resolves to the callbacks' results (`void[]`), or to `PromiseSettledResult<void>[]` with `'allSettled'`.
+
+#### Call Signature
+
+> **asyncForEach**\<`T`\>(`array`, `callback`, `resolveType`): `Promise`\<`PromiseSettledResult`\<`void`\>[]\>
+
+Defined in: [collection-utils/list-utils.ts:309](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L309)
+
+Asynchronously iterates over an array, running the callback for every item in parallel.
+
+##### Type Parameters
+
+###### T
+
+`T`
+
+##### Parameters
+
+###### array
+
+`T`[]
+
+The array to iterate over.
+
+###### callback
+
+`Promisify`\<(`item`, `index`, `array`) => `void`\>
+
+The callback function to execute for each item.
+
+###### resolveType
+
+`"allSettled"`
+
+`'all'` (default) rejects on the first failure; `'allSettled'` waits for every callback and resolves to their settled results.
+
+##### Returns
+
+`Promise`\<`PromiseSettledResult`\<`void`\>[]\>
+
+A promise that resolves to the callbacks' results (`void[]`), or to `PromiseSettledResult<void>[]` with `'allSettled'`.
+
+#### Call Signature
+
+> **asyncForEach**\<`T`\>(`array`, `callback`, `resolveType?`): `Promise`\<`void`[] \| `PromiseSettledResult`\<`void`\>[]\>
+
+Defined in: [collection-utils/list-utils.ts:314](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L314)
+
+Asynchronously iterates over an array, running the callback for every item in parallel.
+
+##### Type Parameters
+
+###### T
+
+`T`
+
+##### Parameters
+
+###### array
+
+`T`[]
+
+The array to iterate over.
+
+###### callback
+
+`Promisify`\<(`item`, `index`, `array`) => `void`\>
+
+The callback function to execute for each item.
+
+###### resolveType?
+
+`ResolveType`
+
+`'all'` (default) rejects on the first failure; `'allSettled'` waits for every callback and resolves to their settled results.
+
+##### Returns
+
+`Promise`\<`void`[] \| `PromiseSettledResult`\<`void`\>[]\>
+
+A promise that resolves to the callbacks' results (`void[]`), or to `PromiseSettledResult<void>[]` with `'allSettled'`.
 
 ***
 
@@ -470,7 +552,7 @@ A Promise that resolves to void.
 
 > **emptyListToUndefined**\<`Value`\>(`value`): `TOrUndefined`\<`CollectionLike`\<`Value`\>\>
 
-Defined in: [collection-utils/list-utils.ts:188](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L188)
+Defined in: [collection-utils/list-utils.ts:187](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L187)
 
 Converts an empty list to undefined.
 
@@ -560,7 +642,7 @@ The callback function to execute if the value is defined.
 
 > **filterAsync**\<`T`\>(`array`, `predicate`): `Promise`\<`T`[]\>
 
-Defined in: [async-utils.ts:102](https://github.com/ok-98/only-utils/blob/main/lib/utils/async-utils.ts#L102)
+Defined in: [async-utils.ts:105](https://github.com/ok-98/only-utils/blob/main/lib/utils/async-utils.ts#L105)
 
 Filters an array asynchronously based on a predicate function.
 
@@ -594,9 +676,9 @@ A promise that resolves to the filtered array.
 
 ### filterNullishArray()
 
-> **filterNullishArray**\<`Value`\>(`value`): `ArrayLike`\<`Optional`\<`Value`\>\>
+> **filterNullishArray**\<`Value`\>(`value`): `Value`[]
 
-Defined in: [collection-utils/list-utils.ts:91](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L91)
+Defined in: [collection-utils/list-utils.ts:90](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L90)
 
 Filters out nullish values from an array-like object.
 
@@ -618,7 +700,7 @@ The array-like object to filter.
 
 #### Returns
 
-`ArrayLike`\<`Optional`\<`Value`\>\>
+`Value`[]
 
 A new array containing only the non-nullish values.
 
@@ -626,9 +708,9 @@ A new array containing only the non-nullish values.
 
 ### filterNullishMap()
 
-> **filterNullishMap**\<`Key`, `Value`\>(`value`): `Map`\<`Key`, `Optional`\<`Value`\>\>
+> **filterNullishMap**\<`Key`, `Value`\>(`value`): `Map`\<`Key`, `Value`\>
 
-Defined in: [collection-utils/list-utils.ts:130](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L130)
+Defined in: [collection-utils/list-utils.ts:129](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L129)
 
 Filters out nullish values from a map and returns a new map with the non-nullish values.
 
@@ -656,7 +738,7 @@ The map to filter.
 
 #### Returns
 
-`Map`\<`Key`, `Optional`\<`Value`\>\>
+`Map`\<`Key`, `Value`\>
 
 A new map with the non-nullish values.
 
@@ -664,9 +746,9 @@ A new map with the non-nullish values.
 
 ### filterNullishSet()
 
-> **filterNullishSet**\<`Value`\>(`value`): `SetLike`\<`Optional`\<`Value`\>\>
+> **filterNullishSet**\<`Value`\>(`value`): `Set`\<`Value`\>
 
-Defined in: [collection-utils/list-utils.ts:102](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L102)
+Defined in: [collection-utils/list-utils.ts:101](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L101)
 
 Filters out nullish values from a Set-like collection.
 
@@ -688,7 +770,7 @@ The Set-like collection to filter.
 
 #### Returns
 
-`SetLike`\<`Optional`\<`Value`\>\>
+`Set`\<`Value`\>
 
 A new Set containing only the non-nullish values from the input collection.
 
@@ -803,9 +885,11 @@ If the function is executed outside of a browser context.
 
 > **getDeviceInfo**(): `object` & `Partial`\<`RemoveFunctions`\<`Navigator`\>\> & `Partial`\<`RemoveFunctions`\<`Screen`\>\> & `Partial`\<`RemoveFunctions`\<`History`\>\> & `Partial`\<`RemoveFunctions`\<`Location`\>\>
 
-Defined in: [browser/device-utils.ts:114](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L114)
+Defined in: [browser/device-utils.ts:119](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L119)
 
-Retrieves device information.
+Retrieves device information: `isMobile`, `isDesktop`, `devicePixelRatio`, and the
+non-function properties of `location`, `history`, `navigator` and `screen`.
+Outside a browser only `isMobile: false` and `isDesktop: false` are returned.
 
 #### Returns
 
@@ -819,7 +903,7 @@ An object containing device information.
 
 > **getMobileDeviceType**(`userAgent?`): [`MobileDevice`](#mobiledevice) \| `undefined`
 
-Defined in: [browser/device-utils.ts:103](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L103)
+Defined in: [browser/device-utils.ts:106](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L106)
 
 Gets the type of the mobile device based on the user agent.
 
@@ -839,13 +923,13 @@ The type of the mobile device or undefined if it is not a mobile device.
 
 ***
 
-### hasApproximatly()
+### hasApproximately()
 
-> **hasApproximatly**\<`T`\>(`value`, `x`, `approxRange`): `boolean`
+> **hasApproximately**\<`T`\>(`value`, `x`, `approxRange`): `boolean`
 
-Defined in: [collection-utils/list-utils.ts:295](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L295)
+Defined in: [collection-utils/list-utils.ts:288](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L288)
 
-Checks if a value exists in a collection within a specified approximate range.
+Checks if a collection has approximately `x` elements, i.e. between `x - approxRange` and `x + approxRange` (inclusive).
 
 #### Type Parameters
 
@@ -861,25 +945,25 @@ The type of elements in the collection.
 
 `CollectionLike`\<`T`\>
 
-The collection to search in.
+The collection to check.
 
 ##### x
 
 `number`
 
-The value to search for.
+The expected number of elements.
 
 ##### approxRange
 
 `number`
 
-The approximate range within which to search for the value.
+The allowed deviation from `x`.
 
 #### Returns
 
 `boolean`
 
-A boolean indicating whether the value exists within the approximate range.
+`true` if the element count is within the range, `false` otherwise.
 
 ***
 
@@ -887,7 +971,7 @@ A boolean indicating whether the value exists within the approximate range.
 
 > **hasBetween**\<`T`\>(`value`, `range`, `matchType?`): `boolean`
 
-Defined in: [collection-utils/list-utils.ts:266](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L266)
+Defined in: [collection-utils/list-utils.ts:265](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L265)
 
 Checks if the length of a collection-like value falls within a specified range.
 
@@ -913,9 +997,9 @@ The range of acceptable lengths, specified as a tuple of two numbers [start, end
 
 ##### matchType?
 
-`"including"` \| `"excluding"`
+`"including"` \| `"excluding"` = `'including'`
 
-The type of matching to perform: 'including' or 'excluding'. Defaults to 'including'.
+`'including'` (default) includes both ends; `'excluding'` excludes both ends.
 
 #### Returns
 
@@ -929,7 +1013,7 @@ The type of matching to perform: 'including' or 'excluding'. Defaults to 'includ
 
 > **hasExactly**\<`T`\>(`value`, `x`): `boolean`
 
-Defined in: [collection-utils/list-utils.ts:256](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L256)
+Defined in: [collection-utils/list-utils.ts:255](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L255)
 
 Checks if a collection has exactly a specified number of elements.
 
@@ -967,7 +1051,7 @@ The number of elements to check for.
 
 > **hasKey**\<`T`\>(`obj`, `key`): `key is keyof T`
 
-Defined in: [object-utils.ts:23](https://github.com/ok-98/only-utils/blob/main/lib/utils/object-utils.ts#L23)
+Defined in: [object-utils.ts:21](https://github.com/ok-98/only-utils/blob/main/lib/utils/object-utils.ts#L21)
 
 Checks if an object has a specific key.
 
@@ -1005,7 +1089,7 @@ A boolean indicating whether the object has the specified key.
 
 > **hasLessThan**\<`T`\>(`value`, `x`, `equals?`): `boolean`
 
-Defined in: [collection-utils/list-utils.ts:241](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L241)
+Defined in: [collection-utils/list-utils.ts:240](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L240)
 
 Checks if the given collection has less than a specified number of elements.
 
@@ -1049,7 +1133,7 @@ True if the collection has less than x elements (or x elements if equals is true
 
 > **hasMoreThan**\<`T`\>(`value`, `x`, `equals?`): `boolean`
 
-Defined in: [collection-utils/list-utils.ts:225](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L225)
+Defined in: [collection-utils/list-utils.ts:224](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L224)
 
 Checks if a collection has more than a specified number of elements.
 
@@ -1093,7 +1177,7 @@ True if the collection has more than x elements (or exactly x elements if equals
 
 > **identity**\<`T`\>(`value`): `T`
 
-Defined in: [function-utils.ts:34](https://github.com/ok-98/only-utils/blob/main/lib/utils/function-utils.ts#L34)
+Defined in: [function-utils.ts:24](https://github.com/ok-98/only-utils/blob/main/lib/utils/function-utils.ts#L24)
 
 Returns the input value as is.
 
@@ -1123,7 +1207,7 @@ The input value.
 
 > **identityFunc**\<`T`, `R`\>(`func`): `T`
 
-Defined in: [function-utils.ts:44](https://github.com/ok-98/only-utils/blob/main/lib/utils/function-utils.ts#L44)
+Defined in: [function-utils.ts:34](https://github.com/ok-98/only-utils/blob/main/lib/utils/function-utils.ts#L34)
 
 A utility function that returns the input function itself.
 
@@ -1161,7 +1245,7 @@ The input function.
 
 > **isAndroid**(`userAgent?`): `boolean`
 
-Defined in: [browser/device-utils.ts:58](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L58)
+Defined in: [browser/device-utils.ts:61](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L61)
 
 #### Parameters
 
@@ -1179,7 +1263,7 @@ Defined in: [browser/device-utils.ts:58](https://github.com/ok-98/only-utils/blo
 
 > **isArray**\<`T`\>(`value`): `value is T[]`
 
-Defined in: [collection-utils/list-utils.ts:29](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L29)
+Defined in: [collection-utils/list-utils.ts:28](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L28)
 
 Checks if a value is an array.
 
@@ -1231,7 +1315,7 @@ The value to check.
 
 `value is T`
 
-`true` if the value is not a Promise, `false` otherwise.
+`true` if the value is not a Promise or thenable, `false` otherwise.
 
 ***
 
@@ -1239,7 +1323,7 @@ The value to check.
 
 > **isBlackBerry**(`userAgent?`): `boolean`
 
-Defined in: [browser/device-utils.ts:61](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L61)
+Defined in: [browser/device-utils.ts:64](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L64)
 
 #### Parameters
 
@@ -1311,7 +1395,7 @@ The value to check.
 
 > **isDesktop**(`userAgent?`): `boolean`
 
-Defined in: [browser/device-utils.ts:90](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L90)
+Defined in: [browser/device-utils.ts:93](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L93)
 
 Checks if the device is a desktop based on the user agent.
 
@@ -1335,7 +1419,7 @@ A boolean value indicating whether the device is a desktop.
 
 > **isEmpty**\<`Value`, `Key`\>(`value`): `boolean`
 
-Defined in: [collection-utils/list-utils.ts:154](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L154)
+Defined in: [collection-utils/list-utils.ts:153](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L153)
 
 Checks if a collection-like value is empty.
 
@@ -1373,9 +1457,10 @@ A boolean indicating whether the collection-like value is empty.
 
 > **isEmptyObject**\<`T`\>(`value`): `boolean`
 
-Defined in: [object-utils.ts:31](https://github.com/ok-98/only-utils/blob/main/lib/utils/object-utils.ts#L31)
+Defined in: [object-utils.ts:30](https://github.com/ok-98/only-utils/blob/main/lib/utils/object-utils.ts#L30)
 
-Checks if an object is empty.
+Checks if an object is empty: it has no own enumerable values other than `null` or `undefined`.
+So `{ a: undefined }` counts as empty.
 
 #### Type Parameters
 
@@ -1403,7 +1488,9 @@ True if the object is empty, false otherwise.
 
 > **isError**(`value`): `value is Error`
 
-Defined in: [error.ts:35](https://github.com/ok-98/only-utils/blob/main/lib/utils/error.ts#L35)
+Defined in: [error.ts:53](https://github.com/ok-98/only-utils/blob/main/lib/utils/error.ts#L53)
+
+Checks if a value is an Error.
 
 #### Parameters
 
@@ -1411,9 +1498,13 @@ Defined in: [error.ts:35](https://github.com/ok-98/only-utils/blob/main/lib/util
 
 `unknown`
 
+The value to check.
+
 #### Returns
 
 `value is Error`
+
+`true` if the value is an instance of `Error`, `false` otherwise.
 
 ***
 
@@ -1423,7 +1514,7 @@ Defined in: [error.ts:35](https://github.com/ok-98/only-utils/blob/main/lib/util
 
 Defined in: [number-utils.ts:51](https://github.com/ok-98/only-utils/blob/main/lib/utils/number-utils.ts#L51)
 
-Checks if a number is even.
+Checks if a number is an even integer.
 
 #### Parameters
 
@@ -1437,7 +1528,7 @@ The number to check.
 
 `boolean`
 
-`true` if the number is even, `false` otherwise.
+`true` if the number is an even integer, `false` otherwise (including fractions, `NaN` and infinities).
 
 ***
 
@@ -1565,7 +1656,7 @@ The value to check.
 
 > **isFunction**(`value`): `value is Function`
 
-Defined in: [function-utils.ts:54](https://github.com/ok-98/only-utils/blob/main/lib/utils/function-utils.ts#L54)
+Defined in: [function-utils.ts:44](https://github.com/ok-98/only-utils/blob/main/lib/utils/function-utils.ts#L44)
 
 Checks if the given value is a function.
 
@@ -1589,7 +1680,7 @@ True if the value is a function, otherwise false.
 
 > **isIEMobile**(`userAgent?`): `boolean`
 
-Defined in: [browser/device-utils.ts:79](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L79)
+Defined in: [browser/device-utils.ts:82](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L82)
 
 #### Parameters
 
@@ -1607,7 +1698,7 @@ Defined in: [browser/device-utils.ts:79](https://github.com/ok-98/only-utils/blo
 
 > **isIOS**(`userAgent?`): `boolean`
 
-Defined in: [browser/device-utils.ts:64](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L64)
+Defined in: [browser/device-utils.ts:67](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L67)
 
 #### Parameters
 
@@ -1625,7 +1716,7 @@ Defined in: [browser/device-utils.ts:64](https://github.com/ok-98/only-utils/blo
 
 > **isIPad**(`userAgent?`): `boolean`
 
-Defined in: [browser/device-utils.ts:70](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L70)
+Defined in: [browser/device-utils.ts:73](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L73)
 
 #### Parameters
 
@@ -1643,7 +1734,7 @@ Defined in: [browser/device-utils.ts:70](https://github.com/ok-98/only-utils/blo
 
 > **isIPhone**(`userAgent?`): `boolean`
 
-Defined in: [browser/device-utils.ts:67](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L67)
+Defined in: [browser/device-utils.ts:70](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L70)
 
 #### Parameters
 
@@ -1661,7 +1752,7 @@ Defined in: [browser/device-utils.ts:67](https://github.com/ok-98/only-utils/blo
 
 > **isIPod**(`userAgent?`): `boolean`
 
-Defined in: [browser/device-utils.ts:73](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L73)
+Defined in: [browser/device-utils.ts:76](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L76)
 
 #### Parameters
 
@@ -1679,7 +1770,7 @@ Defined in: [browser/device-utils.ts:73](https://github.com/ok-98/only-utils/blo
 
 > **isMap**\<`T`, `R`\>(`value`): `value is Map<T, R>`
 
-Defined in: [collection-utils/list-utils.ts:49](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L49)
+Defined in: [collection-utils/list-utils.ts:48](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L48)
 
 Checks if the given value is an instance of Map.
 
@@ -1717,7 +1808,7 @@ True if the value is an instance of Map, false otherwise.
 
 > **isMobile**(`userAgent?`): `boolean`
 
-Defined in: [browser/device-utils.ts:56](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L56)
+Defined in: [browser/device-utils.ts:59](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L59)
 
 Checks if the user agent corresponds to a mobile device.
 
@@ -1821,7 +1912,7 @@ The value to check.
 
 Defined in: [number-utils.ts:58](https://github.com/ok-98/only-utils/blob/main/lib/utils/number-utils.ts#L58)
 
-Checks if a number is odd.
+Checks if a number is an odd integer.
 
 #### Parameters
 
@@ -1835,7 +1926,7 @@ The number to check.
 
 `boolean`
 
-`true` if the number is odd, `false` otherwise.
+`true` if the number is an odd integer, `false` otherwise (including fractions, `NaN` and infinities).
 
 ***
 
@@ -1843,7 +1934,7 @@ The number to check.
 
 > **isOperaMini**(`userAgent?`): `boolean`
 
-Defined in: [browser/device-utils.ts:76](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L76)
+Defined in: [browser/device-utils.ts:79](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L79)
 
 #### Parameters
 
@@ -1939,7 +2030,7 @@ The number to check.
 
 > **isPrimitive**(`value`): `value is Primitive`
 
-Defined in: [object-utils.ts:63](https://github.com/ok-98/only-utils/blob/main/lib/utils/object-utils.ts#L63)
+Defined in: [object-utils.ts:62](https://github.com/ok-98/only-utils/blob/main/lib/utils/object-utils.ts#L62)
 
 Checks if a value is a Primitive type.
 
@@ -1963,7 +2054,7 @@ Returns true if the value is a primitive type, false otherwise.
 
 > **isPrimitiveOrNull**(`value`): `value is PrimitiveNullish`
 
-Defined in: [object-utils.ts:80](https://github.com/ok-98/only-utils/blob/main/lib/utils/object-utils.ts#L80)
+Defined in: [object-utils.ts:79](https://github.com/ok-98/only-utils/blob/main/lib/utils/object-utils.ts#L79)
 
 Checks if a value is a Primitive or null.
 
@@ -1989,7 +2080,7 @@ The value to check.
 
 Defined in: [async-utils.ts:8](https://github.com/ok-98/only-utils/blob/main/lib/utils/async-utils.ts#L8)
 
-Checks if a value is a Promise.
+Checks if a value is a Promise or another thenable (an object with a `then` method).
 
 #### Type Parameters
 
@@ -2009,7 +2100,7 @@ The value to check.
 
 `value is Promise<T>`
 
-True if the value is a Promise, false otherwise.
+True if the value is a Promise or thenable, false otherwise.
 
 ***
 
@@ -2017,7 +2108,7 @@ True if the value is a Promise, false otherwise.
 
 > **isSet**\<`T`\>(`value`): `value is Set<T>`
 
-Defined in: [collection-utils/list-utils.ts:38](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L38)
+Defined in: [collection-utils/list-utils.ts:37](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L37)
 
 Checks if the given value is a Set.
 
@@ -2145,7 +2236,7 @@ The value to check.
 
 > **isType**\<`T`\>(`value`, `typeChecker`): `value is T`
 
-Defined in: [object-utils.ts:107](https://github.com/ok-98/only-utils/blob/main/lib/utils/object-utils.ts#L107)
+Defined in: [object-utils.ts:106](https://github.com/ok-98/only-utils/blob/main/lib/utils/object-utils.ts#L106)
 
 Checks if a value matches a specific type.
 
@@ -2207,7 +2298,7 @@ A boolean indicating whether the URL is valid or not.
 
 > **isWPDesktop**(`userAgent?`): `boolean`
 
-Defined in: [browser/device-utils.ts:82](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L82)
+Defined in: [browser/device-utils.ts:85](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L85)
 
 #### Parameters
 
@@ -2249,7 +2340,7 @@ The number to check.
 
 > **mapAsync**\<`T`, `R`\>(`array`, `fn`): `Promise`\<`R`[]\>
 
-Defined in: [async-utils.ts:84](https://github.com/ok-98/only-utils/blob/main/lib/utils/async-utils.ts#L84)
+Defined in: [async-utils.ts:87](https://github.com/ok-98/only-utils/blob/main/lib/utils/async-utils.ts#L87)
 
 Asynchronously applies a function to each element in an array and returns an array of the results.
 
@@ -2293,7 +2384,7 @@ A promise that resolves to an array of the results.
 
 > **mapRecursiveArray**\<`T`, `R`\>(`value`, `mapper`): `RecursiveArray`\<`R`\>
 
-Defined in: [collection-utils/list-utils.ts:201](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L201)
+Defined in: [collection-utils/list-utils.ts:200](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L200)
 
 Recursively maps the elements of an array or a nested array using a mapper function.
 
@@ -2361,7 +2452,7 @@ The negated boolean value.
 
 > **nonEmpty**\<`Value`, `Key`\>(`value`): `boolean`
 
-Defined in: [collection-utils/list-utils.ts:178](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L178)
+Defined in: [collection-utils/list-utils.ts:177](https://github.com/ok-98/only-utils/blob/main/lib/utils/collection-utils/list-utils.ts#L177)
 
 Checks if a collection is non-empty.
 
@@ -2395,7 +2486,7 @@ The collection to check.
 
 > **parallel**\<`T`\>(...`fns`): `Promise`\<`T`[]\>
 
-Defined in: [async-utils.ts:122](https://github.com/ok-98/only-utils/blob/main/lib/utils/async-utils.ts#L122)
+Defined in: [async-utils.ts:125](https://github.com/ok-98/only-utils/blob/main/lib/utils/async-utils.ts#L125)
 
 Executes multiple asynchronous functions in parallel and returns an array of their results.
 
@@ -2483,11 +2574,11 @@ The modified string with tabs replaced by spaces.
 
 ### retry()
 
-> **retry**\<`R`\>(`maxRetries`, `fn`, ...`funcProps`): `Promise`\<`R`\>
+> **retry**\<`R`\>(`maxAttempts`, `fn`, ...`funcProps`): `Promise`\<`R`\>
 
 Defined in: [async-utils.ts:59](https://github.com/ok-98/only-utils/blob/main/lib/utils/async-utils.ts#L59)
 
-Retries the provided function a maximum number of times until it succeeds or the maximum number of retries is reached.
+Calls the provided function until it succeeds, making at most `maxAttempts` attempts (always at least one).
 
 #### Type Parameters
 
@@ -2499,11 +2590,11 @@ The return type of the function being retried.
 
 #### Parameters
 
-##### maxRetries
+##### maxAttempts
 
 `number`
 
-The maximum number of retries.
+The maximum number of attempts.
 
 ##### fn
 
@@ -2525,7 +2616,7 @@ The parameters to be passed to the function.
 
 #### Throws
 
-- If the maximum number of retries is reached without the function succeeding.
+- "Maximum number of retries reached", with the last error as its `cause`.
 
 ***
 
@@ -2581,7 +2672,9 @@ The CSS variable.
 
 > **toDate**(`input`): `Date` \| `undefined`
 
-Defined in: [date-utils.ts:1](https://github.com/ok-98/only-utils/blob/main/lib/utils/date-utils.ts#L1)
+Defined in: [date-utils.ts:7](https://github.com/ok-98/only-utils/blob/main/lib/utils/date-utils.ts#L7)
+
+Converts a value to a Date.
 
 #### Parameters
 
@@ -2589,9 +2682,13 @@ Defined in: [date-utils.ts:1](https://github.com/ok-98/only-utils/blob/main/lib/
 
 `string` \| `number` \| `Date`
 
+A date string, a timestamp in milliseconds, or a `Date`.
+
 #### Returns
 
 `Date` \| `undefined`
+
+A new `Date`, or `undefined` if the input is not a valid date.
 
 ***
 
@@ -2670,7 +2767,9 @@ The transformed value if the original value is defined, otherwise undefined.
 
 > **tryCatchOrUndefined**\<`Func`\>(`fn`, `catchFn?`): (...`params`) => `ReturnType`\<`Func`\> \| `undefined`
 
-Defined in: [error.ts:4](https://github.com/ok-98/only-utils/blob/main/lib/utils/error.ts#L4)
+Defined in: [error.ts:9](https://github.com/ok-98/only-utils/blob/main/lib/utils/error.ts#L9)
+
+Wraps a function so that it returns `undefined` instead of throwing.
 
 #### Type Parameters
 
@@ -2684,11 +2783,17 @@ Defined in: [error.ts:4](https://github.com/ok-98/only-utils/blob/main/lib/utils
 
 `Func`
 
+The function to wrap.
+
 ##### catchFn?
 
 (`e`) => `void`
 
+Optional. Called with the thrown error.
+
 #### Returns
+
+A function with the same parameters that returns the result of `fn`, or `undefined` if it threw.
 
 (...`params`) => `ReturnType`\<`Func`\> \| `undefined`
 
@@ -2696,15 +2801,17 @@ Defined in: [error.ts:4](https://github.com/ok-98/only-utils/blob/main/lib/utils
 
 ### tryCatchOrUndefinedAsync()
 
-> **tryCatchOrUndefinedAsync**\<`Func`\>(`fn`, `catchFn?`): `Promise`\<(...`params`) => `Promise`\<`ReturnType`\<`Func`\> \| `undefined`\>\>
+> **tryCatchOrUndefinedAsync**\<`Func`\>(`fn`, `catchFn?`): (...`params`) => `Promise`\<`Awaited`\<`ReturnType`\<`Func`\>\> \| `undefined`\>
 
-Defined in: [error.ts:19](https://github.com/ok-98/only-utils/blob/main/lib/utils/error.ts#L19)
+Defined in: [error.ts:31](https://github.com/ok-98/only-utils/blob/main/lib/utils/error.ts#L31)
+
+Wraps an async function so that it resolves to `undefined` instead of rejecting.
 
 #### Type Parameters
 
 ##### Func
 
-`Func` *extends* `Promisify`\<(...`args`) => `any`\>
+`Func` *extends* (...`args`) => `any`
 
 #### Parameters
 
@@ -2712,13 +2819,19 @@ Defined in: [error.ts:19](https://github.com/ok-98/only-utils/blob/main/lib/util
 
 `Func`
 
+The async function to wrap.
+
 ##### catchFn?
 
 (`e`) => `void`
 
+Optional. Called with the thrown error.
+
 #### Returns
 
-`Promise`\<(...`params`) => `Promise`\<`ReturnType`\<`Func`\> \| `undefined`\>\>
+A function with the same parameters that resolves to the result of `fn`, or `undefined` if it threw or rejected.
+
+(...`params`) => `Promise`\<`Awaited`\<`ReturnType`\<`Func`\>\> \| `undefined`\>
 
 ***
 
@@ -2745,6 +2858,12 @@ The optional string value to convert.
 The converted string value, or an empty string if the value is undefined.
 
 ## References
+
+### hasApproximatly
+
+Renames and re-exports [hasApproximately](#hasapproximately)
+
+***
 
 ### wait
 

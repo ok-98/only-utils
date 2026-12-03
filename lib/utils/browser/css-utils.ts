@@ -1,5 +1,5 @@
 import { CssVar, CssVarName, TOrUndefined } from 'only-types';
-import { areNotDefined, isNotDefined } from '../nullish-utils.js';
+import { isDefined, isNotDefined } from '../nullish-utils.js';
 
 const isCssVarName = (value: string): value is CssVarName =>
   value.startsWith('--');
@@ -49,7 +49,7 @@ export const getCssVarValue = (
     return undefined;
   }
 
-  if (areNotDefined([document, element])) {
+  if (!isDefined(element) && typeof document === 'undefined') {
     throw new Error('This function can be only executed in browser context');
   }
 
@@ -71,7 +71,7 @@ export const getComputedValue = (
   element: Element,
   pseudoElt?: string,
 ): string => {
-  if (isNotDefined(window)) {
+  if (typeof window === 'undefined') {
     throw new Error('This function can be only executed in browser context');
   }
 
