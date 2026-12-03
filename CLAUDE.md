@@ -30,7 +30,7 @@ Public API surface:
 
 - `lib/only-utils.ts` re-exports `lib/utils/index.ts` (named exports + a default namespace object).
 - `lib/utils/index.ts` uses **explicit named re-exports** per module — a new function is not public until added there (or to the sub-barrel, e.g. `collection-utils/index.ts`, `browser/index.ts`).
-- It also re-exports sibling packages by the same author: `Optional` from `better-optional`, logic combinators (`and`, `or`, `not`, `chain`, …) from `boolchain`. Types come from `only-types` (dev/peer dep). Prefer these over reimplementing.
+- It also re-exports sibling packages by the same author: `Optional` from `better-optional`, logic combinators (`and`, `or`, `not`, `chain`, …) from `boolchain`. Types come from `only-types`. Prefer these over reimplementing. None is a `dependency`: the build bundles their runtime code, so they are devDependencies + peers (the emitted `.d.ts` files import their types). `boolchain` itself depends on `only-utils`, so a regular dependency would make a cycle.
 - `lib/generic-utils/` is **not** part of the public entry and is excluded from dts generation.
 
 Conventions:

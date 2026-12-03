@@ -9,16 +9,6 @@ pnpmfileChecksum: sha256-w/h9PtoiwvWd4a/dWw8+FvQO86YbzOReJ1sh7jgBRxk=
 importers:
 
   .:
-    dependencies:
-      better-optional:
-        specifier: ^1.2.1
-        version: 1.2.1(only-types@2.0.0(http-code-util@0.2.3))
-      boolchain:
-        specifier: ^0.5.1
-        version: 0.5.1(better-optional@1.2.1(only-types@2.0.0(http-code-util@0.2.3)))(only-types@2.0.0(http-code-util@0.2.3))(only-utils@0.6.1(only-types@2.0.0(http-code-util@0.2.3)))
-      only-sort:
-        specifier: ^1.0.0
-        version: 1.0.0(only-types@2.0.0(http-code-util@0.2.3))
     devDependencies:
       '@changesets/cli':
         specifier: ^3.1.0
@@ -35,6 +25,12 @@ importers:
       agadoo:
         specifier: ^3.0.0
         version: 3.0.0
+      better-optional:
+        specifier: ^1.2.1
+        version: 1.2.1(only-types@2.0.0(http-code-util@0.2.3))
+      boolchain:
+        specifier: ^0.5.1
+        version: 0.5.1(better-optional@1.2.1(only-types@2.0.0(http-code-util@0.2.3)))(only-types@2.0.0(http-code-util@0.2.3))(only-utils@0.6.1(only-types@2.0.0(http-code-util@0.2.3)))
       husky:
         specifier: ^9.1.5
         version: 9.1.7
@@ -1077,12 +1073,6 @@ packages:
   obug@3.0.0:
     resolution: {integrity: sha512-5vvB5+W7ePv+p3uqxi+RcW1XAzLW0/hxt3/4X4Lc4qHudzOhmBiBwOY6DRob4WnanAEGvNcLjF+KNOufrUoEQw==}
     engines: {node: '>=12.20.0'}
-
-  only-sort@1.0.0:
-    resolution: {integrity: sha512-Fr18B5RAJjHNbdHxtzAi5C7Nt3zEgx377KfxAp3PEhxM5QMkhxkDzO7g5qb3VG7ZfVh6p0/r+WuW5YMexQP8ow==}
-    engines: {node: '>=20'}
-    peerDependencies:
-      only-types: '>=1.0.1'
 
   only-types@2.0.0:
     resolution: {integrity: sha512-5Ep3ZsUOhdso/C/3FdlXqe7DtC0fPEy9ikYCx/hY6QBG9DSNQeaIMCHzPXfQuv61RiMVDyartioDt2Cwp2AtIw==}
@@ -2329,10 +2319,6 @@ snapshots:
     optional: true
 
   obug@3.0.0: {}
-
-  only-sort@1.0.0(only-types@2.0.0(http-code-util@0.2.3)):
-    dependencies:
-      only-types: 2.0.0(http-code-util@0.2.3)
 
   only-types@2.0.0(http-code-util@0.2.3):
     dependencies:
