@@ -5,8 +5,7 @@ import { isDefined } from './nullish-utils.js';
  * Wraps the given value with braces.
  *
  * @param value - The value to be wrapped.
- * @param start - The starting brace character. Default is '{'.
- * @param end - The ending brace character. Default is '}'.
+ * @param braces - The `[start, end]` brace characters. Default is `['{', '}']`.
  * @returns The wrapped value.
  */
 export const braceYourself = (

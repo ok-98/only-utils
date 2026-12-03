@@ -32,8 +32,8 @@ bun add only-utils
 
 <!-- DOCS -->
 
-## [Types](modules.md#type-aliases)
+## [Types](https://github.com/ok-98/only-utils/blob/main/modules.md#type-aliases)
 
-## [Utils](modules.md#functions)
+## [Utils](https://github.com/ok-98/only-utils/blob/main/modules.md#functions)
 
-## [Constants](modules.md#variables)
+## [Constants](https://github.com/ok-98/only-utils/blob/main/modules.md#variables)

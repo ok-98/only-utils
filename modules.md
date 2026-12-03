@@ -436,9 +436,9 @@ A promise that resolves to the callbacks' results (`void[]`), or to `PromiseSett
 
 ### braceYourself()
 
-> **braceYourself**(`value`, `start?`): `string`
+> **braceYourself**(`value`, `braces?`): `string`
 
-Defined in: [string-utils.ts:12](https://github.com/ok-98/only-utils/blob/main/lib/utils/string-utils.ts#L12)
+Defined in: [string-utils.ts:11](https://github.com/ok-98/only-utils/blob/main/lib/utils/string-utils.ts#L11)
 
 Wraps the given value with braces.
 
@@ -450,11 +450,11 @@ Wraps the given value with braces.
 
 The value to be wrapped.
 
-##### start?
+##### braces?
 
 `Braces` = `...`
 
-The starting brace character. Default is '{'.
+The `[start, end]` brace characters. Default is `['{', '}']`.
 
 #### Returns
 
@@ -530,9 +530,9 @@ An empty arrow function that takes any number of arguments and returns void.
 
 > **EMPTY\_ASYNC\_ARROW\_FUNCTION**(...`_`): `Promise`\<`void`\>
 
-Defined in: [function-utils.ts:14](https://github.com/ok-98/only-utils/blob/main/lib/utils/function-utils.ts#L14)
+Defined in: [function-utils.ts:13](https://github.com/ok-98/only-utils/blob/main/lib/utils/function-utils.ts#L13)
 
-An empty async arrow function.
+An empty async arrow function that takes any number of arguments.
 
 #### Parameters
 
@@ -582,7 +582,7 @@ The converted list, or undefined if the list is empty.
 
 > **emptyStringToUndefined**(`value`): `TOrUndefined`\<`string`\>
 
-Defined in: [string-utils.ts:32](https://github.com/ok-98/only-utils/blob/main/lib/utils/string-utils.ts#L32)
+Defined in: [string-utils.ts:31](https://github.com/ok-98/only-utils/blob/main/lib/utils/string-utils.ts#L31)
 
 Converts an empty string to undefined.
 
@@ -1177,7 +1177,7 @@ True if the collection has more than x elements (or exactly x elements if equals
 
 > **identity**\<`T`\>(`value`): `T`
 
-Defined in: [function-utils.ts:24](https://github.com/ok-98/only-utils/blob/main/lib/utils/function-utils.ts#L24)
+Defined in: [function-utils.ts:23](https://github.com/ok-98/only-utils/blob/main/lib/utils/function-utils.ts#L23)
 
 Returns the input value as is.
 
@@ -1207,7 +1207,7 @@ The input value.
 
 > **identityFunc**\<`T`, `R`\>(`func`): `T`
 
-Defined in: [function-utils.ts:34](https://github.com/ok-98/only-utils/blob/main/lib/utils/function-utils.ts#L34)
+Defined in: [function-utils.ts:33](https://github.com/ok-98/only-utils/blob/main/lib/utils/function-utils.ts#L33)
 
 A utility function that returns the input function itself.
 
@@ -1656,7 +1656,7 @@ The value to check.
 
 > **isFunction**(`value`): `value is Function`
 
-Defined in: [function-utils.ts:44](https://github.com/ok-98/only-utils/blob/main/lib/utils/function-utils.ts#L44)
+Defined in: [function-utils.ts:43](https://github.com/ok-98/only-utils/blob/main/lib/utils/function-utils.ts#L43)
 
 Checks if the given value is a function.
 
@@ -2516,7 +2516,7 @@ A promise that resolves to an array of the results of the executed functions.
 
 > **quote**(`value`, `quotation?`): `string`
 
-Defined in: [string-utils.ts:24](https://github.com/ok-98/only-utils/blob/main/lib/utils/string-utils.ts#L24)
+Defined in: [string-utils.ts:23](https://github.com/ok-98/only-utils/blob/main/lib/utils/string-utils.ts#L23)
 
 Adds quotation marks around a string value.
 
@@ -2546,7 +2546,7 @@ The quoted string.
 
 > **replaceTabs**(`value`, `numberOfSpaces?`): `string`
 
-Defined in: [string-utils.ts:56](https://github.com/ok-98/only-utils/blob/main/lib/utils/string-utils.ts#L56)
+Defined in: [string-utils.ts:55](https://github.com/ok-98/only-utils/blob/main/lib/utils/string-utils.ts#L55)
 
 Replaces all occurrences of tabs in a string with a specified number of spaces.
 
@@ -2839,7 +2839,7 @@ A function with the same parameters that resolves to the result of `fn`, or `und
 
 > **undefinedToEmptyString**(`value`): `string`
 
-Defined in: [string-utils.ts:47](https://github.com/ok-98/only-utils/blob/main/lib/utils/string-utils.ts#L47)
+Defined in: [string-utils.ts:46](https://github.com/ok-98/only-utils/blob/main/lib/utils/string-utils.ts#L46)
 
 Converts an optional string value to an empty string if it is undefined.
 
