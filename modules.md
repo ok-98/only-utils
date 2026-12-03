@@ -10,6 +10,38 @@
 
 ## Type Aliases
 
+### Entries
+
+> **Entries**\<`T`\> = `{ [K in StringKeys<T>]-?: [K, T[K]] }`\[[`StringKeys`](#stringkeys)\<`T`\>\]
+
+Defined in: [object-utils.ts:131](https://github.com/ok-98/only-utils/blob/main/lib/utils/object-utils.ts#L131)
+
+The `[key, value]` pairs of `T`, as returned by `Object.entries`.
+
+#### Type Parameters
+
+##### T
+
+`T`
+
+***
+
+### FromEntries
+
+> **FromEntries**\<`E`\> = `{ [P in E[number] as P[0]]: P[1] }`
+
+Defined in: [object-utils.ts:138](https://github.com/ok-98/only-utils/blob/main/lib/utils/object-utils.ts#L138)
+
+The object built from `[key, value]` pairs, as returned by `Object.fromEntries`.
+
+#### Type Parameters
+
+##### E
+
+`E` *extends* readonly (readonly \[`PropertyKey`, `unknown`\])[]
+
+***
+
 ### MobileDevice
 
 > **MobileDevice** = `"Android"` \| `"BlackBerry"` \| `"iPhone"` \| `"iPad"` \| `"iPod"` \| `"Opera Mini"` \| `"IEMobile"` \| `"WPDesktop"`
@@ -17,6 +49,75 @@
 Defined in: [browser/device-utils.ts:7](https://github.com/ok-98/only-utils/blob/main/lib/utils/browser/device-utils.ts#L7)
 
 Represents a mobile device.
+
+***
+
+### RetryOptions
+
+> **RetryOptions** = `object`
+
+Defined in: [async-utils.ts:52](https://github.com/ok-98/only-utils/blob/main/lib/utils/async-utils.ts#L52)
+
+Options for [retry](#retry).
+
+#### Properties
+
+##### attempts
+
+> **attempts**: `number`
+
+Defined in: [async-utils.ts:54](https://github.com/ok-98/only-utils/blob/main/lib/utils/async-utils.ts#L54)
+
+The maximum number of attempts (always at least one).
+
+##### delay?
+
+> `optional` **delay?**: `number` \| ((`attempt`, `error`) => `number`)
+
+Defined in: [async-utils.ts:60](https://github.com/ok-98/only-utils/blob/main/lib/utils/async-utils.ts#L60)
+
+Milliseconds to wait before the next attempt: a fixed number, or a function of
+the attempt that just failed (1-based) and its error, e.g. `(n) => 100 * 2 ** n` for exponential backoff.
+Defaults to no delay.
+
+##### shouldRetry?
+
+> `optional` **shouldRetry?**: (`error`, `attempt`) => `boolean`
+
+Defined in: [async-utils.ts:65](https://github.com/ok-98/only-utils/blob/main/lib/utils/async-utils.ts#L65)
+
+Decides whether an error is worth retrying. When it returns `false`, `retry`
+rejects with that error as is. Defaults to retrying every error.
+
+###### Parameters
+
+###### error
+
+`unknown`
+
+###### attempt
+
+`number`
+
+###### Returns
+
+`boolean`
+
+***
+
+### StringKeys
+
+> **StringKeys**\<`T`\> = `Extract`\<keyof `T`, `string`\>
+
+Defined in: [object-utils.ts:126](https://github.com/ok-98/only-utils/blob/main/lib/utils/object-utils.ts#L126)
+
+The string keys of `T`, as returned by `Object.keys`.
+
+#### Type Parameters
+
+##### T
+
+`T`
 
 ## Variables
 
@@ -642,7 +743,7 @@ The callback function to execute if the value is defined.
 
 > **filterAsync**\<`T`\>(`array`, `predicate`): `Promise`\<`T`[]\>
 
-Defined in: [async-utils.ts:105](https://github.com/ok-98/only-utils/blob/main/lib/utils/async-utils.ts#L105)
+Defined in: [async-utils.ts:134](https://github.com/ok-98/only-utils/blob/main/lib/utils/async-utils.ts#L134)
 
 Filters an array asynchronously based on a predicate function.
 
@@ -2340,7 +2441,7 @@ The number to check.
 
 > **mapAsync**\<`T`, `R`\>(`array`, `fn`): `Promise`\<`R`[]\>
 
-Defined in: [async-utils.ts:87](https://github.com/ok-98/only-utils/blob/main/lib/utils/async-utils.ts#L87)
+Defined in: [async-utils.ts:116](https://github.com/ok-98/only-utils/blob/main/lib/utils/async-utils.ts#L116)
 
 Asynchronously applies a function to each element in an array and returns an array of the results.
 
@@ -2377,6 +2478,62 @@ The function to apply to each element in the array.
 `Promise`\<`R`[]\>
 
 A promise that resolves to an array of the results.
+
+***
+
+### mapLimit()
+
+> **mapLimit**\<`T`, `R`\>(`array`, `limit`, `fn`): `Promise`\<`R`[]\>
+
+Defined in: [async-utils.ts:173](https://github.com/ok-98/only-utils/blob/main/lib/utils/async-utils.ts#L173)
+
+Maps an array with an async function, running at most `limit` calls at a time.
+Results keep the input order. On the first rejection it rejects with that error
+and starts no further calls (calls already running are not cancelled).
+
+#### Type Parameters
+
+##### T
+
+`T`
+
+The type of the elements in the input array.
+
+##### R
+
+`R`
+
+The type of the elements in the resulting array.
+
+#### Parameters
+
+##### array
+
+readonly `T`[]
+
+The input array.
+
+##### limit
+
+`number`
+
+The maximum number of concurrent calls (a positive number; `Infinity` runs all at once).
+
+##### fn
+
+(`value`, `index`) => `PromiseOrAwaited`\<`R`\>
+
+The function to apply to each element, with its index.
+
+#### Returns
+
+`Promise`\<`R`[]\>
+
+A promise that resolves to an array of the results.
+
+#### Throws
+
+If `limit` is not at least 1.
 
 ***
 
@@ -2486,7 +2643,7 @@ The collection to check.
 
 > **parallel**\<`T`\>(...`fns`): `Promise`\<`T`[]\>
 
-Defined in: [async-utils.ts:125](https://github.com/ok-98/only-utils/blob/main/lib/utils/async-utils.ts#L125)
+Defined in: [async-utils.ts:154](https://github.com/ok-98/only-utils/blob/main/lib/utils/async-utils.ts#L154)
 
 Executes multiple asynchronous functions in parallel and returns an array of their results.
 
@@ -2574,11 +2731,11 @@ The modified string with tabs replaced by spaces.
 
 ### retry()
 
-> **retry**\<`R`\>(`maxAttempts`, `fn`, ...`funcProps`): `Promise`\<`R`\>
+> **retry**\<`R`\>(`options`, `fn`, ...`funcProps`): `Promise`\<`R`\>
 
-Defined in: [async-utils.ts:59](https://github.com/ok-98/only-utils/blob/main/lib/utils/async-utils.ts#L59)
+Defined in: [async-utils.ts:78](https://github.com/ok-98/only-utils/blob/main/lib/utils/async-utils.ts#L78)
 
-Calls the provided function until it succeeds, making at most `maxAttempts` attempts (always at least one).
+Calls the provided function until it succeeds, making at most `attempts` attempts (always at least one).
 
 #### Type Parameters
 
@@ -2590,11 +2747,11 @@ The return type of the function being retried.
 
 #### Parameters
 
-##### maxAttempts
+##### options
 
-`number`
+`number` \| [`RetryOptions`](#retryoptions)
 
-The maximum number of attempts.
+The maximum number of attempts, or [RetryOptions](#retryoptions) with a delay between attempts and a retry predicate.
 
 ##### fn
 
@@ -2612,11 +2769,11 @@ The parameters to be passed to the function.
 
 `Promise`\<`R`\>
 
-- A promise that resolves with the result of the function.
+A promise that resolves with the result of the function.
 
 #### Throws
 
-- "Maximum number of retries reached", with the last error as its `cause`.
+"Maximum number of retries reached", with the last error as its `cause`; or the error itself when `shouldRetry` returns `false`.
 
 ***
 
@@ -2835,6 +2992,100 @@ A function with the same parameters that resolves to the result of `fn`, or `und
 
 ***
 
+### typedEntries()
+
+> **typedEntries**\<`T`\>(`obj`): [`Entries`](#entries)\<`T`\>[]
+
+Defined in: [object-utils.ts:163](https://github.com/ok-98/only-utils/blob/main/lib/utils/object-utils.ts#L163)
+
+`Object.entries` typed with the object's keys and value types.
+
+Types are structural, so an object may have more keys at runtime than its type lists.
+
+#### Type Parameters
+
+##### T
+
+`T` *extends* `object`
+
+#### Parameters
+
+##### obj
+
+`T`
+
+The object to read the entries of.
+
+#### Returns
+
+[`Entries`](#entries)\<`T`\>[]
+
+The object's own enumerable string-keyed `[key, value]` pairs.
+
+***
+
+### typedFromEntries()
+
+> **typedFromEntries**\<`E`\>(`entries`): [`FromEntries`](#fromentries)\<`E`\>
+
+Defined in: [object-utils.ts:172](https://github.com/ok-98/only-utils/blob/main/lib/utils/object-utils.ts#L172)
+
+`Object.fromEntries` that keeps the keys and value types of the pairs.
+
+#### Type Parameters
+
+##### E
+
+`E` *extends* readonly (readonly \[`PropertyKey`, `unknown`\])[]
+
+#### Parameters
+
+##### entries
+
+`E`
+
+The `[key, value]` pairs.
+
+#### Returns
+
+[`FromEntries`](#fromentries)\<`E`\>
+
+An object with a property for each pair.
+
+***
+
+### typedKeys()
+
+> **typedKeys**\<`T`\>(`obj`): `Extract`\<keyof `T`, `string`\>[]
+
+Defined in: [object-utils.ts:152](https://github.com/ok-98/only-utils/blob/main/lib/utils/object-utils.ts#L152)
+
+`Object.keys` typed with the object's keys instead of `string`.
+
+Types are structural, so an object may have more keys at runtime than its type lists.
+
+#### Type Parameters
+
+##### T
+
+`T` *extends* `object`
+
+#### Parameters
+
+##### obj
+
+`T`
+
+The object to read the keys of.
+
+#### Returns
+
+`Extract`\<keyof `T`, `string`\>[]
+
+The object's own enumerable string keys.
+
+***
+
 ### undefinedToEmptyString()
 
 > **undefinedToEmptyString**(`value`): `string`
@@ -2856,6 +3107,49 @@ The optional string value to convert.
 `string`
 
 The converted string value, or an empty string if the value is undefined.
+
+***
+
+### withTimeout()
+
+> **withTimeout**\<`T`\>(`promise`, `ms`, `message?`): `Promise`\<`T`\>
+
+Defined in: [async-utils.ts:209](https://github.com/ok-98/only-utils/blob/main/lib/utils/async-utils.ts#L209)
+
+Rejects if a promise does not settle within `ms` milliseconds.
+The original promise keeps running; only the wait is cut short.
+
+#### Type Parameters
+
+##### T
+
+`T`
+
+#### Parameters
+
+##### promise
+
+`PromiseLike`\<`T`\>
+
+The promise (or thenable) to wait for.
+
+##### ms
+
+`number`
+
+The timeout in milliseconds.
+
+##### message?
+
+`string` = `...`
+
+Optional. The message of the timeout error.
+
+#### Returns
+
+`Promise`\<`T`\>
+
+A promise that settles like `promise`, or rejects with an `Error` named `'TimeoutError'` after `ms`.
 
 ## References
 

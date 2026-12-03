@@ -119,3 +119,58 @@ export const removeFunctions = <T>(obj: T): RemoveFunctions<T> => {
   }
   return result as unknown as RemoveFunctions<T>;
 };
+
+/**
+ * The string keys of `T`, as returned by `Object.keys`.
+ */
+export type StringKeys<T> = Extract<keyof T, string>;
+
+/**
+ * The `[key, value]` pairs of `T`, as returned by `Object.entries`.
+ */
+export type Entries<T> = {
+  [K in StringKeys<T>]-?: [K, T[K]];
+}[StringKeys<T>];
+
+/**
+ * The object built from `[key, value]` pairs, as returned by `Object.fromEntries`.
+ */
+export type FromEntries<
+  E extends readonly (readonly [PropertyKey, unknown])[],
+> = {
+  [P in E[number] as P[0]]: P[1];
+};
+
+/**
+ * `Object.keys` typed with the object's keys instead of `string`.
+ *
+ * Types are structural, so an object may have more keys at runtime than its type lists.
+ *
+ * @param obj - The object to read the keys of.
+ * @returns The object's own enumerable string keys.
+ */
+export const typedKeys = <T extends object>(obj: T): StringKeys<T>[] =>
+  Object.keys(obj) as StringKeys<T>[];
+
+/**
+ * `Object.entries` typed with the object's keys and value types.
+ *
+ * Types are structural, so an object may have more keys at runtime than its type lists.
+ *
+ * @param obj - The object to read the entries of.
+ * @returns The object's own enumerable string-keyed `[key, value]` pairs.
+ */
+export const typedEntries = <T extends object>(obj: T): Entries<T>[] =>
+  Object.entries(obj) as Entries<T>[];
+
+/**
+ * `Object.fromEntries` that keeps the keys and value types of the pairs.
+ *
+ * @param entries - The `[key, value]` pairs.
+ * @returns An object with a property for each pair.
+ */
+export const typedFromEntries = <
+  const E extends readonly (readonly [PropertyKey, unknown])[],
+>(
+  entries: E,
+): FromEntries<E> => Object.fromEntries(entries) as FromEntries<E>;

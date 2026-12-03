@@ -47,26 +47,55 @@ export const delayedFunction = async <R = void>(
 };
 
 /**
- * Calls the provided function until it succeeds, making at most `maxAttempts` attempts (always at least one).
+ * Options for {@link retry}.
+ */
+export type RetryOptions = {
+  /** The maximum number of attempts (always at least one). */
+  attempts: number;
+  /**
+   * Milliseconds to wait before the next attempt: a fixed number, or a function of
+   * the attempt that just failed (1-based) and its error, e.g. `(n) => 100 * 2 ** n` for exponential backoff.
+   * Defaults to no delay.
+   */
+  delay?: number | ((attempt: number, error: unknown) => number);
+  /**
+   * Decides whether an error is worth retrying. When it returns `false`, `retry`
+   * rejects with that error as is. Defaults to retrying every error.
+   */
+  shouldRetry?: (error: unknown, attempt: number) => boolean;
+};
+
+/**
+ * Calls the provided function until it succeeds, making at most `attempts` attempts (always at least one).
  *
  * @template R - The return type of the function being retried.
- * @param {number} maxAttempts - The maximum number of attempts.
- * @param {AsyncFunctionOrNot<AnyFunction<R>>} fn - The function to be retried.
- * @param {...Parameters<AnyFunction<R>>} funcProps - The parameters to be passed to the function.
- * @returns {Promise<R>} - A promise that resolves with the result of the function.
- * @throws {Error} - "Maximum number of retries reached", with the last error as its `cause`.
+ * @param options - The maximum number of attempts, or {@link RetryOptions} with a delay between attempts and a retry predicate.
+ * @param fn - The function to be retried.
+ * @param funcProps - The parameters to be passed to the function.
+ * @returns A promise that resolves with the result of the function.
+ * @throws "Maximum number of retries reached", with the last error as its `cause`; or the error itself when `shouldRetry` returns `false`.
  */
 export const retry = async <R = void>(
-  maxAttempts: number,
+  options: number | RetryOptions,
   fn: AsyncFunctionOrNot<AnyFunction<R>>,
   ...funcProps: Parameters<AnyFunction<R>>
 ): Promise<R> => {
+  const { attempts, delay, shouldRetry } =
+    typeof options === 'number' ? { attempts: options } : options;
+  const maxAttempts = Math.max(1, attempts);
   let lastError: unknown;
-  for (let attempt = 0; attempt < Math.max(1, maxAttempts); attempt++) {
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       return await fn(...funcProps);
     } catch (error) {
       lastError = error;
+      if (shouldRetry && !shouldRetry(error, attempt)) {
+        throw error;
+      }
+      const wait = typeof delay === 'function' ? delay(attempt, error) : delay;
+      if (attempt < maxAttempts && wait && wait > 0) {
+        await sleep(wait);
+      }
     }
   }
   // Object.assign: the `cause` constructor option needs lib ES2022.
@@ -127,3 +156,74 @@ export const parallel = async <T>(
 ): Promise<T[]> => {
   return Promise.all(fns.map((fn) => fn()));
 };
+
+/**
+ * Maps an array with an async function, running at most `limit` calls at a time.
+ * Results keep the input order. On the first rejection it rejects with that error
+ * and starts no further calls (calls already running are not cancelled).
+ *
+ * @template T The type of the elements in the input array.
+ * @template R The type of the elements in the resulting array.
+ * @param array The input array.
+ * @param limit The maximum number of concurrent calls (a positive number; `Infinity` runs all at once).
+ * @param fn The function to apply to each element, with its index.
+ * @returns A promise that resolves to an array of the results.
+ * @throws {RangeError} If `limit` is not at least 1.
+ */
+export const mapLimit = async <T, R>(
+  array: readonly T[],
+  limit: number,
+  fn: (value: T, index: number) => PromiseOrAwaited<R>,
+): Promise<R[]> => {
+  if (!(limit >= 1)) {
+    throw new RangeError(`mapLimit: limit must be at least 1, got ${limit}`);
+  }
+  const results: R[] = [];
+  let next = 0;
+  let failed = false;
+  const worker = async () => {
+    while (!failed && next < array.length) {
+      const index = next++;
+      try {
+        results[index] = await fn(array[index], index);
+      } catch (error) {
+        failed = true;
+        throw error;
+      }
+    }
+  };
+  const workers = Math.min(array.length, Math.floor(limit));
+  await Promise.all(Array.from({ length: workers }, worker));
+  return results;
+};
+
+/**
+ * Rejects if a promise does not settle within `ms` milliseconds.
+ * The original promise keeps running; only the wait is cut short.
+ *
+ * @param promise The promise (or thenable) to wait for.
+ * @param ms The timeout in milliseconds.
+ * @param message Optional. The message of the timeout error.
+ * @returns A promise that settles like `promise`, or rejects with an `Error` named `'TimeoutError'` after `ms`.
+ */
+export const withTimeout = <T>(
+  promise: PromiseLike<T>,
+  ms: number,
+  message: string = `Timed out after ${ms} ms`,
+): Promise<T> =>
+  new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(
+      () => reject(Object.assign(new Error(message), { name: 'TimeoutError' })),
+      ms,
+    );
+    Promise.resolve(promise).then(
+      (value) => {
+        clearTimeout(timer);
+        resolve(value);
+      },
+      (error: unknown) => {
+        clearTimeout(timer);
+        reject(error);
+      },
+    );
+  });

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, expectTypeOf, it } from 'vitest';
 import { EMPTY_OBJECT } from './const-utils.ts';
 import {
   areEqual,
@@ -6,6 +6,9 @@ import {
   hasKey,
   isEmptyObject,
   isType,
+  typedEntries,
+  typedFromEntries,
+  typedKeys,
 } from './object-utils.ts';
 
 describe('hasKey', () => {
@@ -133,5 +136,31 @@ describe('isType', () => {
     const typeChecker = (val: unknown): val is number =>
       typeof val === 'number';
     expect(isType<number>(value, typeChecker)).toBe(false);
+  });
+});
+
+describe('typedKeys / typedEntries / typedFromEntries', () => {
+  it('return the same values as Object.* with precise types', () => {
+    const obj = { a: 1, b: 'x' } as { a: number; b: string; c?: boolean };
+
+    const keys = typedKeys(obj);
+    expect(keys).toEqual(['a', 'b']);
+    expectTypeOf(keys).toEqualTypeOf<('a' | 'b' | 'c')[]>();
+
+    const entries = typedEntries(obj);
+    expect(entries).toEqual([
+      ['a', 1],
+      ['b', 'x'],
+    ]);
+    expectTypeOf(entries).toEqualTypeOf<
+      (['a', number] | ['b', string] | ['c', boolean | undefined])[]
+    >();
+
+    const built = typedFromEntries([
+      ['x', 1],
+      ['y', 'two'],
+    ]);
+    expect(built).toEqual({ x: 1, y: 'two' });
+    expectTypeOf(built).toEqualTypeOf<{ x: 1; y: 'two' }>();
   });
 });
