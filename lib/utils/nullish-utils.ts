@@ -14,7 +14,7 @@ import {
  * @returns `true` if the value is defined, `false` otherwise.
  */
 export const isDefined = <T>(value: Optional<T>): value is T =>
-  value !== null && value !== undefined && value !== void 0;
+  value !== null && value !== undefined;
 
 /**
  * Checks if all values in an array are defined.

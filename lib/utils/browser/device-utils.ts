@@ -14,8 +14,11 @@ export type MobileDevice =
   | 'IEMobile'
   | 'WPDesktop';
 
+const browserUserAgent = (): string | undefined =>
+  typeof navigator === 'undefined' ? undefined : navigator.userAgent;
+
 const _isMobile = (userAgentString?: string): MobileDevice | false => {
-  const userAgent = userAgentString || navigator?.userAgent;
+  const userAgent = userAgentString || browserUserAgent();
   if (!userAgent) {
     throw new Error(
       'Either provide the user agent string or run this code in a browser environment. ',
@@ -88,7 +91,7 @@ export const isWPDesktop = (userAgent?: string): boolean =>
  * @returns A boolean value indicating whether the device is a desktop.
  */
 export const isDesktop = (userAgent?: string): boolean => {
-  const ua = userAgent || navigator?.userAgent;
+  const ua = userAgent || browserUserAgent();
   if (!ua) {
     return false;
   }
@@ -108,24 +111,31 @@ export const getMobileDeviceType = (
 };
 
 /**
- * Retrieves device information.
+ * Retrieves device information: `isMobile`, `isDesktop`, `devicePixelRatio`, and the
+ * non-function properties of `location`, `history`, `navigator` and `screen`.
+ * Outside a browser only `isMobile: false` and `isDesktop: false` are returned.
  * @returns An object containing device information.
  */
 export const getDeviceInfo = (): {
   isMobile: boolean;
   isDesktop: boolean;
+  devicePixelRatio?: number;
 } & Partial<RemoveFunctions<typeof navigator>> &
   Partial<RemoveFunctions<typeof screen>> &
   Partial<RemoveFunctions<typeof history>> &
   Partial<RemoveFunctions<typeof location>> => {
-  const userAgent = navigator?.userAgent;
-  return removeFunctions({
+  if (typeof window === 'undefined') {
+    return { isMobile: false, isDesktop: false };
+  }
+  const userAgent = navigator.userAgent;
+  // Spread would copy nothing from navigator/screen/history: their properties are prototype getters.
+  return {
+    ...removeFunctions(location),
+    ...removeFunctions(history),
+    ...removeFunctions(navigator),
+    ...removeFunctions(screen),
     isMobile: isMobile(userAgent),
     isDesktop: isDesktop(userAgent),
-    devicePixelRatio: window?.devicePixelRatio,
-    ...(location ?? {}),
-    ...(history ?? {}),
-    ...(navigator ?? {}),
-    ...(screen ?? {}),
-  });
+    devicePixelRatio: window.devicePixelRatio,
+  };
 };

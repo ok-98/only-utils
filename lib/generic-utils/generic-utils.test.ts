@@ -174,3 +174,25 @@ describe('isEmpty', () => {
     expect(isEmpty(null)).toBe(false);
   });
 });
+
+describe('isEqual for non-plain objects', () => {
+  it('compares Dates, Maps, Sets and arrays by content and type', () => {
+    expect(isEqual(new Date(1), new Date(1))).toBe(true);
+    expect(isEqual(new Date(1), new Date(2))).toBe(false);
+    expect(isEqual(new Map([[1, { a: 1 }]]), new Map([[1, { a: 1 }]]))).toBe(
+      true,
+    );
+    expect(isEqual(new Map([[1, 1]]), new Map([[2, 2]]))).toBe(false);
+    expect(isEqual(new Set([1, 2]), new Set([2, 1]))).toBe(true);
+    expect(isEqual(new Set([1]), new Set([2]))).toBe(false);
+    expect(isEqual([], {})).toBe(false);
+    expect(isEqual({ a: undefined }, { b: undefined })).toBe(false);
+    expect(isEqual(/a/g, /a/g)).toBe(true);
+  });
+});
+
+describe('isString with symbols', () => {
+  it('returns false instead of throwing', () => {
+    expect(isString(Symbol('x'))).toBe(false);
+  });
+});

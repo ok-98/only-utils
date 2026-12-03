@@ -12,7 +12,6 @@ import type {
   Promisify,
   RecursiveArray,
   SetLike,
-  SimpleFunction,
   TOrUndefined,
 } from 'only-types';
 import { EMPTY_OBJECT } from '../const-utils.ts';
@@ -90,7 +89,7 @@ export const asArray = <Value, Key = unknown>(
  */
 export const filterNullishArray = <Value>(
   value: ArrayLike<Optional<Value>>,
-): ArrayLike<Optional<Value>> => _asArray(value, true).filter(isDefined);
+): Value[] => _asArray(value, true).filter(isDefined);
 
 /**
  * Filters out nullish values from a Set-like collection.
@@ -101,7 +100,7 @@ export const filterNullishArray = <Value>(
  */
 export const filterNullishSet = <Value>(
   value: SetLike<Optional<Value>>,
-): SetLike<Optional<Value>> => {
+): Set<Value> => {
   const collection = new Set<Value>();
 
   if (isDefined(value)) {
@@ -129,7 +128,7 @@ export const filterNullishSet = <Value>(
  */
 export const filterNullishMap = <Key, Value>(
   value: Map<Key, Optional<Value>>,
-): Map<Key, Optional<Value>> => {
+): Map<Key, Value> => {
   const collection = new Map<Key, Value>();
 
   if (isDefined(value)) {
@@ -260,37 +259,31 @@ export const hasExactly = <T>(value: CollectionLike<T>, x: number): boolean =>
  * Checks if the length of a collection-like value falls within a specified range.
  * @param value - The collection-like value to check.
  * @param range - The range of acceptable lengths, specified as a tuple of two numbers [start, end].
- * @param matchType - The type of matching to perform: 'including' or 'excluding'. Defaults to 'including'.
+ * @param matchType - `'including'` (default) includes both ends; `'excluding'` excludes both ends.
  * @returns `true` if the length of the collection-like value falls within the specified range, `false` otherwise.
  */
 export const hasBetween = <T>(
   value: CollectionLike<T>,
   range: [number, number],
-  matchType?: 'including' | 'excluding',
+  matchType: 'including' | 'excluding' = 'including',
 ): boolean => {
   const arr = _asArray(value, true);
   const [start, end] = range.map((num) =>
     isFinite(num) && isPositive(num) ? num : 0,
   );
-  if (matchType === 'including') {
-    return arr.length >= start && arr.length <= end;
-  }
-
-  if (matchType === 'excluding') {
-    return arr.length > start && arr.length < end;
-  }
-
-  return arr.length >= start && arr.length < end;
+  return matchType === 'including'
+    ? arr.length >= start && arr.length <= end
+    : arr.length > start && arr.length < end;
 };
 
 /**
- * Checks if a value exists in a collection within a specified approximate range.
+ * Checks if a collection has approximately `x` elements, i.e. between `x - approxRange` and `x + approxRange` (inclusive).
  *
  * @template T - The type of elements in the collection.
- * @param value - The collection to search in.
- * @param x - The value to search for.
- * @param approxRange - The approximate range within which to search for the value.
- * @returns A boolean indicating whether the value exists within the approximate range.
+ * @param value - The collection to check.
+ * @param x - The expected number of elements.
+ * @param approxRange - The allowed deviation from `x`.
+ * @returns `true` if the element count is within the range, `false` otherwise.
  */
 export const hasApproximately = <T>(
   value: CollectionLike<T>,
@@ -301,97 +294,36 @@ export const hasApproximately = <T>(
 
 type ResolveType = 'all' | 'allSettled';
 
-// Calls Promise.all/allSettled as methods: unbound they throw, and a module-level
-// .bind() would break tree-shaking.
-// ponytail: allSettled results are typed as R[] (pre-existing signature), they are PromiseSettledResult<R>[].
-const resolvePromises = <R>(
-  promises: Promise<R>[],
-  resolveType: ResolveType,
-): Promise<R[]> =>
-  resolveType === 'all'
-    ? Promise.all(promises)
-    : (Promise.allSettled(promises) as unknown as Promise<R[]>);
-
 /**
- * Asynchronously iterates over an array and executes a callback function for each item.
+ * Asynchronously iterates over an array, running the callback for every item in parallel.
  * @param array - The array to iterate over.
  * @param callback - The callback function to execute for each item.
- * @param resolveType - The type of promise resolution. Defaults to 'all'.
- * @returns A promise that resolves to an array of void results.
+ * @param resolveType - `'all'` (default) rejects on the first failure; `'allSettled'` waits for every callback and resolves to their settled results.
+ * @returns A promise that resolves to the callbacks' results (`void[]`), or to `PromiseSettledResult<void>[]` with `'allSettled'`.
  */
-export const asyncForEach = async <T>(
+export function asyncForEach<T>(
   array: T[],
   callback: Promisify<(item: T, index: number, array: T[]) => void>,
-  resolveType: 'all' | 'allSettled' = 'all',
-): Promise<void[]> =>
-  resolvePromises(
-    array.map((item, index) => callback(item, index, array)),
-    resolveType,
-  );
-
-/**
- * Asynchronously maps an array using a callback function.
- *
- * @template T - The type of the elements in the input array.
- * @template R - The type of the elements in the resulting array.
- * @param {T[]} array - The input array to be mapped.
- * @param {Promisify<(item: T, index: number, array: T[]) => R>} callback - The callback function to be applied to each element in the array.
- * @param {'all' | 'allSettled'} [resolveType='all'] - The type of resolution for the promises returned by the callback function.
- * @returns {Promise<R[]>} - A promise that resolves to the resulting array after applying the callback function to each element.
- */
-export const asyncMap = async <T, R>(
+  resolveType?: 'all',
+): Promise<void[]>;
+export function asyncForEach<T>(
   array: T[],
-  callback: Promisify<(item: T, index: number, array: T[]) => R>,
-  resolveType: 'all' | 'allSettled' = 'all',
-): Promise<R[]> =>
-  resolvePromises(
-    array.map((item, index) => callback(item, index, array)),
-    resolveType,
-  );
-
-/**
- * Asynchronously iterates over an array and yields the result of each iteration.
- * @template T - The type of elements in the array.
- * @template R - The type of the result yielded by the callback function.
- * @param {T[]} array - The array to iterate over.
- * @param {Promisify<(item: T, index: number, array: T[]) => R>} callback - The callback function to execute for each element.
- * @returns {AsyncGenerator<R, void, unknown>} An async generator that yields the result of each iteration.
- */
-export const asyncForEachGenerator = async function* <T, R = void>(
+  callback: Promisify<(item: T, index: number, array: T[]) => void>,
+  resolveType: 'allSettled',
+): Promise<PromiseSettledResult<void>[]>;
+export function asyncForEach<T>(
   array: T[],
-  callback: Promisify<(item: T, index: number, array: T[]) => R>,
-) {
-  for (let index = 0; index < array.length; index++) {
-    yield await callback(array[index], index, array);
-  }
-};
-
-/**
- * Executes a callback function for each element in an array using a generator.
- *
- * @template T - The type of elements in the array.
- * @template R - The return type of the callback function.
- * @param {T[]} array - The array to iterate over.
- * @param {(item: T, index: number, array: T[]) => R} callback - The callback function to execute for each element.
- * @returns {Generator<R, void, unknown>} - A generator that yields the results of the callback function.
- */
-export const forEachGenerator = function* <T, R = void>(
+  callback: Promisify<(item: T, index: number, array: T[]) => void>,
+  resolveType?: ResolveType,
+): Promise<void[] | PromiseSettledResult<void>[]>;
+export function asyncForEach<T>(
   array: T[],
-  callback: (item: T, index: number, array: T[]) => R,
-) {
-  for (let index = 0; index < array.length; index++) {
-    yield callback(array[index], index, array);
-  }
-};
-
-export const splitArray = <T>(
-  array: ArrayLike<T>,
-  condition: SimpleFunction<T, boolean>,
-) => {
-  const trueArray: Array<T> = [];
-  const falseArray: Array<T> = [];
-  const addToArray = (value: T) =>
-    (condition(value) ? trueArray : falseArray).push(value);
-  _asArray(array, true).forEach(addToArray);
-  return { true: trueArray, false: falseArray };
-};
+  callback: Promisify<(item: T, index: number, array: T[]) => void>,
+  resolveType: ResolveType = 'all',
+): Promise<void[] | PromiseSettledResult<void>[]> {
+  const promises = array.map((item, index) => callback(item, index, array));
+  // Called as methods: unbound Promise.all/allSettled throw.
+  return resolveType === 'all'
+    ? Promise.all(promises)
+    : Promise.allSettled(promises);
+}
