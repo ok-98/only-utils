@@ -113,10 +113,13 @@ export const isEqual = (value: unknown, other: unknown): boolean => {
   return true;
 };
 
+// Boxed numbers (`new Number(1)`) are accepted on purpose.
+// oxlint-disable-next-line typescript/no-wrapper-object-types
 export const isNumber = (value: unknown): value is number | Number => {
   return typeof value === 'number' || value instanceof Number;
 };
 
+// oxlint-disable-next-line typescript/no-wrapper-object-types
 const toNumber = (value: number | Number): number => value.valueOf();
 
 export const isFinite = (value: unknown): value is number => {
