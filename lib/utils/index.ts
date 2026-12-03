@@ -17,7 +17,11 @@ export {
   isPrimitive,
   isPrimitiveOrNull,
   isType,
+  typedEntries,
+  typedFromEntries,
+  typedKeys,
 } from './object-utils.js';
+export type { Entries, FromEntries, StringKeys } from './object-utils.js';
 
 export {
   areDefined,
@@ -90,11 +94,14 @@ export {
   isAwaited,
   isPromise,
   mapAsync,
+  mapLimit,
   parallel,
   retry,
   sleep,
   sleep as wait,
+  withTimeout,
 } from './async-utils.js';
+export type { RetryOptions } from './async-utils.js';
 
 export { toDate } from './date-utils.js';
 
