@@ -1,5 +1,39 @@
 # only-utils
 
+## 3.0.0
+
+### Major Changes
+
+- 641681c: Breaking:
+
+  - Peer dependency `boolchain` now requires `>=1.0.0` (and `better-optional` `>=1.2.2`).
+  - `areEqual` compares Date, Map, Set and RegExp by content and requires matching types: `[]` no longer equals `{}`, and different Dates or Maps are no longer equal.
+  - `tryCatchOrUndefinedAsync` returns the wrapper function directly instead of a Promise of it.
+  - `hasBetween` includes both ends by default, as documented (it excluded the upper end).
+  - `retry` always makes at least one attempt (`retry(0, fn)` calls `fn` once) and the thrown error carries the last failure as `cause`.
+  - `isEven` / `isOdd` return `false` for fractions, `NaN` and infinities.
+  - `isPromise` also recognises thenables.
+  - `filterNullishArray` / `filterNullishSet` / `filterNullishMap` return types exclude nullish values; `asyncForEach(..., 'allSettled')` is typed as `PromiseSettledResult<void>[]`.
+
+  Fixes:
+
+  - Browser utils (`getCssVarValue`, `getComputedValue`, device detection) no longer throw `ReferenceError` outside a browser; `getDeviceInfo` now includes navigator, screen and history properties and returns `{ isMobile: false, isDesktop: false }` outside a browser.
+  - `hasApproximately` is exported under its correct name (`hasApproximatly` kept as a deprecated alias).
+  - `alwaysTrue` / `alwaysFalse` accept any arguments, so they type-check as callbacks.
+
+### Minor Changes
+
+- 36218ba: New utils:
+
+  - `mapLimit(array, limit, fn)`: async map with at most `limit` concurrent calls, results in input order.
+  - `withTimeout(promise, ms, message?)`: rejects with a `TimeoutError` if the promise does not settle in time.
+  - `retry` accepts `RetryOptions` (`{ attempts, delay, shouldRetry }`) in place of the attempt count: a fixed or computed delay between attempts (for backoff), and a predicate to stop retrying on errors that won't recover.
+  - `typedKeys`, `typedEntries`, `typedFromEntries`: `Object.keys` / `entries` / `fromEntries` typed with the object's keys and values, plus the `StringKeys`, `Entries` and `FromEntries` types.
+
+### Patch Changes
+
+- 435c56d: `better-optional` and `boolchain` are no longer installed as dependencies: the build bundles them. They stay peers (with `only-types`) for the type declarations. Drop the unused `only-sort` dependency.
+
 ## 2.0.0
 
 ### Major Changes
