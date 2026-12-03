@@ -6,9 +6,8 @@ import { ParamArgs } from 'only-types';
 export const EMPTY_ARROW_FUNCTION = (..._: unknown[]): void => {};
 
 /**
- * An empty async arrow function.
+ * An empty async arrow function that takes any number of arguments.
  *
- * @param args The arguments passed to the function.
  * @returns A Promise that resolves to void.
  */
 export const EMPTY_ASYNC_ARROW_FUNCTION = async (
