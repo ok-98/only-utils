@@ -1,7 +1,6 @@
 import {
   isEmpty as empty,
   isEqual,
-  isFinite,
   isString,
 } from '../../generic-utils/index.ts';
 
@@ -17,13 +16,18 @@ import type {
 import { EMPTY_OBJECT } from '../const-utils.ts';
 import { EMPTY_ARROW_FUNCTION } from '../function-utils.ts';
 import { isDefined } from '../nullish-utils.ts';
-import { isPositive } from '../number-utils.ts';
 
 /**
  * Checks if a value is an array.
  *
  * @param value - The value to check.
  * @returns `true` if the value is an array, `false` otherwise.
+ *
+ * @example
+ * ```ts
+ * isArray([1]); // true
+ * isArray(new Set([1])); // false
+ * ```
  *
  * @category Collections
  */
@@ -35,6 +39,12 @@ export const isArray = <T>(value: Optional<CollectionLike<T>>): value is T[] =>
  *
  * @param value - The value to check.
  * @returns `true` if the value is a Set, `false` otherwise.
+ *
+ * @example
+ * ```ts
+ * isSet(new Set([1])); // true
+ * isSet([1]); // false
+ * ```
  *
  * @category Collections
  */
@@ -48,6 +58,12 @@ export const isSet = <T>(value: Optional<CollectionLike<T>>): value is Set<T> =>
  * @template R - The type of the map values.
  * @param value - The value to check.
  * @returns True if the value is an instance of Map, false otherwise.
+ *
+ * @example
+ * ```ts
+ * isMap(new Map()); // true
+ * isMap({}); // false
+ * ```
  *
  * @category Collections
  */
@@ -79,8 +95,15 @@ const _asArray = <Value, Key = unknown>(
  *
  * @template Value - The type of values in the collection.
  * @template Key - The type of keys in the collection.
- * @param {Optional<CollectionLike<Value, Key>>} value - The collection-like value to convert.
- * @returns {Value[]} - The converted array.
+ * @param value - The collection-like value to convert.
+ * @returns A new array: the elements of an array or Set, the values of a Map, `[value]` for anything else, `[]` for `null` or `undefined`.
+ *
+ * @example
+ * ```ts
+ * asArray(new Set([1, 2])); // [1, 2]
+ * asArray('a'); // ['a']
+ * asArray(null); // []
+ * ```
  *
  * @category Collections
  */
@@ -95,6 +118,11 @@ export const asArray = <Value, Key = unknown>(
  * @param value - The array-like object to filter.
  * @returns A new array containing only the non-nullish values.
  *
+ * @example
+ * ```ts
+ * filterNullishArray([1, null, 2, undefined]); // [1, 2]
+ * ```
+ *
  * @category Collections
  */
 export const filterNullishArray = <Value>(
@@ -107,6 +135,11 @@ export const filterNullishArray = <Value>(
  * @template Value - The type of values in the collection.
  * @param value - The Set-like collection to filter.
  * @returns A new Set containing only the non-nullish values from the input collection.
+ *
+ * @example
+ * ```ts
+ * [...filterNullishSet(new Set([1, null, 2]))]; // [1, 2]
+ * ```
  *
  * @category Collections
  */
@@ -138,6 +171,11 @@ export const filterNullishSet = <Value>(
  * @param value The map to filter.
  * @returns A new map with the non-nullish values.
  *
+ * @example
+ * ```ts
+ * [...filterNullishMap(new Map([['a', 1], ['b', null]]))]; // [['a', 1]]
+ * ```
+ *
  * @category Collections
  */
 export const filterNullishMap = <Key, Value>(
@@ -157,12 +195,21 @@ export const filterNullishMap = <Key, Value>(
 };
 
 /**
- * Checks if a collection-like value is empty.
+ * Checks if a value is empty: an array, Set or Map without elements, a blank string,
+ * `{}` or `EMPTY_ARROW_FUNCTION`.
+ * `null` and `undefined` are **not** considered empty.
  *
  * @template Value - The type of values in the collection.
  * @template Key - The type of keys in the collection.
- * @param value - The collection-like value to check.
- * @returns A boolean indicating whether the collection-like value is empty.
+ * @param value - The value to check.
+ * @returns `true` if the value is empty.
+ *
+ * @example
+ * ```ts
+ * isEmpty([]); // true
+ * isEmpty('  '); // true
+ * isEmpty(null); // false
+ * ```
  *
  * @category Collections
  */
@@ -185,10 +232,16 @@ export const isEmpty = <Value, Key = unknown>(
 };
 
 /**
- * Checks if a collection is non-empty.
+ * The negation of {@link isEmpty}, so it is `true` for `null` and `undefined`.
  *
- * @param value - The collection to check.
- * @returns `true` if the collection is non-empty, `false` otherwise.
+ * @param value - The value to check.
+ * @returns `true` if the value is not empty.
+ *
+ * @example
+ * ```ts
+ * nonEmpty([1]); // true
+ * nonEmpty({}); // false
+ * ```
  *
  * @category Collections
  */
@@ -197,10 +250,16 @@ export const nonEmpty = <Value, Key = unknown>(
 ): boolean => !isEmpty(value);
 
 /**
- * Converts an empty list to undefined.
+ * Converts an empty value (see {@link isEmpty}) to `undefined`.
  *
- * @param value - The list to convert.
- * @returns The converted list, or undefined if the list is empty.
+ * @param value - The value to convert.
+ * @returns `undefined` if the value is empty, otherwise the value itself (`null` stays `null`).
+ *
+ * @example
+ * ```ts
+ * emptyListToUndefined([]); // undefined
+ * emptyListToUndefined([1]); // [1]
+ * ```
  *
  * @category Collections
  */
@@ -213,9 +272,14 @@ export const emptyListToUndefined = <Value>(
  *
  * @template T - The type of the elements in the input array.
  * @template R - The type of the elements in the output array.
- * @param {RecursiveArray<T>} value - The input array or nested array to be mapped.
- * @param {(v: T) => R} mapper - The function used to map each element of the array.
- * @returns {RecursiveArray<R>} - The resulting array with mapped elements.
+ * @param value - The input array or nested array to be mapped.
+ * @param mapper - The function used to map each element of the array.
+ * @returns The resulting array with mapped elements, or `undefined` for `null` or `undefined` input.
+ *
+ * @example
+ * ```ts
+ * mapRecursiveArray([1, [2, [3]]], (n) => n * 2); // [2, [4, [6]]]
+ * ```
  *
  * @category Collections
  */
@@ -243,6 +307,12 @@ export const mapRecursiveArray = <T, R>(
  * @param equals - Optional. If true, includes the case where the collection has exactly x elements.
  * @returns True if the collection has more than x elements (or exactly x elements if equals is true), false otherwise.
  *
+ * @example
+ * ```ts
+ * hasMoreThan([1, 2], 2); // false
+ * hasMoreThan([1, 2], 2, true); // true
+ * ```
+ *
  * @category Collections
  */
 export const hasMoreThan = <T>(
@@ -261,6 +331,12 @@ export const hasMoreThan = <T>(
  * @param equals - Optional. If true, includes collections with exactly x elements.
  * @returns True if the collection has less than x elements (or x elements if equals is true), false otherwise.
  *
+ * @example
+ * ```ts
+ * hasLessThan([1, 2], 2); // false
+ * hasLessThan([1, 2], 2, true); // true
+ * ```
+ *
  * @category Collections
  */
 export const hasLessThan = <T>(
@@ -278,6 +354,11 @@ export const hasLessThan = <T>(
  * @param x - The number of elements to check for.
  * @returns `true` if the collection has exactly `x` elements, `false` otherwise.
  *
+ * @example
+ * ```ts
+ * hasExactly([1, 2], 2); // true
+ * ```
+ *
  * @category Collections
  */
 export const hasExactly = <T>(value: CollectionLike<T>, x: number): boolean =>
@@ -290,6 +371,11 @@ export const hasExactly = <T>(value: CollectionLike<T>, x: number): boolean =>
  * @param matchType - `'including'` (default) includes both ends; `'excluding'` excludes both ends.
  * @returns `true` if the length of the collection-like value falls within the specified range, `false` otherwise.
  *
+ * @example
+ * ```ts
+ * hasBetween([1, 2, 3], [1, Infinity]); // true
+ * ```
+ *
  * @category Collections
  */
 export const hasBetween = <T>(
@@ -298,9 +384,7 @@ export const hasBetween = <T>(
   matchType: 'including' | 'excluding' = 'including',
 ): boolean => {
   const arr = _asArray(value, true);
-  const [start, end] = range.map((num) =>
-    isFinite(num) && isPositive(num) ? num : 0,
-  );
+  const [start, end] = range;
   return matchType === 'including'
     ? arr.length >= start && arr.length <= end
     : arr.length > start && arr.length < end;
@@ -314,6 +398,11 @@ export const hasBetween = <T>(
  * @param x - The expected number of elements.
  * @param approxRange - The allowed deviation from `x`.
  * @returns `true` if the element count is within the range, `false` otherwise.
+ *
+ * @example
+ * ```ts
+ * hasApproximately([1, 2, 3], 4, 1); // true
+ * ```
  *
  * @category Collections
  */
@@ -332,6 +421,15 @@ type ResolveType = 'all' | 'allSettled';
  * @param callback - The callback function to execute for each item.
  * @param resolveType - `'all'` (default) rejects on the first failure; `'allSettled'` waits for every callback and resolves to their settled results.
  * @returns A promise that resolves to the callbacks' results (`void[]`), or to `PromiseSettledResult<void>[]` with `'allSettled'`.
+ *
+ * @example
+ * ```ts
+ * const seen: number[] = [];
+ * await asyncForEach([1, 2], async (n) => {
+ *   seen.push(n);
+ * });
+ * seen; // [1, 2]
+ * ```
  *
  * @category Collections
  */

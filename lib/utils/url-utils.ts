@@ -14,6 +14,12 @@ const createUrl = (
  * @param base - The base {@link URL} to resolve against (optional).
  * @returns The {@link URL} object if the conversion is successful, otherwise undefined.
  *
+ * @example
+ * ```ts
+ * toUrl('/docs', 'https://example.com')?.href; // 'https://example.com/docs'
+ * toUrl('/docs'); // undefined
+ * ```
+ *
  * @category URL
  */
 export const toUrl = (
@@ -27,6 +33,12 @@ export const toUrl = (
  * Checks if a URL is valid.
  * @param value - The URL to validate.
  * @returns A boolean indicating whether the URL is valid or not.
+ *
+ * @example
+ * ```ts
+ * isUrlValid('https://example.com'); // true
+ * isUrlValid('example'); // false
+ * ```
  *
  * @category URL
  */

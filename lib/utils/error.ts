@@ -5,6 +5,13 @@
  * @param catchFn - Optional. Called with the thrown error.
  * @returns A function with the same parameters that returns the result of `fn`, or `undefined` if it threw.
  *
+ * @example
+ * ```ts
+ * const parse = tryCatchOrUndefined(JSON.parse);
+ * parse('{"a":1}'); // { a: 1 }
+ * parse('oops'); // undefined
+ * ```
+ *
  * @category Errors
  */
 export const tryCatchOrUndefined =
@@ -28,6 +35,16 @@ export const tryCatchOrUndefined =
  * @param fn - The async function to wrap.
  * @param catchFn - Optional. Called with the thrown error.
  * @returns A function with the same parameters that resolves to the result of `fn`, or `undefined` if it threw or rejected.
+ *
+ * @example
+ * ```ts
+ * const load = tryCatchOrUndefinedAsync(async (id: number) => {
+ *   if (id < 0) throw new Error('bad id');
+ *   return id;
+ * });
+ * await load(1); // 1
+ * await load(-1); // undefined
+ * ```
  *
  * @category Errors
  */
@@ -53,6 +70,12 @@ export const tryCatchOrUndefinedAsync =
  *
  * @param value - The value to check.
  * @returns `true` if the value is an instance of `Error`, `false` otherwise.
+ *
+ * @example
+ * ```ts
+ * isError(new TypeError('x')); // true
+ * isError({ message: 'x' }); // false
+ * ```
  *
  * @category Errors
  */

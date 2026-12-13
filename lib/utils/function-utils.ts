@@ -3,6 +3,11 @@ import { ParamArgs } from 'only-types';
 /**
  * An empty arrow function that takes any number of arguments and returns void.
  *
+ * @example
+ * ```ts
+ * EMPTY_ARROW_FUNCTION(1, 2); // undefined
+ * ```
+ *
  * @category Functions
  */
 export const EMPTY_ARROW_FUNCTION = (..._: unknown[]): void => {};
@@ -11,6 +16,11 @@ export const EMPTY_ARROW_FUNCTION = (..._: unknown[]): void => {};
  * An empty async arrow function that takes any number of arguments.
  *
  * @returns A Promise that resolves to void.
+ *
+ * @example
+ * ```ts
+ * await EMPTY_ASYNC_ARROW_FUNCTION(); // undefined
+ * ```
  *
  * @category Functions
  */
@@ -24,17 +34,29 @@ export const EMPTY_ASYNC_ARROW_FUNCTION = async (
  * @param value - The value to be returned.
  * @returns The input value.
  *
+ * @example
+ * ```ts
+ * identity(42); // 42
+ * ```
+ *
  * @category Functions
  */
 export const identity = <T>(value: T) => value;
 
 /**
- * A utility function that returns the input function itself.
+ * Wraps a function in a new one that forwards its arguments and returns its result.
+ * The wrapper is not the same reference as `func`, and it does not forward `this`.
  *
  * @template T - The type of the input function.
  * @template R - The return type of the input function.
- * @param {T} func - The input function.
- * @returns {T} - The input function itself.
+ * @param func - The function to wrap.
+ * @returns A new function that calls `func`.
+ *
+ * @example
+ * ```ts
+ * const double = (n: number) => n * 2;
+ * identityFunc(double)(2); // 4
+ * ```
  *
  * @category Functions
  */
@@ -47,6 +69,12 @@ export const identityFunc = <T extends (...args: ParamArgs<T>[]) => R, R>(
  *
  * @param value - The value to check.
  * @returns True if the value is a function, otherwise false.
+ *
+ * @example
+ * ```ts
+ * isFunction(() => {}); // true
+ * isFunction('fn'); // false
+ * ```
  *
  * @category Functions
  */
