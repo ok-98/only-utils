@@ -7,6 +7,10 @@ describe('css-utils', () => {
     it('should return variable name', () => {
       expect(getCssVariableName('var(--some-value)')).toBe('--some-value');
     });
+    it('should drop the fallback', () => {
+      expect(getCssVariableName('var(--a, red)')).toBe('--a');
+      expect(getCssVariableName('var( --a )' as CssVar)).toBe('--a');
+    });
     it('should return undefined if notValidVarName', () => {
       expect(
         getCssVariableName('varName' as unknown as CssVar),

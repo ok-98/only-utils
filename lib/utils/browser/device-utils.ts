@@ -4,6 +4,11 @@ import { removeFunctions } from '../object-utils.ts';
 /**
  * Represents a mobile device.
  *
+ * @example
+ * ```ts
+ * const device: MobileDevice = 'iPhone';
+ * ```
+ *
  * @category Browser
  */
 export type MobileDevice =
@@ -54,16 +59,35 @@ const _isMobile = (userAgentString?: string): MobileDevice | false => {
 };
 
 /**
- * Checks if the user agent corresponds to a mobile device.
- * @param userAgent - The user agent string.
- * @returns A boolean indicating whether the user agent corresponds to a mobile device.
+ * Checks if the user agent is a mobile device (see {@link MobileDevice}).
+ * iPads on iPadOS 13+ report a Mac user agent by default and are not detected.
+ *
+ * @param userAgent - The user agent string. Defaults to `navigator.userAgent`.
+ * @returns `true` for a mobile device.
+ * @throws {Error} If no `userAgent` is given and there is no `navigator`.
+ *
+ * @example
+ * ```ts
+ * isMobile('Mozilla/5.0 (Linux; Android 14)'); // true
+ * isMobile('Mozilla/5.0 (Windows NT 10.0)'); // false
+ * ```
  *
  * @category Browser
  */
 export const isMobile = (userAgent?: string): boolean => !!_isMobile(userAgent);
 
 /**
- * True if the user agent matches: Android.
+ * Checks if the user agent is an Android device.
+ *
+ * @param userAgent - The user agent string. Defaults to `navigator.userAgent`.
+ * @returns `true` if it is an Android device.
+ * @throws {Error} If no `userAgent` is given and there is no `navigator`.
+ *
+ * @example
+ * ```ts
+ * isAndroid('Mozilla/5.0 (Linux; Android 14)'); // true
+ * isAndroid('Mozilla/5.0 (Windows NT 10.0)'); // false
+ * ```
  *
  * @category Browser
  */
@@ -71,7 +95,17 @@ export const isAndroid = (userAgent?: string): boolean =>
   _isMobile(userAgent) === 'Android';
 
 /**
- * True if the user agent matches: BlackBerry.
+ * Checks if the user agent is a BlackBerry.
+ *
+ * @param userAgent - The user agent string. Defaults to `navigator.userAgent`.
+ * @returns `true` if it is a BlackBerry.
+ * @throws {Error} If no `userAgent` is given and there is no `navigator`.
+ *
+ * @example
+ * ```ts
+ * isBlackBerry('BlackBerry9700/5.0'); // true
+ * isBlackBerry('Mozilla/5.0 (Windows NT 10.0)'); // false
+ * ```
  *
  * @category Browser
  */
@@ -79,7 +113,17 @@ export const isBlackBerry = (userAgent?: string): boolean =>
   _isMobile(userAgent) === 'BlackBerry';
 
 /**
- * True if the user agent matches: IOS.
+ * Checks if the user agent is an iPhone, iPad or iPod.
+ *
+ * @param userAgent - The user agent string. Defaults to `navigator.userAgent`.
+ * @returns `true` if it is an iPhone, iPad or iPod.
+ * @throws {Error} If no `userAgent` is given and there is no `navigator`.
+ *
+ * @example
+ * ```ts
+ * isIOS('Mozilla/5.0 (iPad; CPU OS 12_0)'); // true
+ * isIOS('Mozilla/5.0 (Windows NT 10.0)'); // false
+ * ```
  *
  * @category Browser
  */
@@ -87,7 +131,17 @@ export const isIOS = (userAgent?: string): boolean =>
   ['iPhone', 'iPad', 'iPod'].includes(_isMobile(userAgent) as string);
 
 /**
- * True if the user agent matches: IPhone.
+ * Checks if the user agent is an iPhone.
+ *
+ * @param userAgent - The user agent string. Defaults to `navigator.userAgent`.
+ * @returns `true` if it is an iPhone.
+ * @throws {Error} If no `userAgent` is given and there is no `navigator`.
+ *
+ * @example
+ * ```ts
+ * isIPhone('Mozilla/5.0 (iPhone)'); // true
+ * isIPhone('Mozilla/5.0 (Windows NT 10.0)'); // false
+ * ```
  *
  * @category Browser
  */
@@ -95,7 +149,18 @@ export const isIPhone = (userAgent?: string): boolean =>
   _isMobile(userAgent) === 'iPhone';
 
 /**
- * True if the user agent matches: IPad.
+ * Checks if the user agent is an iPad.
+ * iPads on iPadOS 13+ report a Mac user agent by default and are not detected.
+ *
+ * @param userAgent - The user agent string. Defaults to `navigator.userAgent`.
+ * @returns `true` if it is an iPad.
+ * @throws {Error} If no `userAgent` is given and there is no `navigator`.
+ *
+ * @example
+ * ```ts
+ * isIPad('Mozilla/5.0 (iPad)'); // true
+ * isIPad('Mozilla/5.0 (Windows NT 10.0)'); // false
+ * ```
  *
  * @category Browser
  */
@@ -103,7 +168,17 @@ export const isIPad = (userAgent?: string): boolean =>
   _isMobile(userAgent) === 'iPad';
 
 /**
- * True if the user agent matches: IPod.
+ * Checks if the user agent is an iPod.
+ *
+ * @param userAgent - The user agent string. Defaults to `navigator.userAgent`.
+ * @returns `true` if it is an iPod.
+ * @throws {Error} If no `userAgent` is given and there is no `navigator`.
+ *
+ * @example
+ * ```ts
+ * isIPod('Mozilla/5.0 (iPod touch)'); // true
+ * isIPod('Mozilla/5.0 (Windows NT 10.0)'); // false
+ * ```
  *
  * @category Browser
  */
@@ -111,7 +186,18 @@ export const isIPod = (userAgent?: string): boolean =>
   _isMobile(userAgent) === 'iPod';
 
 /**
- * True if the user agent matches: OperaMini.
+ * Checks if the user agent is Opera Mini.
+ * Devices are matched first: Opera Mini on Android or iOS counts as that device, not Opera Mini.
+ *
+ * @param userAgent - The user agent string. Defaults to `navigator.userAgent`.
+ * @returns `true` if it is Opera Mini.
+ * @throws {Error} If no `userAgent` is given and there is no `navigator`.
+ *
+ * @example
+ * ```ts
+ * isOperaMini('Opera/9.80 (J2ME/MIDP; Opera Mini/9.80)'); // true
+ * isOperaMini('Mozilla/5.0 (Windows NT 10.0)'); // false
+ * ```
  *
  * @category Browser
  */
@@ -119,7 +205,17 @@ export const isOperaMini = (userAgent?: string): boolean =>
   _isMobile(userAgent) === 'Opera Mini';
 
 /**
- * True if the user agent matches: IEMobile.
+ * Checks if the user agent is IE Mobile.
+ *
+ * @param userAgent - The user agent string. Defaults to `navigator.userAgent`.
+ * @returns `true` if it is IE Mobile.
+ * @throws {Error} If no `userAgent` is given and there is no `navigator`.
+ *
+ * @example
+ * ```ts
+ * isIEMobile('Mozilla/5.0 (compatible; IEMobile/10.0)'); // true
+ * isIEMobile('Mozilla/5.0 (Windows NT 10.0)'); // false
+ * ```
  *
  * @category Browser
  */
@@ -127,7 +223,17 @@ export const isIEMobile = (userAgent?: string): boolean =>
   _isMobile(userAgent) === 'IEMobile';
 
 /**
- * True if the user agent matches: WPDesktop.
+ * Checks if the user agent is Windows Phone in desktop mode.
+ *
+ * @param userAgent - The user agent string. Defaults to `navigator.userAgent`.
+ * @returns `true` if it is Windows Phone in desktop mode.
+ * @throws {Error} If no `userAgent` is given and there is no `navigator`.
+ *
+ * @example
+ * ```ts
+ * isWPDesktop('Mozilla/5.0 (compatible; WPDesktop)'); // true
+ * isWPDesktop('Mozilla/5.0 (Windows NT 10.0)'); // false
+ * ```
  *
  * @category Browser
  */
@@ -138,6 +244,12 @@ export const isWPDesktop = (userAgent?: string): boolean =>
  * Checks if the device is a desktop based on the user agent.
  * @param userAgent - The user agent string of the device.
  * @returns A boolean value indicating whether the device is a desktop.
+ *
+ * @example
+ * ```ts
+ * isDesktop('Mozilla/5.0 (Windows NT 10.0)'); // true
+ * isDesktop('Mozilla/5.0 (iPhone)'); // false
+ * ```
  *
  * @category Browser
  */
@@ -150,9 +262,17 @@ export const isDesktop = (userAgent?: string): boolean => {
 };
 
 /**
- * Gets the type of the mobile device based on the user agent.
- * @param userAgent - The user agent string.
- * @returns The type of the mobile device or undefined if it is not a mobile device.
+ * Gets the type of the mobile device. Only the first match counts, in the order listed in {@link MobileDevice}.
+ *
+ * @param userAgent - The user agent string. Defaults to `navigator.userAgent`.
+ * @returns The device type, or `undefined` if it is not a mobile device.
+ * @throws {Error} If no `userAgent` is given and there is no `navigator`.
+ *
+ * @example
+ * ```ts
+ * getMobileDeviceType('Mozilla/5.0 (iPhone)'); // 'iPhone'
+ * getMobileDeviceType('Mozilla/5.0 (Windows NT 10.0)'); // undefined
+ * ```
  *
  * @category Browser
  */
@@ -168,6 +288,11 @@ export const getMobileDeviceType = (
  * non-function properties of `location`, `history`, `navigator` and `screen`.
  * Outside a browser only `isMobile: false` and `isDesktop: false` are returned.
  * @returns An object containing device information.
+ *
+ * @example
+ * ```ts
+ * const { isMobile, devicePixelRatio } = getDeviceInfo();
+ * ```
  *
  * @category Browser
  */

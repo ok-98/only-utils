@@ -11,12 +11,19 @@ import { EMPTY_OBJECT } from './const-utils.ts';
 import { isNotDefined } from './nullish-utils.js';
 
 /**
- * Checks if an object has a specific key.
+ * Checks if a key is in an object, using the `in` operator: inherited keys count too
+ * (`hasKey({}, 'toString')` is `true`).
  *
  * @template T - The type of the object.
  * @param obj - The object to check.
  * @param key - The key to check for.
- * @returns A boolean indicating whether the object has the specified key.
+ * @returns `true` if the object or its prototype chain has the key.
+ *
+ * @example
+ * ```ts
+ * hasKey({ a: 1 }, 'a'); // true
+ * hasKey({ a: 1 }, 'b'); // false
+ * ```
  *
  * @category Object
  */
@@ -29,6 +36,12 @@ export const hasKey = <T extends object>(obj: T, key: any): key is keyof T =>
  * @param value - The object to check.
  * @returns True if the object is empty, false otherwise.
  *
+ * @example
+ * ```ts
+ * isEmptyObject({ a: undefined }); // true
+ * isEmptyObject({ a: 0 }); // false
+ * ```
+ *
  * @category Object
  */
 export const isEmptyObject = <T extends object>(value: T): boolean =>
@@ -36,11 +49,18 @@ export const isEmptyObject = <T extends object>(value: T): boolean =>
   filterNullishArray(Object.values(value)).length === 0;
 
 /**
- * Checks if multiple values are equal.
+ * Checks if all values are deeply equal. `NaN` equals `NaN`; `Set` members are compared by identity.
+ * Circular references are not supported.
  *
  * @template T - The type of the values.
- * @param {...ArrayWithAtLeast2<T>} values - The values to compare.
- * @returns {boolean} - True if all values are equal, false otherwise.
+ * @param values - The values to compare (at least two).
+ * @returns `true` if all values equal the first one; `false` otherwise, or with fewer than two values.
+ *
+ * @example
+ * ```ts
+ * areEqual({ a: [1] }, { a: [1] }); // true
+ * areEqual(1, 1, 2); // false
+ * ```
  *
  * @category Object
  */
@@ -61,9 +81,17 @@ export const areEqual = <T>(...values: ArrayWithAtLeast2<T>): boolean => {
 };
 
 /**
- * Checks if a value is a {@link Primitive} type.
+ * Checks if a value is a string, number, bigint, boolean or symbol.
+ * `null` and `undefined` are **not** counted; see {@link isPrimitiveOrNull}.
+ *
  * @param value - The value to check.
- * @returns Returns true if the value is a primitive type, false otherwise.
+ * @returns `true` for the types above, `false` otherwise.
+ *
+ * @example
+ * ```ts
+ * isPrimitive('a'); // true
+ * isPrimitive(null); // false
+ * ```
  *
  * @category Object
  */
@@ -80,9 +108,16 @@ export const isPrimitive = (value: unknown): value is Primitive => {
 };
 
 /**
- * Checks if a value is a {@link Primitive} or null.
+ * Checks if a value is a primitive (see {@link isPrimitive}), `null` or `undefined`.
+ *
  * @param value - The value to check.
- * @returns `true` if the value is a primitive or null, `false` otherwise.
+ * @returns `true` if the value is a primitive, `null` or `undefined`.
+ *
+ * @example
+ * ```ts
+ * isPrimitiveOrNull(null); // true
+ * isPrimitiveOrNull({}); // false
+ * ```
  *
  * @category Object
  */
@@ -97,11 +132,17 @@ export const isPrimitiveOrNull = (
 };
 
 /**
- * Casts a value to the specified type.
+ * Casts a value to the specified type. Compile time only: nothing is checked or converted at runtime.
  *
- * @param value - The value to be casted.
- * @returns The casted value.
  * @template T - The type to cast the value to.
+ * @param value - The value to cast.
+ * @returns The same value, typed as `T`.
+ *
+ * @example
+ * ```ts
+ * const id = asType<number>('1');
+ * id; // '1' (still a string at runtime)
+ * ```
  *
  * @category Object
  */
@@ -114,6 +155,12 @@ export const asType = <T>(value: unknown): T => value as T;
  * @param value - The value to check.
  * @param typeChecker - A function that checks if the value matches the specified type.
  * @returns True if the value matches the specified type, false otherwise.
+ *
+ * @example
+ * ```ts
+ * const isString = (value: unknown) => typeof value === 'string';
+ * isType<string>('a', isString); // true
+ * ```
  *
  * @category Object
  */
@@ -137,12 +184,22 @@ export const removeFunctions = <T>(obj: T): RemoveFunctions<T> => {
 /**
  * The string keys of `T`, as returned by `Object.keys`.
  *
+ * @example
+ * ```ts
+ * type Keys = StringKeys<{ a: 1; 2: 'b' }>; // 'a'
+ * ```
+ *
  * @category Object
  */
 export type StringKeys<T> = Extract<keyof T, string>;
 
 /**
  * The `[key, value]` pairs of `T`, as returned by `Object.entries`.
+ *
+ * @example
+ * ```ts
+ * type Pairs = Entries<{ a: number; b: string }>; // ['a', number] | ['b', string]
+ * ```
  *
  * @category Object
  */
@@ -152,6 +209,11 @@ export type Entries<T> = {
 
 /**
  * The object built from `[key, value]` pairs, as returned by `Object.fromEntries`.
+ *
+ * @example
+ * ```ts
+ * type Result = FromEntries<[['a', 1], ['b', 2]]>; // { a: 1; b: 2 }
+ * ```
  *
  * @category Object
  */
@@ -169,6 +231,11 @@ export type FromEntries<
  * @param obj - The object to read the keys of.
  * @returns The object's own enumerable string keys.
  *
+ * @example
+ * ```ts
+ * typedKeys({ a: 1, b: 2 }); // ['a', 'b']
+ * ```
+ *
  * @category Object
  */
 export const typedKeys = <T extends object>(obj: T): StringKeys<T>[] =>
@@ -182,6 +249,11 @@ export const typedKeys = <T extends object>(obj: T): StringKeys<T>[] =>
  * @param obj - The object to read the entries of.
  * @returns The object's own enumerable string-keyed `[key, value]` pairs.
  *
+ * @example
+ * ```ts
+ * typedEntries({ a: 1, b: 'x' }); // [['a', 1], ['b', 'x']]
+ * ```
+ *
  * @category Object
  */
 export const typedEntries = <T extends object>(obj: T): Entries<T>[] =>
@@ -192,6 +264,11 @@ export const typedEntries = <T extends object>(obj: T): Entries<T>[] =>
  *
  * @param entries - The `[key, value]` pairs.
  * @returns An object with a property for each pair.
+ *
+ * @example
+ * ```ts
+ * typedFromEntries([['a', 1], ['b', 'x']]); // typed as { a: 1; b: 'x' }
+ * ```
  *
  * @category Object
  */

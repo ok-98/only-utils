@@ -113,6 +113,16 @@ describe('hasBetween', () => {
   });
 });
 
+describe('hasBetween bounds', () => {
+  it('accepts Infinity as an open upper bound', () => {
+    expect(hasBetween([1, 2, 3], [1, Infinity])).toBe(true);
+  });
+
+  it('does not clamp a negative bound to zero', () => {
+    expect(hasBetween([], [-1, 1], 'excluding')).toBe(true);
+  });
+});
+
 describe('hasApproximately', () => {
   it('should return true if a collection length is approximately X (within a range)', () => {
     expect(hasApproximately([1, 2, 3, 4], 3, 1)).toBe(true);

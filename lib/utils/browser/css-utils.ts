@@ -5,12 +5,18 @@ const isCssVarName = (value: string): value is CssVarName =>
   value.startsWith('--');
 const isCssVar = (value: string): value is CssVar =>
   value.startsWith('var(') && value.endsWith(')');
-const cssVarRegex = /var\((--.*?)\)/;
+const cssVarRegex = /var\(\s*(--[^\s,)]+)/;
 
 /**
- * Retrieves the name of a CSS variable from a given value.
- * @param value The CSS variable value.
- * @returns The name of the CSS variable, or undefined if the value is not a valid CSS variable.
+ * Extracts the variable name from a `var()` expression. A fallback value is ignored.
+ *
+ * @param value - The `var()` expression.
+ * @returns The variable name, or `undefined` if the value is not a `var()` expression.
+ *
+ * @example
+ * ```ts
+ * getCssVariableName('var(--color, red)'); // '--color'
+ * ```
  *
  * @category Browser
  */
@@ -30,6 +36,11 @@ export const getCssVariableName = (value: CssVar): CssVarName | undefined => {
  * @param value The CSS variable name.
  * @returns The CSS variable.
  *
+ * @example
+ * ```ts
+ * toCssVar('--color'); // 'var(--color)'
+ * ```
+ *
  * @category Browser
  */
 export const toCssVar = (value: CssVarName): CssVar => `var(${value})`;
@@ -41,6 +52,12 @@ export const toCssVar = (value: CssVarName): CssVar => `var(${value})`;
  * @param pseudoElt - The pseudo-element to get the computed value from.
  * @returns The computed value of the CSS variable.
  * @throws {Error} If the function is executed outside of a browser context.
+ *
+ * @example
+ * ```ts
+ * // with `:root { --color: red }`
+ * getCssVarValue('var(--color)'); // 'red'
+ * ```
  *
  * @category Browser
  */
@@ -71,6 +88,11 @@ export const getCssVarValue = (
  * @param pseudoElt - Optional. The pseudo-element to retrieve the computed value for.
  * @returns The computed value of the CSS property.
  * @throws {Error} if the function is executed outside of a browser context.
+ *
+ * @example
+ * ```ts
+ * getComputedValue('display', document.body); // 'block'
+ * ```
  *
  * @category Browser
  */

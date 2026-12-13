@@ -8,6 +8,12 @@ import { isDefined } from './nullish-utils.js';
  * @param braces - The `[start, end]` brace characters. Default is `['{', '}']`.
  * @returns The wrapped value.
  *
+ * @example
+ * ```ts
+ * braceYourself('a'); // '{a}'
+ * braceYourself('a', ['(', ')']); // '(a)'
+ * ```
+ *
  * @category String
  */
 export const braceYourself = (
@@ -22,15 +28,27 @@ export const braceYourself = (
  * @param quotation - The quotation mark to be used (default: ").
  * @returns The quoted string.
  *
+ * @example
+ * ```ts
+ * quote('a'); // '"a"'
+ * ```
+ *
  * @category String
  */
 export const quote = (value: string, quotation: Quotation = '"'): string =>
   braceYourself(value, [quotation, quotation]);
 
 /**
- * Converts an empty string to undefined.
- * @param value - The string value to convert.
- * @returns The converted string value or undefined if the input is an empty string.
+ * Trims a string and converts a blank result to `undefined`.
+ *
+ * @param value - The string to convert.
+ * @returns The **trimmed** string, or `undefined` if it is blank, `null` or `undefined`.
+ *
+ * @example
+ * ```ts
+ * emptyStringToUndefined('  a  '); // 'a'
+ * emptyStringToUndefined('   '); // undefined
+ * ```
  *
  * @category String
  */
@@ -45,9 +63,15 @@ export const emptyStringToUndefined = (
 };
 
 /**
- * Converts an optional string value to an empty string if it is undefined.
- * @param value - The optional string value to convert.
- * @returns The converted string value, or an empty string if the value is undefined.
+ * Converts `null` or `undefined` to an empty string.
+ *
+ * @param value - The optional string.
+ * @returns The string, or `''` if it is `null` or `undefined`.
+ *
+ * @example
+ * ```ts
+ * undefinedToEmptyString(undefined); // ''
+ * ```
  *
  * @category String
  */
@@ -59,6 +83,11 @@ export const undefinedToEmptyString = (value: Optional<string>) => value ?? '';
  * @param value - The string to be processed.
  * @param numberOfSpaces - The number of spaces to replace each tab with. Defaults to 1.
  * @returns The modified string with tabs replaced by spaces.
+ *
+ * @example
+ * ```ts
+ * replaceTabs('a\tb', 2); // 'a  b'
+ * ```
  *
  * @category String
  */
