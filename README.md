@@ -1,7 +1,3 @@
-**only-utils**
-
-***
-
 # only-utils
 
 **O**nly **N**ice **L**ean **Y**are **-** **UTILS**.
@@ -34,10 +30,4 @@ pnpm add only-utils
 bun add only-utils
 ```
 
-<!-- DOCS -->
-
-## [Types](https://github.com/ok-98/only-utils/blob/main/modules.md#type-aliases)
-
-## [Utils](https://github.com/ok-98/only-utils/blob/main/modules.md#functions)
-
-## [Constants](https://github.com/ok-98/only-utils/blob/main/modules.md#variables)
+## [API reference](https://ok-98.github.io/only-utils/)

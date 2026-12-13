@@ -50,9 +50,9 @@
     "treecheck": "pnpm build && agadoo dist/only-utils.js",
     "cs": "pnpm changeset",
     "cs:version": "pnpm cs version",
-    "release": "pnpm build && pnpm gen:docs && pnpm cs publish",
-    "gen:docs": "node ./tooling/gen-docs.cjs",
-    "prepare": "husky"
+    "release": "pnpm build && pnpm cs publish",
+    "prepare": "husky",
+    "docs:site": "typedoc lib/only-utils.ts --gitRevision main --out temp/site"
   },
   "devDependencies": {
     "@changesets/cli": "^3.1.0",
@@ -68,7 +68,6 @@
     "prettier": "^3.10.1",
     "pretty-quick": "^4.2.2",
     "typedoc": "^0.28.20",
-    "typedoc-plugin-markdown": "^4.14.1",
     "typescript": "^7.0.2",
     "vite": "^8.4.1",
     "vite-plugin-dts": "^5.1.2",
