@@ -11,6 +11,8 @@ const cssVarRegex = /var\((--.*?)\)/;
  * Retrieves the name of a CSS variable from a given value.
  * @param value The CSS variable value.
  * @returns The name of the CSS variable, or undefined if the value is not a valid CSS variable.
+ *
+ * @category Browser
  */
 export const getCssVariableName = (value: CssVar): CssVarName | undefined => {
   if (isCssVar(value)) {
@@ -27,6 +29,8 @@ export const getCssVariableName = (value: CssVar): CssVarName | undefined => {
  * Converts a CSS variable name to a CSS variable.
  * @param value The CSS variable name.
  * @returns The CSS variable.
+ *
+ * @category Browser
  */
 export const toCssVar = (value: CssVarName): CssVar => `var(${value})`;
 
@@ -37,6 +41,8 @@ export const toCssVar = (value: CssVarName): CssVar => `var(${value})`;
  * @param pseudoElt - The pseudo-element to get the computed value from.
  * @returns The computed value of the CSS variable.
  * @throws {Error} If the function is executed outside of a browser context.
+ *
+ * @category Browser
  */
 export const getCssVarValue = (
   value: CssVar | CssVarName,
@@ -65,6 +71,8 @@ export const getCssVarValue = (
  * @param pseudoElt - Optional. The pseudo-element to retrieve the computed value for.
  * @returns The computed value of the CSS property.
  * @throws {Error} if the function is executed outside of a browser context.
+ *
+ * @category Browser
  */
 export const getComputedValue = (
   value: string,

@@ -3,6 +3,8 @@ import { removeFunctions } from '../object-utils.ts';
 
 /**
  * Represents a mobile device.
+ *
+ * @category Browser
  */
 export type MobileDevice =
   | 'Android'
@@ -55,33 +57,80 @@ const _isMobile = (userAgentString?: string): MobileDevice | false => {
  * Checks if the user agent corresponds to a mobile device.
  * @param userAgent - The user agent string.
  * @returns A boolean indicating whether the user agent corresponds to a mobile device.
+ *
+ * @category Browser
  */
 export const isMobile = (userAgent?: string): boolean => !!_isMobile(userAgent);
 
+/**
+ * True if the user agent matches: Android.
+ *
+ * @category Browser
+ */
 export const isAndroid = (userAgent?: string): boolean =>
   _isMobile(userAgent) === 'Android';
 
+/**
+ * True if the user agent matches: BlackBerry.
+ *
+ * @category Browser
+ */
 export const isBlackBerry = (userAgent?: string): boolean =>
   _isMobile(userAgent) === 'BlackBerry';
 
+/**
+ * True if the user agent matches: IOS.
+ *
+ * @category Browser
+ */
 export const isIOS = (userAgent?: string): boolean =>
   ['iPhone', 'iPad', 'iPod'].includes(_isMobile(userAgent) as string);
 
+/**
+ * True if the user agent matches: IPhone.
+ *
+ * @category Browser
+ */
 export const isIPhone = (userAgent?: string): boolean =>
   _isMobile(userAgent) === 'iPhone';
 
+/**
+ * True if the user agent matches: IPad.
+ *
+ * @category Browser
+ */
 export const isIPad = (userAgent?: string): boolean =>
   _isMobile(userAgent) === 'iPad';
 
+/**
+ * True if the user agent matches: IPod.
+ *
+ * @category Browser
+ */
 export const isIPod = (userAgent?: string): boolean =>
   _isMobile(userAgent) === 'iPod';
 
+/**
+ * True if the user agent matches: OperaMini.
+ *
+ * @category Browser
+ */
 export const isOperaMini = (userAgent?: string): boolean =>
   _isMobile(userAgent) === 'Opera Mini';
 
+/**
+ * True if the user agent matches: IEMobile.
+ *
+ * @category Browser
+ */
 export const isIEMobile = (userAgent?: string): boolean =>
   _isMobile(userAgent) === 'IEMobile';
 
+/**
+ * True if the user agent matches: WPDesktop.
+ *
+ * @category Browser
+ */
 export const isWPDesktop = (userAgent?: string): boolean =>
   _isMobile(userAgent) === 'WPDesktop';
 
@@ -89,6 +138,8 @@ export const isWPDesktop = (userAgent?: string): boolean =>
  * Checks if the device is a desktop based on the user agent.
  * @param userAgent - The user agent string of the device.
  * @returns A boolean value indicating whether the device is a desktop.
+ *
+ * @category Browser
  */
 export const isDesktop = (userAgent?: string): boolean => {
   const ua = userAgent || browserUserAgent();
@@ -102,6 +153,8 @@ export const isDesktop = (userAgent?: string): boolean => {
  * Gets the type of the mobile device based on the user agent.
  * @param userAgent - The user agent string.
  * @returns The type of the mobile device or undefined if it is not a mobile device.
+ *
+ * @category Browser
  */
 export const getMobileDeviceType = (
   userAgent?: string,
@@ -115,6 +168,8 @@ export const getMobileDeviceType = (
  * non-function properties of `location`, `history`, `navigator` and `screen`.
  * Outside a browser only `isMobile: false` and `isDesktop: false` are returned.
  * @returns An object containing device information.
+ *
+ * @category Browser
  */
 export const getDeviceInfo = (): {
   isMobile: boolean;

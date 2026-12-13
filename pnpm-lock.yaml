@@ -49,6 +49,9 @@ importers:
       typedoc:
         specifier: ^0.28.20
         version: 0.28.20
+      typedoc-github-theme:
+        specifier: ^0.4.0
+        version: 0.4.0(typedoc@0.28.20)
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
@@ -1227,6 +1230,12 @@ packages:
 
   tslib@2.8.1:
     resolution: {integrity: sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==}
+
+  typedoc-github-theme@0.4.0:
+    resolution: {integrity: sha512-lo/hr4EFZxq0SsMGeAscKUzljIKFgrJf5fb4nOAJcqaiSShQv7kzwF6M1s2fVRvUyx6UsmD4zEb+MtKkbucYpg==}
+    engines: {node: '>=18.0.0'}
+    peerDependencies:
+      typedoc: ~0.28.0
 
   typedoc@0.28.20:
     resolution: {integrity: sha512-uSKqkh8Cr48vllnEy+jdaAgOeR6Y+QCBW7usgUsKj7gJEfR7stw9U/fE49LBnj2tPRKPY0c0EBJSWe9Appmplg==}
@@ -2455,6 +2464,10 @@ snapshots:
   tinyrainbow@3.2.0: {}
 
   tslib@2.8.1: {}
+
+  typedoc-github-theme@0.4.0(typedoc@0.28.20):
+    dependencies:
+      typedoc: 0.28.20
 
   typedoc@0.28.20:
     dependencies:

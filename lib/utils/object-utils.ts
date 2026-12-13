@@ -17,6 +17,8 @@ import { isNotDefined } from './nullish-utils.js';
  * @param obj - The object to check.
  * @param key - The key to check for.
  * @returns A boolean indicating whether the object has the specified key.
+ *
+ * @category Object
  */
 export const hasKey = <T extends object>(obj: T, key: any): key is keyof T =>
   key in obj;
@@ -26,6 +28,8 @@ export const hasKey = <T extends object>(obj: T, key: any): key is keyof T =>
  * So `{ a: undefined }` counts as empty.
  * @param value - The object to check.
  * @returns True if the object is empty, false otherwise.
+ *
+ * @category Object
  */
 export const isEmptyObject = <T extends object>(value: T): boolean =>
   isEqual(value, EMPTY_OBJECT) ||
@@ -37,6 +41,8 @@ export const isEmptyObject = <T extends object>(value: T): boolean =>
  * @template T - The type of the values.
  * @param {...ArrayWithAtLeast2<T>} values - The values to compare.
  * @returns {boolean} - True if all values are equal, false otherwise.
+ *
+ * @category Object
  */
 export const areEqual = <T>(...values: ArrayWithAtLeast2<T>): boolean => {
   const [reference] = values;
@@ -58,6 +64,8 @@ export const areEqual = <T>(...values: ArrayWithAtLeast2<T>): boolean => {
  * Checks if a value is a {@link Primitive} type.
  * @param value - The value to check.
  * @returns Returns true if the value is a primitive type, false otherwise.
+ *
+ * @category Object
  */
 export const isPrimitive = (value: unknown): value is Primitive => {
   switch (typeof value) {
@@ -75,6 +83,8 @@ export const isPrimitive = (value: unknown): value is Primitive => {
  * Checks if a value is a {@link Primitive} or null.
  * @param value - The value to check.
  * @returns `true` if the value is a primitive or null, `false` otherwise.
+ *
+ * @category Object
  */
 export const isPrimitiveOrNull = (
   value: unknown,
@@ -92,6 +102,8 @@ export const isPrimitiveOrNull = (
  * @param value - The value to be casted.
  * @returns The casted value.
  * @template T - The type to cast the value to.
+ *
+ * @category Object
  */
 export const asType = <T>(value: unknown): T => value as T;
 
@@ -102,6 +114,8 @@ export const asType = <T>(value: unknown): T => value as T;
  * @param value - The value to check.
  * @param typeChecker - A function that checks if the value matches the specified type.
  * @returns True if the value matches the specified type, false otherwise.
+ *
+ * @category Object
  */
 export const isType = <T>(
   value: unknown,
@@ -122,11 +136,15 @@ export const removeFunctions = <T>(obj: T): RemoveFunctions<T> => {
 
 /**
  * The string keys of `T`, as returned by `Object.keys`.
+ *
+ * @category Object
  */
 export type StringKeys<T> = Extract<keyof T, string>;
 
 /**
  * The `[key, value]` pairs of `T`, as returned by `Object.entries`.
+ *
+ * @category Object
  */
 export type Entries<T> = {
   [K in StringKeys<T>]-?: [K, T[K]];
@@ -134,6 +152,8 @@ export type Entries<T> = {
 
 /**
  * The object built from `[key, value]` pairs, as returned by `Object.fromEntries`.
+ *
+ * @category Object
  */
 export type FromEntries<
   E extends readonly (readonly [PropertyKey, unknown])[],
@@ -148,6 +168,8 @@ export type FromEntries<
  *
  * @param obj - The object to read the keys of.
  * @returns The object's own enumerable string keys.
+ *
+ * @category Object
  */
 export const typedKeys = <T extends object>(obj: T): StringKeys<T>[] =>
   Object.keys(obj) as StringKeys<T>[];
@@ -159,6 +181,8 @@ export const typedKeys = <T extends object>(obj: T): StringKeys<T>[] =>
  *
  * @param obj - The object to read the entries of.
  * @returns The object's own enumerable string-keyed `[key, value]` pairs.
+ *
+ * @category Object
  */
 export const typedEntries = <T extends object>(obj: T): Entries<T>[] =>
   Object.entries(obj) as Entries<T>[];
@@ -168,6 +192,8 @@ export const typedEntries = <T extends object>(obj: T): Entries<T>[] =>
  *
  * @param entries - The `[key, value]` pairs.
  * @returns An object with a property for each pair.
+ *
+ * @category Object
  */
 export const typedFromEntries = <
   const E extends readonly (readonly [PropertyKey, unknown])[],

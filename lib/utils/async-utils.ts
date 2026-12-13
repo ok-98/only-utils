@@ -4,6 +4,8 @@ import { AnyFunction, AsyncFunctionOrNot, PromiseOrAwaited } from 'only-types';
  * Checks if a value is a Promise or another thenable (an object with a `then` method).
  * @param value The value to check.
  * @returns True if the value is a Promise or thenable, false otherwise.
+ *
+ * @category Async
  */
 export const isPromise = <T>(value: PromiseOrAwaited<T>): value is Promise<T> =>
   value instanceof Promise ||
@@ -15,6 +17,8 @@ export const isPromise = <T>(value: PromiseOrAwaited<T>): value is Promise<T> =>
  * Checks if a value is already resolved from a Promise.
  * @param value - The value to check.
  * @returns `true` if the value is not a Promise or thenable, `false` otherwise.
+ *
+ * @category Async
  */
 export const isAwaited = <T>(value: PromiseOrAwaited<T>): value is T => {
   return !isPromise(value);
@@ -24,6 +28,8 @@ export const isAwaited = <T>(value: PromiseOrAwaited<T>): value is T => {
  * Pauses the execution for a specified amount of time.
  * @param ms - The number of milliseconds to sleep.
  * @returns A Promise that resolves after the specified time has elapsed.
+ *
+ * @category Async
  */
 export const sleep = async (ms: number): Promise<void> => {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -36,6 +42,8 @@ export const sleep = async (ms: number): Promise<void> => {
  * @param fn - The function to be executed.
  * @param funcProps - The parameters to be passed to the function.
  * @returns A promise that resolves with the result of the function execution.
+ *
+ * @category Async
  */
 export const delayedFunction = async <R = void>(
   ms: number,
@@ -48,6 +56,8 @@ export const delayedFunction = async <R = void>(
 
 /**
  * Options for {@link retry}.
+ *
+ * @category Async
  */
 export type RetryOptions = {
   /** The maximum number of attempts (always at least one). */
@@ -74,6 +84,8 @@ export type RetryOptions = {
  * @param funcProps - The parameters to be passed to the function.
  * @returns A promise that resolves with the result of the function.
  * @throws "Maximum number of retries reached", with the last error as its `cause`; or the error itself when `shouldRetry` returns `false`.
+ *
+ * @category Async
  */
 export const retry = async <R = void>(
   options: number | RetryOptions,
@@ -112,6 +124,8 @@ export const retry = async <R = void>(
  * @param array The input array.
  * @param fn The function to apply to each element in the array.
  * @returns A promise that resolves to an array of the results.
+ *
+ * @category Async
  */
 export const mapAsync = async <T, R>(
   array: T[],
@@ -130,6 +144,8 @@ export const mapAsync = async <T, R>(
  * @param array The array to filter.
  * @param predicate The predicate function that determines whether an item should be included in the filtered array.
  * @returns A promise that resolves to the filtered array.
+ *
+ * @category Async
  */
 export const filterAsync = async <T>(
   array: T[],
@@ -150,6 +166,8 @@ export const filterAsync = async <T>(
  *
  * @param fns The asynchronous functions to execute.
  * @returns A promise that resolves to an array of the results of the executed functions.
+ *
+ * @category Async
  */
 export const parallel = async <T>(
   ...fns: (() => PromiseOrAwaited<T>)[]
@@ -169,6 +187,8 @@ export const parallel = async <T>(
  * @param fn The function to apply to each element, with its index.
  * @returns A promise that resolves to an array of the results.
  * @throws {RangeError} If `limit` is not at least 1.
+ *
+ * @category Async
  */
 export const mapLimit = async <T, R>(
   array: readonly T[],
@@ -205,6 +225,8 @@ export const mapLimit = async <T, R>(
  * @param ms The timeout in milliseconds.
  * @param message Optional. The message of the timeout error.
  * @returns A promise that settles like `promise`, or rejects with an `Error` named `'TimeoutError'` after `ms`.
+ *
+ * @category Async
  */
 export const withTimeout = <T>(
   promise: PromiseLike<T>,

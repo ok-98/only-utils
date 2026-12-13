@@ -13,6 +13,8 @@ const createUrl = (
  * @param value - The value to convert to a {@link URL}.
  * @param base - The base {@link URL} to resolve against (optional).
  * @returns The {@link URL} object if the conversion is successful, otherwise undefined.
+ *
+ * @category URL
  */
 export const toUrl = (
   value: CtorParam1<typeof URL>,
@@ -25,6 +27,8 @@ export const toUrl = (
  * Checks if a URL is valid.
  * @param value - The URL to validate.
  * @returns A boolean indicating whether the URL is valid or not.
+ *
+ * @category URL
  */
 export const isUrlValid = (value: CtorParam1<typeof URL>): boolean =>
   isDefined(toUrl(value));

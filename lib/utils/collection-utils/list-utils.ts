@@ -24,6 +24,8 @@ import { isPositive } from '../number-utils.ts';
  *
  * @param value - The value to check.
  * @returns `true` if the value is an array, `false` otherwise.
+ *
+ * @category Collections
  */
 export const isArray = <T>(value: Optional<CollectionLike<T>>): value is T[] =>
   Array.isArray(value);
@@ -33,6 +35,8 @@ export const isArray = <T>(value: Optional<CollectionLike<T>>): value is T[] =>
  *
  * @param value - The value to check.
  * @returns `true` if the value is a Set, `false` otherwise.
+ *
+ * @category Collections
  */
 export const isSet = <T>(value: Optional<CollectionLike<T>>): value is Set<T> =>
   value instanceof Set;
@@ -44,6 +48,8 @@ export const isSet = <T>(value: Optional<CollectionLike<T>>): value is Set<T> =>
  * @template R - The type of the map values.
  * @param value - The value to check.
  * @returns True if the value is an instance of Map, false otherwise.
+ *
+ * @category Collections
  */
 export const isMap = <T, R>(
   value: Optional<CollectionLike<R, T>>,
@@ -75,6 +81,8 @@ const _asArray = <Value, Key = unknown>(
  * @template Key - The type of keys in the collection.
  * @param {Optional<CollectionLike<Value, Key>>} value - The collection-like value to convert.
  * @returns {Value[]} - The converted array.
+ *
+ * @category Collections
  */
 export const asArray = <Value, Key = unknown>(
   value: Optional<CollectionLike<Value, Key>>,
@@ -86,6 +94,8 @@ export const asArray = <Value, Key = unknown>(
  * @template Value - The type of values in the array.
  * @param value - The array-like object to filter.
  * @returns A new array containing only the non-nullish values.
+ *
+ * @category Collections
  */
 export const filterNullishArray = <Value>(
   value: ArrayLike<Optional<Value>>,
@@ -97,6 +107,8 @@ export const filterNullishArray = <Value>(
  * @template Value - The type of values in the collection.
  * @param value - The Set-like collection to filter.
  * @returns A new Set containing only the non-nullish values from the input collection.
+ *
+ * @category Collections
  */
 export const filterNullishSet = <Value>(
   value: SetLike<Optional<Value>>,
@@ -125,6 +137,8 @@ export const filterNullishSet = <Value>(
  * @template Value The type of the values in the map.
  * @param value The map to filter.
  * @returns A new map with the non-nullish values.
+ *
+ * @category Collections
  */
 export const filterNullishMap = <Key, Value>(
   value: Map<Key, Optional<Value>>,
@@ -149,6 +163,8 @@ export const filterNullishMap = <Key, Value>(
  * @template Key - The type of keys in the collection.
  * @param value - The collection-like value to check.
  * @returns A boolean indicating whether the collection-like value is empty.
+ *
+ * @category Collections
  */
 export const isEmpty = <Value, Key = unknown>(
   value: CollectionLike<Value, Key>,
@@ -173,6 +189,8 @@ export const isEmpty = <Value, Key = unknown>(
  *
  * @param value - The collection to check.
  * @returns `true` if the collection is non-empty, `false` otherwise.
+ *
+ * @category Collections
  */
 export const nonEmpty = <Value, Key = unknown>(
   value: CollectionLike<Value, Key>,
@@ -183,6 +201,8 @@ export const nonEmpty = <Value, Key = unknown>(
  *
  * @param value - The list to convert.
  * @returns The converted list, or undefined if the list is empty.
+ *
+ * @category Collections
  */
 export const emptyListToUndefined = <Value>(
   value: CollectionLike<Value>,
@@ -196,6 +216,8 @@ export const emptyListToUndefined = <Value>(
  * @param {RecursiveArray<T>} value - The input array or nested array to be mapped.
  * @param {(v: T) => R} mapper - The function used to map each element of the array.
  * @returns {RecursiveArray<R>} - The resulting array with mapped elements.
+ *
+ * @category Collections
  */
 export const mapRecursiveArray = <T, R>(
   value: RecursiveArray<T>,
@@ -220,6 +242,8 @@ export const mapRecursiveArray = <T, R>(
  * @param x - The number of elements to compare against.
  * @param equals - Optional. If true, includes the case where the collection has exactly x elements.
  * @returns True if the collection has more than x elements (or exactly x elements if equals is true), false otherwise.
+ *
+ * @category Collections
  */
 export const hasMoreThan = <T>(
   value: CollectionLike<T>,
@@ -236,6 +260,8 @@ export const hasMoreThan = <T>(
  * @param x - The maximum number of elements allowed.
  * @param equals - Optional. If true, includes collections with exactly x elements.
  * @returns True if the collection has less than x elements (or x elements if equals is true), false otherwise.
+ *
+ * @category Collections
  */
 export const hasLessThan = <T>(
   value: CollectionLike<T>,
@@ -251,6 +277,8 @@ export const hasLessThan = <T>(
  * @param value - The collection to check.
  * @param x - The number of elements to check for.
  * @returns `true` if the collection has exactly `x` elements, `false` otherwise.
+ *
+ * @category Collections
  */
 export const hasExactly = <T>(value: CollectionLike<T>, x: number): boolean =>
   _asArray(value, true).length === x;
@@ -261,6 +289,8 @@ export const hasExactly = <T>(value: CollectionLike<T>, x: number): boolean =>
  * @param range - The range of acceptable lengths, specified as a tuple of two numbers [start, end].
  * @param matchType - `'including'` (default) includes both ends; `'excluding'` excludes both ends.
  * @returns `true` if the length of the collection-like value falls within the specified range, `false` otherwise.
+ *
+ * @category Collections
  */
 export const hasBetween = <T>(
   value: CollectionLike<T>,
@@ -284,6 +314,8 @@ export const hasBetween = <T>(
  * @param x - The expected number of elements.
  * @param approxRange - The allowed deviation from `x`.
  * @returns `true` if the element count is within the range, `false` otherwise.
+ *
+ * @category Collections
  */
 export const hasApproximately = <T>(
   value: CollectionLike<T>,
@@ -300,6 +332,8 @@ type ResolveType = 'all' | 'allSettled';
  * @param callback - The callback function to execute for each item.
  * @param resolveType - `'all'` (default) rejects on the first failure; `'allSettled'` waits for every callback and resolves to their settled results.
  * @returns A promise that resolves to the callbacks' results (`void[]`), or to `PromiseSettledResult<void>[]` with `'allSettled'`.
+ *
+ * @category Collections
  */
 export function asyncForEach<T>(
   array: T[],

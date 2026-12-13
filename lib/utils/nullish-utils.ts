@@ -12,6 +12,8 @@ import {
  *
  * @param value - The value to check.
  * @returns `true` if the value is defined, `false` otherwise.
+ *
+ * @category Nullish
  */
 export const isDefined = <T>(value: Optional<T>): value is T =>
   value !== null && value !== undefined;
@@ -20,6 +22,8 @@ export const isDefined = <T>(value: Optional<T>): value is T =>
  * Checks if all values in an array are defined.
  * @param values - The array of values to check.
  * @returns `true` if all values are defined, `false` otherwise.
+ *
+ * @category Nullish
  */
 export const areDefined = <T>(
   values: Array<Optional<T>>,
@@ -31,6 +35,8 @@ export const areDefined = <T>(
  * Checks if a value is not defined.
  * @param value - The value to check.
  * @returns A boolean indicating whether the value is not defined.
+ *
+ * @category Nullish
  */
 export const isNotDefined = <T>(value: Optional<T>): value is Nullish =>
   not(isDefined)(value);
@@ -39,6 +45,8 @@ export const isNotDefined = <T>(value: Optional<T>): value is Nullish =>
  * Checks if all values in an array are not defined.
  * @param values - The array of values to check.
  * @returns True if all values are not defined, false otherwise.
+ *
+ * @category Nullish
  */
 export const areNotDefined = <T>(
   values: Array<Optional<T>>,
@@ -51,6 +59,8 @@ export const areNotDefined = <T>(
  *
  * @param value - The optional value to convert.
  * @returns The corresponding value if it is defined, otherwise undefined.
+ *
+ * @category Nullish
  */
 export const asValueOrUndefined = <T>(value: Optional<T>): TOrUndefined<T> =>
   isDefined(value) ? value : undefined;
@@ -59,6 +69,8 @@ export const asValueOrUndefined = <T>(value: Optional<T>): TOrUndefined<T> =>
  *
  * @param value - The value to check.
  * @returns The value if it is defined, otherwise null.
+ *
+ * @category Nullish
  */
 export const asValueOrNull = <T>(value: Optional<T>): TOrNull<T> =>
   isDefined(value) ? value : null;
@@ -70,6 +82,8 @@ export const asValueOrNull = <T>(value: Optional<T>): TOrNull<T> =>
  * @param value - The value to transform.
  * @param mapper - The function used to transform the value.
  * @returns The transformed value if the original value is defined, otherwise undefined.
+ *
+ * @category Nullish
  */
 export const transformIfDefined = <T, R>(
   value: Optional<T>,
@@ -82,6 +96,8 @@ export const transformIfDefined = <T, R>(
  * @template T - The type of the value.
  * @param value - The value to check for definedness.
  * @param callback - The callback function to execute if the value is defined.
+ *
+ * @category Nullish
  */
 export const executeIfDefined = <T>(
   value: Optional<T>,

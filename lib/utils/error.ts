@@ -4,6 +4,8 @@
  * @param fn - The function to wrap.
  * @param catchFn - Optional. Called with the thrown error.
  * @returns A function with the same parameters that returns the result of `fn`, or `undefined` if it threw.
+ *
+ * @category Errors
  */
 export const tryCatchOrUndefined =
   <Func extends (...args: any) => any>(
@@ -26,6 +28,8 @@ export const tryCatchOrUndefined =
  * @param fn - The async function to wrap.
  * @param catchFn - Optional. Called with the thrown error.
  * @returns A function with the same parameters that resolves to the result of `fn`, or `undefined` if it threw or rejected.
+ *
+ * @category Errors
  */
 export const tryCatchOrUndefinedAsync =
   <Func extends (...args: any) => any>(
@@ -49,6 +53,8 @@ export const tryCatchOrUndefinedAsync =
  *
  * @param value - The value to check.
  * @returns `true` if the value is an instance of `Error`, `false` otherwise.
+ *
+ * @category Errors
  */
 export const isError = (value: unknown): value is Error =>
   value instanceof Error;

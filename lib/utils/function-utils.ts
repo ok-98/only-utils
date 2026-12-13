@@ -2,6 +2,8 @@ import { ParamArgs } from 'only-types';
 
 /**
  * An empty arrow function that takes any number of arguments and returns void.
+ *
+ * @category Functions
  */
 export const EMPTY_ARROW_FUNCTION = (..._: unknown[]): void => {};
 
@@ -9,6 +11,8 @@ export const EMPTY_ARROW_FUNCTION = (..._: unknown[]): void => {};
  * An empty async arrow function that takes any number of arguments.
  *
  * @returns A Promise that resolves to void.
+ *
+ * @category Functions
  */
 export const EMPTY_ASYNC_ARROW_FUNCTION = async (
   ..._: unknown[]
@@ -19,6 +23,8 @@ export const EMPTY_ASYNC_ARROW_FUNCTION = async (
  *
  * @param value - The value to be returned.
  * @returns The input value.
+ *
+ * @category Functions
  */
 export const identity = <T>(value: T) => value;
 
@@ -29,6 +35,8 @@ export const identity = <T>(value: T) => value;
  * @template R - The return type of the input function.
  * @param {T} func - The input function.
  * @returns {T} - The input function itself.
+ *
+ * @category Functions
  */
 export const identityFunc = <T extends (...args: ParamArgs<T>[]) => R, R>(
   func: T,
@@ -39,6 +47,8 @@ export const identityFunc = <T extends (...args: ParamArgs<T>[]) => R, R>(
  *
  * @param value - The value to check.
  * @returns True if the value is a function, otherwise false.
+ *
+ * @category Functions
  */
 export const isFunction = (value: unknown): value is Function =>
   typeof value === 'function';

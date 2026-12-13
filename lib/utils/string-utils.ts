@@ -7,6 +7,8 @@ import { isDefined } from './nullish-utils.js';
  * @param value - The value to be wrapped.
  * @param braces - The `[start, end]` brace characters. Default is `['{', '}']`.
  * @returns The wrapped value.
+ *
+ * @category String
  */
 export const braceYourself = (
   value: string,
@@ -19,6 +21,8 @@ export const braceYourself = (
  * @param value - The string value to be quoted.
  * @param quotation - The quotation mark to be used (default: ").
  * @returns The quoted string.
+ *
+ * @category String
  */
 export const quote = (value: string, quotation: Quotation = '"'): string =>
   braceYourself(value, [quotation, quotation]);
@@ -27,6 +31,8 @@ export const quote = (value: string, quotation: Quotation = '"'): string =>
  * Converts an empty string to undefined.
  * @param value - The string value to convert.
  * @returns The converted string value or undefined if the input is an empty string.
+ *
+ * @category String
  */
 export const emptyStringToUndefined = (
   value: Optional<string>,
@@ -42,6 +48,8 @@ export const emptyStringToUndefined = (
  * Converts an optional string value to an empty string if it is undefined.
  * @param value - The optional string value to convert.
  * @returns The converted string value, or an empty string if the value is undefined.
+ *
+ * @category String
  */
 export const undefinedToEmptyString = (value: Optional<string>) => value ?? '';
 
@@ -51,6 +59,8 @@ export const undefinedToEmptyString = (value: Optional<string>) => value ?? '';
  * @param value - The string to be processed.
  * @param numberOfSpaces - The number of spaces to replace each tab with. Defaults to 1.
  * @returns The modified string with tabs replaced by spaces.
+ *
+ * @category String
  */
 export const replaceTabs = (
   value: string,
