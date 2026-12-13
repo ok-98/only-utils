@@ -1,5 +1,11 @@
 # only-utils
 
+## 3.0.1
+
+### Patch Changes
+
+- fbe5f95: Fix `getCssVariableName` returning the fallback as part of the name, and `hasBetween` turning infinite or negative bounds into `0`. Correct and expand the JSDoc.
+
 ## 3.0.0
 
 ### Major Changes
